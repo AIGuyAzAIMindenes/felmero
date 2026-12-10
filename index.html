@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munkafolyamat-előfelmérő · Havas Tamás</title>
+<meta name="description" content="Kb. 8 perces előfelmérő kisvállalkozásoknak: hol megy el a heti ideje, és mit vehet le a válláról az AI. Havas Tamás, AI Guy – az AI mindenes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="AI Guy – az AI mindenes">
+<meta property="og:title" content="Hol megy el a legtöbb idő a vállalkozásában? · Előfelmérő">
+<meta property="og:description" content="Havas Tamás · AI Guy – az AI mindenes. Kb. 8 perc, szinte csak kattintás, és 3 munkanapon belül személyesen jelentkezem.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ff2e7e'/%3E%3Cg transform='rotate(45 32 32)' fill='%23fff'%3E%3Ccircle cx='32' cy='19' r='11'/%3E%3Crect x='27.5' y='21' width='9' height='33' rx='4.5'/%3E%3Crect x='28' y='5' width='8' height='12' fill='%23ff2e7e'/%3E%3Ccircle cx='32' cy='16.5' r='4' fill='%23ff2e7e'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M18 10Q19.5 16.5 26 18Q19.5 19.5 18 26Q16.5 19.5 10 18Q16.5 16.5 18 10Z'/%3E%3Cpath fill='%23fff' d='M46 40.5Q46.9 44.6 51 45.5Q46.9 46.4 46 50.5Q45.1 46.4 41 45.5Q45.1 44.6 46 40.5Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: személyes, egyenes, magázó, első személyben: Havas Tamás beszél, nem egy névtelen „mi”
+   IDEA: rövid előfelmérő; kattintás közben épül az ügyfél saját feladatkártyája
+   PICTURE: a 3. rész végén élő „Így néz ki most a feladata” kártya, óvatos óra- és forintsávval
+   COLOUR and TYPE: jégkék alap, tinta szöveg, egy pink kiemelés; Space Grotesk címek + Inter szöveg
+   LAYOUT: egy nyugodt oszlop, ragadós haladássáv, 4 rész, a végén köszönő nézet
+   A részletes (hosszú) változat: AI-felmeres-urlap.html */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--card:light-dark(#ffffff,#0b3140);
+--line:light-dark(#b9dbe6,#1d4a5a);--soft:light-dark(#47697a,#9cc1cd);--hot:#ff2e7e;--hotink:#fff;
+--chip:light-dark(#eef8fb,#0f3b4c);--deep:light-dark(#06222e,#e3f3f8);--deepink:light-dark(#e3f3f8,#06222e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:100px}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(18px,5vw,56px) 0 8px}
+.who{display:flex;align-items:center;gap:12px;margin:0 0 clamp(16px,3vw,26px)}
+.av{flex:none;width:52px;height:52px;display:block}
+.who-t{display:grid;gap:1px;font-size:14px;line-height:1.35}
+.who-t b{font:600 17px/1.2 "Space Grotesk",sans-serif}
+.who-t .ct{display:flex;flex-wrap:wrap;gap:2px 14px}
+.who-t .ct a{font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(30px,5.2vw,48px)/1.05 "Space Grotesk",sans-serif;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:17px;margin:0 0 16px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.meta li{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.meta li.key{background:var(--hot);border-color:var(--hot);color:var(--hotink);font-weight:600}
+.call{background:var(--deep);color:var(--deepink);border-radius:14px;padding:12px 16px;margin:0 0 6px;font-size:15px}
+.call a{font-weight:600;white-space:nowrap}
+.why{font-size:14.5px;color:var(--soft);margin:-6px 0 16px;max-width:62ch}
+.why b{color:var(--ink);font-weight:600}
+.what{font:600 19px/1.3 "Space Grotesk",sans-serif;color:var(--ink);margin:4px 0 6px}
+.call p{margin:0}
+.cb-open{margin-top:10px;background:var(--hot);border-color:var(--hot);color:var(--hotink);min-height:44px}
+.cb-form{display:grid;gap:12px;margin-top:12px}
+.cb-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.cb .mini{color:inherit;opacity:.8}
+.cb input[type=tel],.cb input[type=text]{background:#fff;color:#06222e;border-color:#b9dbe6}
+.cb-form button.main{justify-self:start}
+.cb-msg{margin:0;font-weight:600}
+.cb-msg:empty{display:none}
+.cb-msg.bad{justify-self:start;background:var(--hot);color:#fff;padding:6px 10px;border-radius:8px}
+.box{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid currentColor;border-radius:6px;display:grid;place-items:center}
+.box::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg);opacity:0}
+.tick{position:relative;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer}
+.tick input{position:absolute;opacity:0;pointer-events:none}
+.tick:has(input:checked) .box{background:var(--hot);border-color:var(--hot)}
+.tick:has(input:checked) .box::after,.opt:has(input:checked) .box::after{opacity:1}
+.tick:has(input:focus-visible) .box{outline:3px solid var(--hot);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-top:10px;padding-bottom:10px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px}
+.track{flex:1;height:10px;border-radius:99px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--hot);border-radius:99px;transition:width .3s}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}
+.scroll a{flex:none;font-size:13px;color:var(--ink);text-decoration:none;padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.scroll a.done{border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,34px);margin:24px 0}
+.step{font:600 14px/1 Inter,sans-serif;color:var(--hot);margin:0 0 8px}
+h2.s{font:600 clamp(22px,3vw,28px)/1.12 "Space Grotesk",sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 24px;font-size:15px;max-width:60ch}
+.q{margin:0 0 28px;border:0;padding:0}
+.q>legend,.q>label.t,.q>.t{display:block;font-weight:600;margin-bottom:8px;padding:0;font-size:16.5px}
+.opt-tag{font-weight:400;color:var(--soft);font-size:14px}
+.hint{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:3px}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+textarea.huge{min-height:200px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--hot);outline-offset:2px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.mini{display:block;font-size:13px;color:var(--soft);margin:0 0 4px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.3;user-select:none}
+.opts.col{flex-direction:column;align-items:stretch}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){background:var(--hot);border-color:var(--hot);color:var(--hotink)}
+.opt.off{opacity:.45;cursor:not-allowed}
+.other{margin-top:8px}
+.empty-o{margin:0;color:var(--soft);font-size:15px;font-style:italic}
+.pill{display:inline-block;margin:-8px 0 22px;padding:7px 14px;border-radius:99px;background:var(--hot);color:var(--hotink);font-weight:600;font-size:15px}
+.pairs{display:grid;gap:26px}
+.pair{display:grid;gap:14px}
+.tn{margin:0;font-weight:600;font-size:15px;color:var(--hot)}
+.pair fieldset{border:0;margin:0;padding:0;min-width:0}
+.pair legend{padding:0}
+.flow{background:var(--deep);color:var(--deepink);border-radius:16px;padding:20px;margin:6px 0 0}
+.flow h3{font:600 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 4px}
+.flow .fs{font-size:13px;opacity:.75;margin:0 0 14px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0 0 14px}
+.nums.one{grid-template-columns:minmax(0,1fr)}
+.nums div{display:grid;align-content:start}
+.nums b{font:600 clamp(26px,4.6vw,36px)/1.05 "Space Grotesk",sans-serif;white-space:nowrap}
+.nums small{font-size:13px;opacity:.8;margin-top:4px}
+.nums .hl b{color:var(--hot)}
+.rate{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:4px 0 16px;padding:16px;border-radius:14px;border:2px solid var(--hot);background:color-mix(in srgb,var(--hot) 16%,transparent)}
+.rate .rt{font:600 18px/1.3 "Space Grotesk",sans-serif}
+.rate .rs{font-size:13px;opacity:.85;line-height:1.4}
+.rate .unit{width:260px;max-width:100%}
+.rate input{background:#fff;color:#06222e;border:2px solid #fff;min-height:54px;padding:8px 14px;font:600 22px/1.2 Inter,system-ui,sans-serif}
+.rate input:placeholder-shown{border-color:var(--hot)}
+.rate input::placeholder{color:#7d98a3;font-weight:500;opacity:1}
+.rate .unit span{color:#47697a;font-weight:600;font-size:14px}
+.rate.nudge:has(input:placeholder-shown){animation:nudge 1.2s ease-in-out 3}
+@keyframes nudge{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--hot) 40%,transparent)}}
+.flash{animation:flash .9s ease-out;transform-origin:left center}
+@keyframes flash{0%{color:var(--hot);transform:scale(1.06)}100%{transform:none}}
+.fs2{font-size:13px;opacity:.85;margin:0 0 16px}
+.fl{list-style:none;margin:0;padding:14px 0 0;position:relative;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.fl li{position:relative;padding:0 0 12px 34px;font-size:15px;line-height:1.4;white-space:pre-line}
+.fl li::before{content:attr(data-n);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--deepink);color:var(--deep);font:600 12px/24px Inter,sans-serif;text-align:center}
+.fl li:not(:last-child)::after{content:"";position:absolute;left:11px;top:25px;bottom:2px;width:2px;background:currentColor;opacity:.25}
+.fl li.trig::before,.fl li.hot::before{background:var(--hot);color:#fff}
+.fl li.empty{opacity:.6;font-style:italic}
+details.how{font-size:14px;margin-top:4px}
+details.how summary{cursor:pointer;font-weight:600}
+details.how p{margin:8px 0 0;opacity:.9}
+.unit{position:relative;display:block}
+.unit input{padding-right:64px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--soft);pointer-events:none;white-space:nowrap}
+.cons{border-radius:12px;padding:12px 14px;font-size:14.5px;gap:12px;align-items:flex-start}
+.opt:has(input:checked) .box{background:#fff;border-color:#fff}
+.opt:has(input:checked) .box::after{border-color:var(--hot)}
+details.priv{margin-top:10px;font-size:14px;color:var(--soft)}
+details.priv summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.priv ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+details.priv b{color:var(--ink);font-weight:600}
+.promise{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:6px 0 18px}
+.promise h3{font:600 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 10px}
+.next{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px}
+.price{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:600 16px/1 Inter,system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+button.main{background:var(--hot);border-color:var(--hot);color:var(--hotink)}
+.warn{color:var(--hot);font-size:15px;font-weight:600;margin:10px 0 0;min-height:1.2em}
+footer{color:var(--soft);font-size:13px;padding:6px 0 52px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* köszönő nézet */
+.kh{padding-top:clamp(28px,5vw,56px);padding-bottom:6px}
+.sendbox{background:var(--deep);color:var(--deepink);border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.sendbox.bad{background:var(--hot);color:#fff}
+.sendbox p{margin:0 0 4px;font-weight:600;font-size:17px}
+.sendbox .btns{margin-top:12px}
+.sendbox button.main{border-color:var(--deepink)}
+#sum{width:100%;min-height:260px;font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.ok{color:var(--hot);font-weight:600;font-size:15px;min-height:1.4em;margin:10px 0 0}
+/* előfelmérés-eredmény a köszönő nézetben */
+.ef .sub{margin-bottom:18px}
+.efs{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.efs li{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:500;transition:opacity .3s}
+.efs li[data-st=wait]{opacity:.5}
+.efs .ic{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--hot);font:700 14px/1 Inter,sans-serif}
+.efs li[data-st=ok] .ic{background:var(--hot);border-color:var(--hot);animation:efpop .35s ease-out}
+.efs li[data-st=ok] .ic::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.efs li[data-st=run] .ic{border-color:var(--hot);border-right-color:transparent;animation:efspin .8s linear infinite}
+.efs li[data-st=err] .ic{border-color:var(--hot)}
+.efs li[data-st=err] .ic::after{content:"!"}
+@keyframes efspin{to{transform:rotate(360deg)}}
+@keyframes efpop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:none}}
+.efc{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.ef.go .efc{opacity:1;transform:none}
+.efc .nums b{font-size:clamp(30px,7.4vw,44px)}
+.efbar{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:2px 0 8px}
+.efbar span{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.efbar .k{width:100%;background:color-mix(in srgb,var(--deepink) 30%,transparent)}
+.efbar .m{background:repeating-linear-gradient(135deg,var(--hot) 0 5px,color-mix(in srgb,var(--hot) 40%,transparent) 5px 10px)}
+.efbar .v{background:var(--hot)}
+.ef.go .efbar .k{width:40%}.ef.go .efbar .m{width:20%}.ef.go .efbar .v{width:40%}
+.efleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;opacity:.85;margin:0 0 16px}
+.efleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.efleg .dk{background:color-mix(in srgb,var(--deepink) 30%,transparent)}
+.efleg .pk{background:var(--hot)}
+.efn{margin:0;color:var(--soft);font-size:15px}
+.efw{margin:16px 0 0;padding:12px 14px;border-radius:12px;border:2px solid var(--hot);background:color-mix(in srgb,var(--hot) 16%,transparent);font-size:14.5px;line-height:1.45;opacity:0}
+.ef.go .efw{opacity:1;transition:opacity .5s 1.4s}
+.efw p{margin:0}.efw p+p{margin-top:10px}
+.efw b{display:block;font-size:15.5px;margin-bottom:3px}
+#k_next{list-style:none;padding:0;gap:0;counter-reset:kn}
+#k_sum[hidden]+#k_next{margin-top:16px}
+#k_next li{position:relative;padding:0 0 18px 42px;counter-increment:kn}
+#k_next li:last-child{padding-bottom:0}
+#k_next li::before{content:counter(kn);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--hot);color:#fff;font:600 14px/28px Inter,sans-serif;text-align:center}
+#k_next li:not(:last-child)::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--line);transform-origin:top}
+#k_next.anim:not(.in) li{opacity:0}
+#k_next.anim.in li{animation:efrise .5s ease-out both}
+#k_next.anim.in li:nth-child(2){animation-delay:.35s}
+#k_next.anim.in li:nth-child(3){animation-delay:.7s}
+#k_next.anim.in li:nth-child(1)::after{animation:efgrow .4s ease-out .3s both}
+#k_next.anim.in li:nth-child(2)::after{animation:efgrow .4s ease-out .65s both}
+@keyframes efrise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes efgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.fill,.efc,.efbar span,.ef.go .efw{transition:none}.rate.nudge:has(input:placeholder-shown),.flash,.efs .ic,#k_next li,#k_next li::after{animation:none!important}.efc{opacity:1;transform:none}}
+@media(max-width:600px){.duo,.nums,.cb-row{grid-template-columns:minmax(0,1fr)}.why{font-size:14px}.what{font-size:17px}.nums{gap:12px}.opt{font-size:14.5px;padding:8px 12px}.lead{font-size:16px;margin-bottom:14px}.meta{gap:6px}.meta li{font-size:13.5px;padding:5px 10px}}
+</style>
+</head>
+<body>
+<div id="survey">
+<header class="wrap">
+  <div class="who">
+    <svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ff2e7e"/><g transform="rotate(45 32 32)" fill="#fff"><circle cx="32" cy="19" r="11"/><rect x="27.5" y="21" width="9" height="33" rx="4.5"/><rect x="28" y="5" width="8" height="12" fill="#ff2e7e"/><circle cx="32" cy="16.5" r="4" fill="#ff2e7e"/></g><path fill="#fff" d="M18 10Q19.5 16.5 26 18Q19.5 19.5 18 26Q16.5 19.5 10 18Q16.5 16.5 18 10Z"/><path fill="#fff" d="M46 40.5Q46.9 44.6 51 45.5Q46.9 46.4 46 50.5Q45.1 46.4 41 45.5Q45.1 44.6 46 40.5Z"/></svg>
+    <div class="who-t">
+      <b>Havas Tamás</b>
+      <span>AI Guy – az AI mindenes</span>
+      <span class="ct"><a href="tel:+36207762891">+36 20 776 2891</a><a href="mailto:azaimindenes@gmail.com">azaimindenes@gmail.com</a></span>
+    </div>
+  </div>
+  <p class="step">Munkafolyamat-előfelmérő</p>
+  <h1>Hol megy el a legtöbb idő a vállalkozásában?</h1>
+  <p class="what">Mit is csinál az AI mindenes?</p>
+  <p class="lead">Vállalkozásoknak készítek egyedi AI-megoldásokat, amelyek segítik az idő és a termelékenység optimalizálását. A kérdőív abban segít, hogy előre felmérjük, hol érdemes kezdeni: hol folyik el a legtöbb idő, és hol lehetne termelékenyebb a munka. A kitöltéstől számított 3 munkanapon belül jelentkezem, az Ön által választott formában.</p>
+  <p class="why"><b>Miért 3 nap?</b> Ígérhetnék 24 órát, és a kiértékelést rábízhatnám az AI-ra. De szerintem felügyelet nélkül pontatlan és felületes eredményt adna. Az AI remek társ a munkában, ha ésszel használjuk, de vannak helyzetek, amikor emberi értékítéletre van szükség. Ezért a válaszait személyesen nézem át.</p>
+  <ul class="meta"><li>Kb. 8 perc</li><li>Szinte csak kattintás</li><li>Ingyenes</li><li class="key">Amit nem tud, hagyja ki</li></ul>
+  <div class="call cb" id="cb">
+    <p>📞 Inkább elmondaná? Adja meg a telefonszámát, és én keresem meg Önt. A telefonos egyeztetés kb. tíz percet vesz igénybe.</p>
+    <button type="button" class="cb-open" id="cb_open" aria-expanded="false" aria-controls="cb_form">Visszahívást kérek</button>
+    <form class="cb-form" id="cb_form" hidden novalidate>
+      <div class="cb-row">
+        <label><span class="mini">Telefonszám</span><input type="tel" id="cb_tel" name="cb_tel" autocomplete="tel" inputmode="tel"></label>
+        <label><span class="mini">Név (nem kötelező)</span><input type="text" id="cb_nev" name="cb_nev" autocomplete="name"></label>
+      </div>
+      <label class="tick"><input type="checkbox" id="cb_ok"><span class="box" aria-hidden="true"></span><span>Hozzájárulok, hogy Havas Tamás a telefonszámomat és a nevemet kizárólag a visszahíváshoz használja fel, és legkésőbb 90 napon belül törölje.</span></label>
+      <input type="text" id="cb_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="main" id="cb_send">Kérem a visszahívást</button>
+      <p class="cb-msg" id="cb_msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span class="num" id="num">0%</span></div>
+  <nav class="scroll" id="nav" aria-label="Részek"></nav>
+</div></div>
+<main class="wrap">
+  <form id="f" novalidate></form>
+</main>
+<footer class="wrap">A válaszai csak akkor jutnak el hozzám, amikor az Elküldöm gombra kattint. Addig a félig kitöltött válaszokat csak az Ön böngészője jegyzi meg, hogy később folytathassa.</footer>
+</div>
+
+<div id="kesz" hidden>
+  <header class="wrap kh">
+    <p class="step">Munkafolyamat-előfelmérő</p>
+    <h1 id="k_title">Köszönöm!</h1>
+  </header>
+  <main class="wrap">
+    <div class="sendbox" id="sendbox" aria-live="polite"><p id="sendst"></p><span id="sendsub"></span><div class="btns" id="sendbtns" hidden><button type="button" class="main" id="send">Elküldöm</button></div></div>
+    <section class="ef" id="ef">
+      <h2 class="s">Az előfelmérés eredménye</h2>
+      <p class="sub">Gyors becslés a válaszai alapján, óvatosan számolva. A részleteket személyesen nézem át, mielőtt bármit ígérnék.</p>
+      <ol class="efs" id="ef_steps">
+        <li data-st="wait"><span class="ic" aria-hidden="true"></span><span>Válaszok összesítve</span></li>
+        <li data-st="wait"><span class="ic" aria-hidden="true"></span><span id="ef_s2">Óraszám és megtakarítás kiszámolva</span></li>
+        <li data-st="wait"><span class="ic" aria-hidden="true"></span><span id="ef_s3">Elküldés</span></li>
+      </ol>
+      <div class="flow efc" id="ef_card">
+        <p class="fs" id="ef_task"></p>
+        <div class="nums">
+          <div><b id="ef_now">–</b><small id="ef_nowl">óra havonta most</small></div>
+          <div class="hl"><b id="ef_sav">–</b><small>óra szabadulhat fel havonta</small></div>
+        </div>
+        <div class="efbar" aria-hidden="true"><span class="k"></span><span class="m"></span><span class="v"></span></div>
+        <p class="efleg" aria-hidden="true"><span><i class="dk"></i>marad</span><span><i class="pk"></i>felszabadulhat (40–60%)</span></p>
+        <div class="nums one"><div><b id="ef_day">–</b><small id="ef_dayl">teljes munkanap havonta</small></div></div>
+        <div class="nums one"><div class="hl"><b id="ef_ft">–</b><small id="ef_ftl">értékben havonta</small></div></div>
+        <div class="efw" id="ef_warn" role="note" hidden></div>
+      </div>
+      <p class="efn" id="ef_none" hidden>A becsléshez hiányzott a gyakoriság vagy az időtartam. Ezt a beszélgetésen pótoljuk.</p>
+    </section>
+    <section>
+      <h2 class="s">Mi jön most?</h2>
+      <p class="sub" id="k_sum"></p>
+      <ol class="next" id="k_next"></ol>
+      <p class="call" style="margin-top:18px">📞 Sürgős? Hívjon: <a href="tel:+36207762891">+36 20 776 2891</a></p>
+    </section>
+    <section>
+      <h2 class="s">Saját példány</h2>
+      <p class="sub" style="margin-bottom:12px">Ha szeretné megtartani a válaszait, másolja ki innen.</p>
+      <textarea id="sum" readonly aria-label="Összefoglaló"></textarea>
+      <div class="btns"><button type="button" class="main" id="copy">Másolás</button><button type="button" id="back">← Vissza a kérdőívhez</button></div>
+      <p class="ok" id="ok" role="status"></p>
+    </section>
+  </main>
+  <footer class="wrap">Kérdése van? <a href="mailto:azaimindenes@gmail.com">azaimindenes@gmail.com</a> · <a href="tel:+36207762891">+36 20 776 2891</a></footer>
+</div>
+<script>
+{
+const TEL="+36207762891",PHONE="+36 20 776 2891",MAIL="azaimindenes@gmail.com";
+/* Iparág → a 2. rész „Mi visz el sok időt?” listája */
+const IND={
+ "Építőipar, felújítás, szerelés":["Telefonok, üzenetek, visszahívások","Felmérések, időpontok egyeztetése","Árajánlatok készítése","Ajánlatok utánkövetése","Munkák ütemezése, alvállalkozók","Anyagrendelés, beszállítók","Számlázás, papírok a könyvelőnek","Kintlévőségek, fizetési emlékeztetők","Munkanapló, fotók, dokumentáció","Posztok, hirdetések, értékelések"],
+ "Autó, gép, javítás, szerviz":["Telefonok, üzenetek, visszahívások","Időpontok, előjegyzés","Árajánlatok, költségbecslés","Alkatrész-rendelés, beszállítók","Értesítés az ügyfélnek, ha kész","Munkalapok, nyilvántartás","Számlázás, papírok a könyvelőnek","Kintlévőségek, fizetési emlékeztetők","Garanciális ügyek, reklamációk","Posztok, hirdetések, értékelések"],
+ "Szépség, egészség, wellness":["Időpontfoglalás, lemondások","Emlékeztetők az időpont előtt","Üzenetek, visszatérő kérdések","Vendégek utánkövetése, visszahívása","Posztok, hirdetések, marketing","Készlet, termékrendelés","Számlázás, papírok a könyvelőnek","Vendégkartonok, nyilvántartás","Bérletek, ajándékutalványok","Értékelések megválaszolása"],
+ "Kereskedelem, webshop":["Vevői kérdések, üzenetek","Rendelések feldolgozása","Szállítás, futár, csomagkövetés","Készlet, beszerzés","Termékfeltöltés, termékleírások","Posztok, hírlevél, hirdetések","Visszaküldések, reklamációk","Számlázás, papírok a könyvelőnek","Árak, akciók frissítése","Értékelések megválaszolása"],
+ "Iroda, könyvelés, tanácsadás":["Ügyféllevelek, visszatérő kérdések","Dokumentumok bekérése az ügyfelektől","Időpontok, egyeztetés","Ajánlatok, szerződések összeállítása","Adatok másolgatása programok között","Kimutatások, táblázatok","Számlázás, kintlévőségek","Jegyzetek, összefoglalók megbeszélés után","Határidők követése, emlékeztetők","Posztok, hírlevél, marketing"],
+ "Virtuális asszisztens":["Ügyfelek e-mailjei, üzenetei","Naptárkezelés, időpontok egyeztetése","Adatok másolgatása programok között","Dokumentumok, táblázatok összeállítása","Ügyfélenként ismétlődő feladatok","Óraelszámolás, számlázás az ügyfeleknek","Posztok, közösségi média az ügyfeleknek","Jelentések, összefoglalók az ügyfeleknek","Határidők követése, emlékeztetők","Jegyzetek, összefoglalók megbeszélés után"],
+ "Adatbázis-kezelés":["Kézi adatrögzítés","Adattisztítás, duplikációk, hibák javítása","Adatok másolgatása programok, rendszerek között","Importálás, exportálás, formátumok átalakítása","Kimutatások, riportok összeállítása","Adatkérések, lekérdezések","Ellenőrzés, biztonsági mentés","Számlázás, papírok a könyvelőnek","Felhasználók kérdései, hibabejelentések","Dokumentáció, leírások karbantartása"],
+ "Vendéglátás, szállás, rendezvény":["Foglalások, lemondások","Vendégüzenetek, visszatérő kérdések","Ajánlatok rendezvényre, csoportoknak","Értékelések megválaszolása","Beosztás, munkaidő","Beszerzés, rendelés","Posztok, hirdetések, marketing","Számlázás, papírok a könyvelőnek","Menü, árak, nyitvatartás frissítése","Takarítás, vendégváltás ütemezése"]
+};
+const ALT=["Telefonok, üzenetek, visszahívások","E-mailek, visszatérő kérdések","Árajánlatok készítése","Időpontok, egyeztetés","Számlázás, papírok a könyvelőnek","Kintlévőségek, fizetési emlékeztetők","Adatok másolgatása programok között","Posztok, hirdetések, marketing","Kimutatások, táblázatok","Betanítás, ugyanazok a belső kérdések"];
+/* Gyakoriság: alkalom havonta (naponta = 21,7 munkanap, hetente = 4,3 hét, „néhányszor” = 3). Időtartam: perc, a sáv közepe. */
+const FREQ={"Naponta többször":65,"Naponta":21.7,"Hetente néhányszor":13,"Hetente":4.3,"Havonta néhányszor":3,"Havonta vagy ritkábban":1};
+const DUR={"5 percnél rövidebb":3,"5–15 perc":10,"15–30 perc":22.5,"30–60 perc":45,"1–2 óra":90,"2 óránál több":150};
+const LO=.4,HI=.6,DEF_RATE=5000,KEY="ai-elofelmero-v1",KKEY=KEY+"-k";
+/* túlzó számok: havi 120 óra, illetve 50 000 Ft/óra fölött figyelmeztetünk; teljes munkaidő = 40 óra × 4,3 hét ≈ 172 óra */
+const BIG_H=120,BIG_RATE=50000,fullT=h=>h>172?"több, mint egy teljes munkaidő":"közel egy teljes munkaidő";
+const NEXT=["<b>3 munkanapon belül jelentkezem,</b> és megmondom, megéri-e hozzányúlni.",
+ "<b>Ha megéri, 20 perc beszélgetés</b> telefonon vagy személyesen. Készülni nem kell.",
+ "<b>Utána írásban megkapja a tervet:</b> most és ahogy mehetne, mit végez gép és miről dönt ember, mennyi időt spórol, milyen eszközzel, mennyiért. A többi időrablót is rangsorolom."];
+const S=[
+{id:"vall",n:"Vállalkozás",t:"A vállalkozása",s:"Úgy jelöljön, ahogy most megy, nem ahogy mennie kéne. A becslés is jó.",q:[
+ {id:"iparag",t:"Mivel foglalkozik?",ty:"radio",o:Object.keys(IND),other:"Más? Írja ide."},
+ {id:"letszam",t:"Hányan dolgoznak a vállalkozásban?",ty:"radio",o:["Egyedül vagyok","2–5 fő","6–15 fő","16 fő felett"]},
+ {id:"online",t:"Hol találják meg a vállalkozását az interneten?",h:"Jelölje mindet.",ty:"check",o:["Weboldal, webshop","Facebook","Instagram","TikTok","LinkedIn","Google Térkép (cégprofil)","Még sehol"]},
+ {id:"hirdetes",t:"Szokott hirdetésre költeni?",h:"Facebook, Google, újság, szórólap: minden számít.",ty:"radio",o:["Rendszeresen, havonta","Néha, alkalmanként","Kipróbáltam, de abbahagytam","Nem hirdetek"]},
+ {id:"csatorna",t:"Honnan jönnek a megkeresések?",h:"Jelölje mindet.",ty:"check",o:["Telefon","Viber, WhatsApp","Messenger, Instagram","E-mail","Weboldal, űrlap","Ajánlás, személyesen","Hirdetési vagy közvetítő oldal"]}
+]},
+{id:"ido",n:"Időrablók",t:"Hol megy el az idő?",s:"Itt azokat a feladatokat keressük, amelyek a vállalkozás működtetésével járnak, de elviszik az idejét, vagy visszafogják a teljesítményt: például üzenetek, egyeztetés, papírmunka.",q:[
+ {id:"rablo",t:"Mi visz el ebből sok időt?",h:"Jelölje mindet, ami sok időt visz.",ty:"check",dyn:1,other:"Más? Írja ide."},
+ {id:"fo",t:"Ezek közül melyik zavarja a legjobban?",h:"Egyet vagy kettőt jelöljön: első körben ezekre koncentrálunk.",ty:"check",dyn:1,max:2},
+ {id:"ism",t:"Az összes bejelölt feladat együtt hetente nagyjából hány órát vesz el Öntől?",h:"Csak a saját idejét számolja. A megérzése is jó.",ty:"radio",o:["3 óránál kevesebb","3–6 óra","6–10 óra","10–20 óra","Több mint 20 óra","Nem tudom"]}
+]},
+{id:"kozel",n:"Közelről",t:"A legnagyobb időrabló közelről",s:"A válaszaiból lent kirajzolódik a feladata, órában és forintban.",pill:1,card:1,q:[
+ {id:"most",t:"Hogyan megy ez most?",h:"Többet is jelölhet.",ty:"check",col:1,o:["Fejben, füzetben, később pótolom","Kézzel csinálom (telefon, Excel, Word, e-mail)","Sablonból, de mindig átírom","Van rá program, de sok a kézi munka","Valaki más csinálja (kolléga, családtag, könyvelő)"]},
+ {id:"gyakhossz",t:"Milyen gyakran, és meddig tart egy alkalom?",h:"Csak az irodai részt számolja, a kiszállást és a helyszíni munkát ne.",ty:"pair"},
+ {id:"csuszik",t:"Mi csúszik el emiatt?",h:"Többet is jelölhet.",ty:"check",o:["Késik vagy elmarad a visszahívás","Késik a válasz, máshoz megy az ügyfél","Elírás, kimarad valami","Késik a számla vagy a fizetés","Este, hétvégén csinálom","Semmi, csak sok időt visz"]},
+ {id:"elusz",t:"Az elmúlt egy hónapban hány munkát kellett visszamondania, vagy mondtak vissza az ügyfelei emiatt?",h:"Az is számít, ha egy érdeklődőt nem tudott időben visszahívni, és máshoz fordult.",ty:"radio",o:["Egy sem","1","2–3","4 vagy több","Nem tudom"]}
+]},
+{id:"kuld",n:"Küldés",t:"Utolsó lépés",s:"Pár kattintás, az elérhetősége, és kész.",end:1,q:[
+ {id:"ai",t:"Próbált már AI-t vagy automatizálást a munkájában?",ty:"radio",o:["Még nem","ChatGPT-t néha használok","Próbáltam valamit, de nem vált be","Már fut valami, ezt bővíteném"]},
+ {id:"felelem",t:"Mi tartja vissza leginkább?",h:"Többet is jelölhet.",ty:"check",o:["Hogy hibázik az ügyfél előtt","Az adatok biztonsága","Hogy drága lesz","Hogy bonyolult lesz, nincs időm beletanulni","Hogy végül nem fogjuk használni","Semmi, kezdjük"]},
+ {id:"oktatas",t:"Érdekelné, hogy a munkatársait is betanítsam az AI használatára?",h:"A cégben érintett feladatokon mutatom meg nekik, hogyan használják jól és biztonságosan. Ha még nem használták, előbb alapszintre hozom őket. A válasz semmire nem kötelezi.",ty:"radio",o:["Igen, érdekel","Nem, most nem"],when:()=>{const l=one("letszam");return !!l&&l!=="Egyedül vagyok"}},
+ {id:"kontakt",t:"Hogyan érem el?",h:"A nevét és legalább egy elérhetőséget kérem.",ty:"contact",f:[["nev","Név","name","text"],["ceg","Vállalkozás neve (nem kötelező)","organization","text"],["telefon","Telefonszám","tel","tel"],["email","E-mail cím","email","email"]]},
+ {id:"kapcs",t:"Hogyan keressem?",ty:"radio",col:1,o:["Hívjon fel minél előbb, ez már ég","Hívjon fel, nem sürgős","Előbb írásban kérném, e-mailben"]},
+ {id:"extra",t:"Miben segíthetek még?",h:"Jelölje be, ami érdekli, és erről is beszélünk.",ty:"check",col:1,opt:1,o:["Új weboldal vagy a meglévő frissítése","Webshop készletkezeléssel","Adatbázis kiépítése vagy rendbetétele","Hogy a Google és a ChatGPT Önt is mutassa, amikor valaki olyat keres, amit Ön kínál","Hirdetések készítése, hatékonyabbá tétele","Instagram- és Facebook-posztok automatikusan","E-mailek automatikus kezelése","Feladat- és készletkezelés automatizálása","Többlépcsős folyamatok átlátása, felügyelete, automatizálása","AI-ügyfélszolgálat éjjel-nappal (weboldalon, Messengerben)","Online időpontfoglalás automatikus emlékeztetővel","Automatikus kimutatások: bevétel, munkák, készlet","AI-alapok betanítása Önnek vagy a csapatának, hogy a napi munkában is időt nyerjen vele"]},
+ {id:"otlet",t:"Ha van egy konkrét folyamat, amit szeretne automatizálni, vagy részeit átadná egy betanított AI-asszisztensnek, vagy bármi konkrét ötlete van, miben tudnék segíteni, azt most írja meg nyugodtan itt.",h:"Ide annyit írhat, amennyit szeretne. Ha valami idegesíti, azt is írja meg. Telefonon be is diktálhatja a billentyűzet mikrofonjával.",ty:"area",opt:1},
+ {id:"hozzajar",t:"Adatkezelés: kérem, pipálja be",ty:"consent",l:"Hozzájárulok, hogy Havas Tamás (AI Guy) a válaszaimat kizárólag a felméréshez, a munkafolyamat-terv elkészítéséhez és az együttműködéshez használja fel. Harmadik félnek nem adja ki, és kérésemre, de legkésőbb a munkafolyamat lezárásától számított 90 napon belül törli. Ha nem jön létre együttműködés, a 90 nap az első válaszától számít."}
+]}];
+const el=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tag=q=>q.opt?` <span class="opt-tag">(nem kötelező)</span>`:"";
+const hint=q=>q.h?`<span class="hint">${esc(q.h)}</span>`:"";
+const chips=(name,list,kind)=>list.map(o=>`<label class="opt"><input type="${kind}" name="${name}" value="${esc(o)}">${esc(o)}</label>`).join("");
+const PRIV=`<details class="priv"><summary>Adatkezelés röviden</summary><ul>
+<li><b>Ki kezeli:</b> Havas Tamás (AI Guy – az AI mindenes), ${MAIL}, ${PHONE}.</li>
+<li><b>Mit:</b> amit ebben az űrlapban megad.</li>
+<li><b>Mire:</b> a visszajelzésre, a felmérésre és a munkafolyamat-terv elkészítésére. Harmadik félnek nem adom ki.</li>
+<li><b>Hol:</b> a saját Google-fiókomban (Google Táblázat és Gmail).</li>
+<li><b>Meddig:</b> kérésére törlöm, legkésőbb 90 nappal az együttműködés lezárása után, vagy ha nem lesz együttműködés, az első válaszom után.</li>
+<li><b>Jogai:</b> kérhet másolatot, javítást vagy törlést, és panaszt tehet a Nemzeti Adatvédelmi és Információszabadság Hatóságnál (naih.hu).</li>
+</ul></details>`;
+const CARD=`<div class="flow" id="card" aria-live="polite">
+<h3 id="c_t">Így néz ki most a feladata</h3>
+<p class="fs">A válaszaiból rajzolódik ki, ahogy kattint. Ebből indulok ki, amikor jelentkezem.</p>
+<div class="nums">
+<div><b id="n_now">–</b><small id="n_nowl">óra havonta most, ezen az egy feladaton</small></div>
+<div class="hl"><b id="n_sav">–</b><small>óra szabadulhat fel havonta, óvatos becsléssel</small></div>
+</div>
+<label class="rate" for="oradij"><span class="rt">👇 Írja be ide, mennyit ér egy munkaórája</span><span class="unit"><input type="number" inputmode="numeric" min="0" step="500" id="oradij" name="oradij" placeholder="pl. 8000"><span>Ft/óra</span></span><span class="rs">Csak a becsléshez kell. Ha nem tudja, vagy nem adná meg, hagyja üresen, ${DEF_RATE} Ft-tal számolok.</span></label>
+<div class="nums one"><div><b id="n_ft">–</b><small id="n_ftl">ennyit ér havonta a felszabaduló idő</small></div></div>
+<p class="fs2" id="n_note"></p>
+<ol class="fl" id="fl"></ol>
+<details class="how"><summary>Hogyan számoltam?</summary><div id="formula"></div></details>
+</div>`;
+const END=`<div class="promise"><h3>Mi történik, ha elküldi?</h3><ol class="next">${NEXT.map(x=>`<li>${x}</li>`).join("")}</ol>
+<p class="price">Ingyenes, és nem kötelez semmire. Ha belevágunk: egyszeri díj, benne az első év karbantartása, havidíj nincs. Akkor fizet, amikor már működik.</p></div>
+<div class="btns"><button type="button" class="main" id="make">Elküldöm</button><button type="button" id="clear">Újrakezdés</button></div>
+<p class="warn" id="warn" role="alert"></p>
+<input type="text" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">`;
+const field=q=>{
+ const lab=`${esc(q.t)}${tag(q)}${hint(q)}`;
+ if(q.ty==="area")return `<div class="q" id="q_${q.id}"><label class="t" for="${q.id}">${lab}</label><textarea id="${q.id}" name="${q.id}" class="huge"></textarea></div>`;
+ if(q.ty==="contact")return `<div class="q" id="q_${q.id}"><span class="t">${lab}</span><div class="duo">${q.f.map(([id,l,ac,ty])=>`<label><span class="mini">${esc(l)}</span><input type="${ty}" id="${id}" name="${id}" autocomplete="${ac}"${ty==="tel"?' inputmode="tel"':""}></label>`).join("")}</div></div>`;
+ if(q.ty==="pair")return `<div class="q" id="q_${q.id}"><span class="t">${lab}</span><div class="pairs" id="${q.id}_o"></div></div>`;
+ if(q.ty==="consent")return `<div class="q" id="q_${q.id}"><span class="t">${esc(q.t)}</span><label class="opt cons"><input type="checkbox" id="${q.id}" name="${q.id}" value="igen"><span class="box" aria-hidden="true"></span><span>${esc(q.l)}</span></label>${PRIV}</div>`;
+ const kind=q.ty==="radio"?"radio":"checkbox";
+ const oth=q.other?`<input type="text" class="other" name="${q.id}_x" id="${q.id}_x" placeholder="${esc(q.other)}" aria-label="${esc(q.other)}">`:"";
+ return `<fieldset class="q" id="q_${q.id}"${q.max?` data-max="${q.max}"`:""}><legend>${lab}</legend><div class="opts${q.col?" col":""}" id="${q.id}_o">${q.dyn?"":chips(q.id,q.o,kind)}</div>${oth}</fieldset>`;
+};
+const f=el("f");
+f.innerHTML=S.map((s,i)=>`<section id="${s.id}"><p class="step">${i+1}. rész a ${S.length}-ből</p><h2 class="s">${esc(s.t)}</h2><p class="sub">${esc(s.s)}</p>${s.pill?'<p class="pill" id="pill" hidden></p>':""}${s.q.map(field).join("")}${s.card?CARD:""}${s.end?END:""}</section>`).join("");
+el("nav").innerHTML=S.map((s,i)=>`<a href="#${s.id}" data-s="${s.id}">${i+1}. ${esc(s.n)}</a>`).join("");
+/* részlinkek: JS-sel görget, mert beágyazott nézőkben (claude.ai-bemutató, telefonos fájl-előnézet) a sima #-ugrás nem mindig működik */
+el("nav").addEventListener("click",e=>{const a=e.target.closest("a[data-s]"),t=a&&el(a.dataset.s);if(!t)return;e.preventDefault();
+ t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+el("k_next").innerHTML=NEXT.map(x=>`<li>${x}</li>`).join("");
+const QS=S.flatMap(s=>s.q),Q=Object.fromEntries(QS.map(q=>[q.id,q]));
+const MAIN=QS.filter(q=>!q.opt&&q.ty!=="consent");
+/* feltételes kérdés (when): csak akkor látszik, és csak akkor számít a haladásba és az összefoglalóba, ha a feltétele teljesül */
+const vis=q=>!q.when||q.when();
+const whenUI=()=>{for(const q of QS)if(q.when){const b=el("q_"+q.id);if(b)b.hidden=!q.when()}};
+const picked=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>e.value);
+const one=n=>picked(n)[0]||"";
+const txt=id=>{const e=el(id);return e?e.value.trim():""};
+const val=q=>{
+ if(q.ty==="pair")return ghLines().join(" | ");
+ if(q.ty==="contact")return q.f.map(([id])=>txt(id)).filter(Boolean).join(" · ");
+ if(q.ty==="area")return txt(q.id);
+ if(q.ty==="consent")return el(q.id).checked?"igen":"";
+ const v=picked(q.id);const x=q.other?txt(q.id+"_x"):"";if(x)v.push(x);return v.join(q.ty==="check"?" · ":", ");
+};
+const full=q=>{
+ if(q.ty==="pair")return slots().every(t=>{const v=GH[t]||{};return !!(v.g&&v.h)});
+ if(q.ty==="contact")return !!txt("nev")&&!!(txt("telefon")||txt("email"));
+ return !!val(q);
+};
+/* ---------- dinamikus listák: iparág → időrablók → a legnagyobb időrabló ---------- */
+const FMAX=2;
+let selR=[],selF=[],selFauto=false,lastX="",GH={};
+/* a kiválasztott (legfeljebb 2) feladat; ha még nincs kiválasztva, egy névtelen hely */
+const slots=()=>selF.length?selF:[""];
+const ghLines=()=>{const ts=slots();return ts.map(t=>{const v=GH[t]||{};return v.g||v.h?`${ts.length>1?t+": ":""}${v.g||"?"}, egy alkalom ${v.h||"?"}`:""}).filter(Boolean)};
+const kozelT=()=>selF.length>1?"A két legnagyobb időrabló közelről":"A legnagyobb időrabló közelről";
+const rList=()=>IND[one("iparag")]||ALT;
+const renderR=()=>{
+ const list=rList(),box=el("rablo_o"),k=list.join("|");
+ if(box.dataset.k!==k){box.dataset.k=k;box.innerHTML=chips("rablo",list,"checkbox");selR=selR.filter(v=>list.includes(v))}
+ for(const b of box.querySelectorAll("input"))b.checked=selR.includes(b.value);
+};
+const renderF=()=>{
+ const o=picked("rablo"),x=txt("rablo_x");if(x&&!o.includes(x))o.push(x);
+ const box=el("fo_o"),k=o.join("|");
+ if(box.dataset.k!==k){box.dataset.k=k;box.innerHTML=o.length?chips("fo",o,"checkbox"):`<p class="empty-o">Előbb jelöljön fent legalább egyet.</p>`}
+ selF=selF.filter(v=>o.includes(v)).slice(0,FMAX);
+ if(o.length===1&&!selF.length){selF=[o[0]];selFauto=true}
+ else if(o.length>1&&selFauto){selF=[];selFauto=false}
+ for(const b of box.querySelectorAll("input"))b.checked=selF.includes(b.value);
+};
+/* gyakoriság + időtartam minden kiválasztott feladathoz; a válasz feladatonként marad meg (GH), átkattintáskor sem keveredik */
+const renderP=()=>{
+ if(selF.length&&GH[""]&&!GH[selF[0]]){GH[selF[0]]=GH[""];delete GH[""]}
+ const box=el("gyakhossz_o"),ts=slots(),k=ts.join("|");
+ if(box.dataset.k!==k){box.dataset.k=k;
+  box.innerHTML=ts.map((t,i)=>{const sx=i?"2":"";return `<div class="pair">${ts.length>1?`<p class="tn">${i+1}. ${esc(t)}</p>`:""}<fieldset><legend class="mini">Milyen gyakran?</legend><div class="opts">${chips("gyak"+sx,Object.keys(FREQ),"radio")}</div></fieldset><fieldset><legend class="mini">Egy alkalom</legend><div class="opts">${chips("hossz"+sx,Object.keys(DUR),"radio")}</div></fieldset></div>`}).join("")}
+ ts.forEach((t,i)=>{const v=GH[t]||{},sx=i?"2":"";
+  for(const b of box.querySelectorAll(`input[name="gyak${sx}"]`))b.checked=b.value===v.g;
+  for(const b of box.querySelectorAll(`input[name="hossz${sx}"]`))b.checked=b.value===v.h});
+};
+const limit=()=>{for(const fs of f.querySelectorAll("fieldset[data-max]")){const m=+fs.dataset.max,boxes=[...fs.querySelectorAll(".opts input")],n=boxes.filter(b=>b.checked).length;
+ for(const b of boxes){const off=!b.checked&&n>=m;b.disabled=off;b.parentElement.classList.toggle("off",off)}}};
+const pill=()=>{const p=el("pill"),n=selF.length;p.hidden=!n;p.textContent=n?`${n>1?"Ezekkel":"Ezzel"} foglalkozunk: ${selF.join(" + ")}`:"";el("kozel").querySelector("h2.s").textContent=kozelT()};
+/* ---------- óvatos becslés: a mostani idő 40–60%-a, kerekítve ---------- */
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,"").replace(",","."));return isFinite(n)&&n>0?n:null};
+const est=()=>{const parts=[];
+ for(const t of slots()){const v=GH[t]||{},g=FREQ[v.g],h=DUR[v.h];if(g&&h)parts.push({t,g,h})}
+ if(!parts.length)return null;
+ const r0=num(el("oradij").value),now=parts.reduce((a,p)=>a+p.g*p.h/60,0);
+ return{now,lo:now*LO,hi:now*HI,rate:r0||DEF_RATE,rateDef:!r0,parts,partial:parts.length<slots().length}};
+const loc=(n,d=1)=>n.toLocaleString("hu-HU",{maximumFractionDigits:d});
+const rh=h=>h<3?Math.round(h*2)/2:Math.round(h);
+const fh=h=>loc(rh(h));
+const rangeH=(a,b)=>{const x=fh(a),y=fh(b);return x===y?x:`${x}–${y}`};
+const rft=n=>n<10000?Math.round(n/1000)*1000:n<100000?Math.round(n/5000)*5000:n<1e6?Math.round(n/10000)*10000:Math.round(n/100000)*100000;
+const rangeFt=(a,b)=>{a=rft(a);b=rft(b);
+ const u=n=>n>=1e6?"millió":"ezer",v=n=>n>=1e6?loc(n/1e6):loc(n/1000,0);
+ if(a===b)return `${v(a)} ${u(a)} Ft`;
+ return u(a)===u(b)?`${v(a)}–${v(b)} ${u(b)} Ft`:`${v(a)} ${u(a)} – ${v(b)} ${u(b)} Ft`};
+const card=()=>{
+ const set=(id,t)=>{el(id).textContent=t};
+ const ol=el("fl");ol.textContent="";
+ const add=(t,n,c)=>{const li=document.createElement("li");li.textContent=t;li.dataset.n=n;if(c)li.className=c;ol.appendChild(li)};
+ const cs=val(Q.csatorna);
+ add(cs?`Indul: ${cs}`:"Honnan jönnek a megkeresések? (1. rész)","▶",cs?"trig":"trig empty");
+ const n=selF.length;set("c_t",n>1?"Így néz ki most a két feladata":"Így néz ki most a feladata");
+ add(n?`${n>1?"Feladatok":"Feladat"}: ${selF.join(" + ")}`:"Melyik a legnagyobb időrabló? (2. rész)","1",n?"":"empty");
+ const m=val(Q.most);add(m?`Most: ${m}`:"Hogyan megy most? (fent)","2",m?"":"empty");
+ const gl=ghLines();add(gl.length?gl.join("\n"):"Milyen gyakran, és meddig tart? (fent)","3",gl.length?"":"empty");
+ const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+ const c=picked("csuszik").filter(x=>!x.startsWith("Semmi"));
+ if(c.length)add(`Elcsúszik: ${c.map(lc).join(" · ")}`,"!","hot");
+ const e=one("elusz");if(e&&e!=="Egy sem"&&e!=="Nem tudom")add(`Elmaradt munka az elmúlt hónapban: ${e}`,"!","hot");
+ const r=est(),F=el("formula");F.textContent="";
+ set("n_nowl",`óra havonta most, ${(r?r.parts.length:n)>1?"ezen a két feladaton":"ezen az egy feladaton"}`);
+ if(!r){["n_now","n_sav","n_ft"].forEach(i=>set(i,"–"));set("n_ftl","ennyit ér havonta a felszabaduló idő");
+  set("n_note","Jelölje be fent, milyen gyakran és meddig tart, és itt megjelenik a becslés.");return}
+ set("n_now",r.now<1?"<1":`≈ ${fh(r.now)}`);
+ set("n_sav",rangeH(r.lo,r.hi));
+ set("n_ft",rangeFt(r.lo*r.rate,r.hi*r.rate));
+ set("n_ftl",`ennyit ér havonta, ${loc(r.rate,0)} Ft-os óradíjjal${r.rateDef?" (alapérték, fent átírhatja)":""}`);
+ set("n_note",(r.now>BIG_H?`Ez ${fullT(r.now)}. Ha nem stimmel, nézze meg fent a gyakoriságot és az időtartamot.`:`Csak az irodai részt számoltam, a kiszállást és a helyszíni munkát nem. Egy évre vetítve kb. ${rangeFt(r.lo*r.rate*12,r.hi*r.rate*12)}.`)+(r.rate>BIG_RATE?` A ${loc(r.rate,0)} Ft-os óradíj szokatlanul magas: ha elírta, vagy napi, illetve havi összeget írt be, javítsa.`:"")+(r.partial?" Az egyik feladatnál még hiányzik a gyakoriság vagy az időtartam, az még nincs benne.":""));
+ const two=r.parts.length>1,ml=r.parts.map(p=>`${two?p.t+": ":""}${loc(p.g)} alkalom havonta × ${loc(p.h)} perc = ${loc(p.g*p.h/60)} óra`).join("; ");
+ [`Most: ${ml}${two?`; összesen ${loc(r.now)} óra`:""}. A „naponta” 21,7 munkanapot jelent havonta, a „hetente” 4,3 hetet, a „néhányszor” hármat. Az időtartamnál a sáv közepével számolok.`,
+  `Felszabadulhat: a mostani idő 40–60%-a. Ennél többet csak a terv után ígérek, mert az ellenőrzés és a döntés Önnél marad.`,
+  `Forintban: felszabaduló óra × óradíj (${loc(r.rate,0)} Ft${r.rateDef?", alapérték, írja át a sajátjára":""}). Kerekítve mutatom, mert ez becslés, nem mérés.`
+ ].forEach(s=>{const p=document.createElement("p");p.textContent=s;F.appendChild(p)});
+};
+const prog=()=>{
+ const M=MAIN.filter(vis),n=M.filter(full).length,p=Math.round(n/M.length*100);
+ el("fill").style.width=p+"%";el("num").textContent=p+"%";
+ for(const s of S)document.querySelector(`[data-s="${s.id}"]`).classList.toggle("done",s.q.filter(q=>!q.opt&&q.ty!=="consent"&&vis(q)).every(full));
+};
+/* ---------- mentés a böngészőbe + kitöltési idő ---------- */
+let K={sid:null,sent:null,t0:null,act:0,last:null};
+try{K=Object.assign(K,JSON.parse(localStorage.getItem(KKEY)||"{}"))}catch(e){}
+const saveK=()=>{try{localStorage.setItem(KKEY,JSON.stringify(K))}catch(e){}};
+const tick=()=>{const n=Date.now();if(!K.t0)K.t0=n;if(K.last&&n-K.last<120000)K.act+=n-K.last;K.last=n;saveK()};
+const mins=()=>Math.max(1,Math.round(K.act/60000));
+const wall=()=>K.t0?Math.max(1,Math.round((Date.now()-K.t0)/60000)):0;
+const DYN=/^(rablo|fo|gyak2?|hossz2?)$/;
+const save=()=>{const d={};
+ for(const e of f.elements){if(!e.name||DYN.test(e.name))continue;
+  if(e.type==="radio"||e.type==="checkbox"){if(e.checked)(d[e.name]=d[e.name]||[]).push(e.value)}else if(e.value)d[e.name]=e.value}
+ d.rablo=selR;d.fo=selF;d.foAuto=selFauto;d.gh=GH;
+ try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const load=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+ if(!d)return;
+ for(const e of f.elements){if(!e.name||!(e.name in d)||DYN.test(e.name))continue;
+  if(e.type==="radio"||e.type==="checkbox")e.checked=[].concat(d[e.name]).includes(e.value);else e.value=d[e.name]}
+ selR=[].concat(d.rablo||[]);selF=[].concat(d.fo||[]).filter(Boolean).slice(0,FMAX);selFauto=!!d.foAuto;lastX=txt("rablo_x");
+ GH=d.gh&&typeof d.gh==="object"?d.gh:{};
+ /* korábbi mentés (egy feladat, gyak/hossz egy-egy rádiógomb): átvesszük az első feladathoz */
+ if(!d.gh&&(d.gyak||d.hossz))GH[selF[0]||""]={g:[].concat(d.gyak||[])[0]||"",h:[].concat(d.hossz||[])[0]||""}};
+const refresh=()=>{whenUI();renderR();renderF();renderP();limit();pill();card();prog()};
+const onEdit=e=>{
+ const t=e.target;
+ if(t.name==="rablo")selR=picked("rablo");
+ if(t.name==="fo"){selF=picked("fo").slice(0,FMAX);selFauto=false}
+ if(/^(gyak|hossz)2?$/.test(t.name)){const sx=t.name.endsWith("2")?"2":"",tk=slots()[sx?1:0];if(tk!==undefined)GH[tk]={g:one("gyak"+sx),h:one("hossz"+sx)}}
+ if(t.id==="rablo_x"){const nx=txt("rablo_x");if(lastX&&lastX!==nx){selF=selF.map(v=>v===lastX?nx:v).filter(Boolean);if(GH[lastX]){if(nx)GH[nx]=GH[lastX];delete GH[lastX]}}lastX=nx}
+ tick();refresh();save();
+};
+f.addEventListener("input",onEdit);
+f.addEventListener("change",onEdit);
+f.addEventListener("submit",e=>e.preventDefault());
+/* szabad szöveg: ha egy sor „1.”, „2)” vagy „-” jellel kezdődik, Enterre a következő sor magától kapja a következő számot vagy jelet;
+   üres pontnál az Enter lezárja a listát. Shift+Enter: sima új sor. A keydown a gépi billentyűzetnek, a beforeinput a telefonos billentyűzeteknek kell. */
+let listBusy=false,plainNL=false;
+const insT=(ta,t)=>{listBusy=true;let ok=false;try{ok=document.execCommand(t?"insertText":"delete",false,t)}catch(x){}
+ if(!ok){const s=ta.selectionStart;ta.setRangeText(t,s,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input",{bubbles:true}))}listBusy=false};
+const listEnter=ta=>{const v=ta.value,s=ta.selectionStart;if(s!==ta.selectionEnd)return false;
+ const ls=v.lastIndexOf("\n",s-1)+1,m=v.slice(ls,s).match(/^(\s*)(?:(\d{1,3})([.)])|([-–•*]))\s+(.*)$/);if(!m)return false;
+ const[,ind,n,sep,bul,rest]=m;
+ if(!rest.trim()){ta.setSelectionRange(ls,s);insT(ta,"");return true}
+ insT(ta,"\n"+ind+(n?`${+n+1}${sep} `:`${bul} `));return true};
+const isTA=t=>t&&t.tagName==="TEXTAREA"&&!t.readOnly;
+f.addEventListener("keydown",e=>{if(!isTA(e.target)||e.key!=="Enter"||e.isComposing)return;
+ if(e.shiftKey||e.altKey||e.ctrlKey||e.metaKey){plainNL=true;setTimeout(()=>{plainNL=false});return}
+ if(listEnter(e.target))e.preventDefault()});
+f.addEventListener("beforeinput",e=>{if(!listBusy&&!plainNL&&isTA(e.target)&&(e.inputType==="insertLineBreak"||e.inputType==="insertParagraph")&&!e.isComposing&&listEnter(e.target))e.preventDefault()});
+/* tartalék: ha a billentyűzet úgy tett új sort, hogy a fenti kettő nem kapta el (egyes telefonos billentyűzetek, beágyazott nézők), utólag pótoljuk a jelet */
+f.addEventListener("input",e=>{const ta=e.target;
+ if(listBusy||plainNL||!isTA(ta)||!(e.inputType==="insertLineBreak"||e.inputType==="insertParagraph"||(e.inputType==="insertText"&&e.data==="\n")))return;
+ const v=ta.value,s=ta.selectionStart;if(s!==ta.selectionEnd||v[s-1]!=="\n")return;
+ const ps=v.lastIndexOf("\n",s-2)+1,m=v.slice(ps,s-1).match(/^(\s*)(?:(\d{1,3})([.)])|([-–•*]))\s+(.*)$/);if(!m)return;
+ const[,ind,n,sep,bul,rest]=m;
+ if(!rest.trim()){ta.setSelectionRange(ps,s);insT(ta,"");return}
+ insT(ta,ind+(n?`${+n+1}${sep} `:`${bul} `))});
+/* ---------- összefoglaló (ez kerül a táblázatba és az értesítő e-mailbe) ---------- */
+const summary=()=>{
+ const d=new Date(),ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}.`;
+ let t=`MUNKAFOLYAMAT-ELŐFELMÉRŐ – VÁLASZOK\nKitöltve: ${ds} · kb. ${mins()} perc aktív kitöltés (az első kattintástól ${wall()} perc)\n`;
+ t+=`\n== Elérhetőség ==\nNév: ${txt("nev")||"–"}\nVállalkozás: ${txt("ceg")||"–"}\nTelefon: ${txt("telefon")||"–"}\nE-mail: ${txt("email")||"–"}\nHogyan keressem: ${one("kapcs")||"–"}\n`;
+ S.forEach((s,i)=>{const qs=s.q.filter(q=>!["contact","consent","area"].includes(q.ty)&&q.id!=="kapcs"&&vis(q));if(!qs.length)return;
+  t+=`\n== ${i+1}. ${s.id==="kozel"?kozelT():s.t} ==\n`;qs.forEach(q=>{t+=`\n${q.t}\n→ ${val(q)||"(nincs válasz)"}\n`})});
+ const r=est();
+ t+=`\n== Becslés (óvatos: a mostani idő 40–60%-a) ==\n`;
+ t+=r?`Most: kb. ${fh(r.now)} óra havonta ${r.parts.length>1?"ezen a két feladaton":"ezen a feladaton"} (${val(Q.gyakhossz)})${r.partial?"\nAz egyik feladatnál hiányzik a gyakoriság vagy az időtartam, az nincs benne.":""}\nFelszabadulhat: ${rangeH(r.lo,r.hi)} óra havonta, ${rangeFt(r.lo*r.rate,r.hi*r.rate)} (óradíj: ${loc(r.rate,0)} Ft${r.rateDef?", alapérték":""})\n`:`Hiányzik a gyakoriság vagy az időtartam.\n`;
+ t+=`\n== Amit még leírt ==\n${txt("otlet")||"(semmit)"}\n`;
+ t+=`\nHozzájárulás az adatkezeléshez (Havas Tamás, legfeljebb 90 nap): ${el("hozzajar").checked?"igen":"nem"}\n`;
+ return t;
+};
+/* ---------- beküldés: sima POST a script /exec címére, sütik nélkül ----------
+   Ugyanaz a háttér, mint a részletes kérdőívnél. A mostani Code.gs a telefon, v és kitoltesi_perc
+   mezőt külön oszlopba nem írja, de mindhárom benne van az összefoglalóban (Teljes összefoglaló oszlop, e-mail). */
+const API="https://script.google.com/macros/s/AKfycbwTbTyjzaM0Ljfqvs4BTh22Bz1Yf_Yma3dyeNtw-TH0bxOvveySlGqeIV5m0SuCmk1e-w/exec";
+let sending=false,sendErr=false;
+const core=()=>summary().replace(/^Kitöltve: .*$/m,"");
+const howTxt=()=>{const k=one("kapcs");return k.startsWith("Hívjon")?"telefonon":k.startsWith("Előbb írásban")?"e-mailben":"a megadott elérhetőségen"};
+const payload=()=>{const r=est(),mid=r?(r.lo+r.hi)/2:0;return{id:K.sid,v:"elofelmero-4",nev:txt("nev"),ceg:txt("ceg"),email:txt("email"),telefon:txt("telefon"),feladat:selF.join(" + "),havi_ora:r?Math.round(mid*10)/10:"",havi_ft:r?Math.round(mid*r.rate/1000)*1000:"",kitoltesi_perc:mins(),summary:summary(),hp:el("hp").value}};
+const sendUI0=()=>{
+ const st=el("sendst"),sub=el("sendsub"),bt=el("sendbtns"),b=el("send");
+ el("sendbox").classList.toggle("bad",sendErr&&!sending);
+ const changed=K.sent&&K.sent!==core();
+ if(sending){st.textContent="Küldés folyamatban…";sub.textContent="";bt.hidden=true;return}
+ if(sendErr){st.textContent="Nem sikerült elküldeni.";sub.textContent=`Ellenőrizze az internetkapcsolatot, és próbálja újra. Ha így sem megy, hívjon: ${PHONE}, vagy másolja ki lent a szöveget, és küldje el ide: ${MAIL}.`;b.textContent="Újrapróbálom";bt.hidden=false;return}
+ if(!K.sent){st.textContent="A válaszai még nincsenek elküldve.";sub.textContent="";b.textContent="Elküldöm";bt.hidden=false;return}
+ if(changed){st.textContent="Átírt néhány választ az elküldés óta.";sub.textContent="Küldje el a frissített változatot, ez felülírja a korábbit.";b.textContent="Frissített változat elküldése";bt.hidden=false;return}
+ st.textContent="Megkaptam a válaszait. Köszönöm!";sub.textContent=`3 munkanapon belül jelentkezem ${howTxt()}.`;bt.hidden=true;
+};
+const sendUI=()=>{sendUI0();efUI()};
+/* ---------- köszönő nézet: az előfelmérés eredménye rövid animációval; kevesebb mozgást kérő eszközön azonnal a végállapot.
+   A 3. pipa csak a szerver visszaigazolása után jelenik meg (sendUI hívja az efUI-t). ---------- */
+const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+let efGate=false,efT=[],efRaf=0,efIO=null;
+const efUI=()=>{if(!efGate)return;
+ const li=el("ef_steps").children[2],changed=K.sent&&K.sent!==core(),st=sending?"run":sendErr?"err":K.sent&&!changed?"ok":"wait";
+ li.dataset.st=st;
+ el("ef_s3").textContent=st==="run"?"Küldés folyamatban…":st==="err"?"Nem sikerült elküldeni, lásd fent":st==="ok"?"Megérkezett hozzám":changed?"A frissített változat még nincs elküldve":"Elküldés"};
+const efNums=(r,k)=>{const set=(id,t)=>{el(id).textContent=t};
+ set("ef_now",r.now<1?"<1":`≈ ${fh(r.now*k)}`);
+ set("ef_sav",rangeH(r.lo*k,r.hi*k));
+ if(r.hi>=8){const a=Math.max(1,Math.round(r.lo/8)),b=Math.max(a,Math.round(r.hi/8)),x=Math.round(a*k),y=Math.round(b*k);set("ef_day",x===y?loc(x):`${loc(x)}–${loc(y)}`)}
+ else set("ef_day",rangeH(r.lo/4.3*k,r.hi/4.3*k));
+ set("ef_ft",rangeFt(r.lo*r.rate*k,r.hi*r.rate*k))};
+const efRun=()=>{
+ efT.forEach(clearTimeout);efT=[];cancelAnimationFrame(efRaf);efGate=false;if(efIO){efIO.disconnect();efIO=null}
+ const r=est(),box=el("ef"),steps=[...el("ef_steps").children],nx=el("k_next");
+ box.classList.remove("go");for(const li of steps)li.dataset.st="wait";
+ el("ef_s2").textContent=r?"Óraszám és megtakarítás kiszámolva":"Időrablók összesítve";
+ el("ef_s3").textContent="Elküldés";
+ el("ef_card").hidden=!r;el("ef_none").hidden=!!r;
+ el("ef_task").textContent=selF.length?`Ezzel számoltam: ${selF.join(" + ")}`:"";el("ef_task").hidden=!selF.length;
+ const wb=el("ef_warn"),w=[];wb.textContent="";
+ if(r&&r.now>BIG_H)w.push([`Havi kb. ${fh(r.now)} óra: ez ${fullT(r.now)}.`,"Ha valóban ennyi, annál többet nyerhet. Ha soknak tűnik, valószínűleg a gyakoriság vagy az időtartam lett túl magas. A beszélgetésen pontosítjuk, addig kezelje fenntartással a fenti számokat."]);
+ if(r&&r.rate>BIG_RATE)w.push([`Szokatlanul magas óradíj: ${loc(r.rate,0)} Ft/óra.`,"Ha elírta, vagy napi, illetve havi összeget írt be, a fenti forintösszeg a valósnál jóval nagyobb. Ezt is pontosítjuk a beszélgetésen."]);
+ for(const[b,t]of w){const q=document.createElement("p"),x=document.createElement("b");x.textContent="⚠️ "+b;q.append(x,t);wb.append(q)}
+ wb.hidden=!w.length;
+ if(r){el("ef_nowl").textContent=`óra havonta most, ${r.parts.length>1?"ezen a két feladaton":"ezen a feladaton"}`;
+  el("ef_dayl").textContent=r.hi>=8?"teljes munkanap havonta, 8 órás nappal számolva":"óra szabadulhat fel hetente";
+  el("ef_ftl").textContent=`értékben havonta, ${loc(r.rate,0)} Ft-os óradíjjal${r.rateDef?" (alapérték)":""}`;
+  efNums(r,RM?1:0)}
+ nx.classList.remove("in");nx.classList.toggle("anim",!RM);
+ const at=(ms,fn)=>efT.push(setTimeout(fn,RM?0:ms));
+ at(350,()=>{steps[0].dataset.st="ok"});
+ at(900,()=>{steps[1].dataset.st="ok";box.classList.add("go");
+  if(r&&!RM){const t0=performance.now(),fr=ts=>{const p=Math.min(1,Math.max(0,(ts-t0)/1300));efNums(r,1-Math.pow(1-p,3));if(p<1)efRaf=requestAnimationFrame(fr)};efRaf=requestAnimationFrame(fr)}});
+ at(1500,()=>{efGate=true;efUI()});
+ if(RM||!("IntersectionObserver" in window))nx.classList.add("in");
+ else{efIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){nx.classList.add("in");efIO.disconnect();efIO=null}},{threshold:.4});efIO.observe(nx)}
+};
+const send=()=>{
+ if(sending)return;
+ if(typeof fetch!=="function"){sendErr=true;sendUI();return}
+ if(!K.sid){K.sid=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);saveK()}
+ const snap=core();sending=true;sendErr=false;sendUI();
+ const d=payload(),ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+ const done=()=>{sending=false;K.sent=snap;saveK();sendUI()},fail=()=>{sending=false;sendErr=true;sendUI()};
+ // Tartalék: ha a fetch nem megy, de a Google-oldalon fut, a google.script.run úton küld.
+ const old=typeof google!=="undefined"&&google.script&&google.script.run;
+ fetch(API,{method:"POST",credentials:"omit",body:JSON.stringify(d),signal:ac.signal})
+  .then(r=>r.json()).then(j=>{clearTimeout(tm);if(!j||!j.ok)throw 0;done()})
+  .catch(()=>{clearTimeout(tm);if(old)old.withSuccessHandler(done).withFailureHandler(fail).submit(d);else fail()});
+};
+el("send").addEventListener("click",send);
+/* ---------- visszahívás-kérés a fejlécből: rövid, külön beküldés, külön sor a táblázatban ----------
+   A Code.gs-hez nem kell nyúlni: a „📞 VISSZAHÍVÁS” jelölés a Cég mezőbe kerül, így az e-mail tárgyában is látszik,
+   a Feladat oszlopban pedig ott a telefonszám. */
+const cbForm=el("cb_form"),cbOpen=el("cb_open"),cbMsg=el("cb_msg"),cbBtn=el("cb_send");
+let cbBusy=false;
+cbOpen.addEventListener("click",()=>{cbForm.hidden=false;cbOpen.hidden=true;cbOpen.setAttribute("aria-expanded","true");el("cb_tel").focus()});
+cbForm.addEventListener("submit",e=>{
+ e.preventDefault();if(cbBusy)return;
+ const tel=el("cb_tel").value.trim(),nev=el("cb_nev").value.trim();
+ const say=(t,bad,id)=>{cbMsg.textContent=t;cbMsg.classList.toggle("bad",!!bad);if(id)el(id).focus()};
+ if(tel.replace(/\D/g,"").length<8)return say(tel?"A telefonszám túl rövidnek tűnik. Nézze meg, kérem.":"Írja be a telefonszámát, hogy vissza tudjam hívni.",1,"cb_tel");
+ if(!el("cb_ok").checked)return say("Pipálja be a hozzájárulást, hogy felhívhassam.",1,"cb_ok");
+ const fail=()=>{cbBusy=false;cbBtn.disabled=false;say(`Nem sikerült elküldeni. Próbálja újra, vagy hívjon: ${PHONE}`,1)};
+ if(typeof fetch!=="function")return fail();
+ const d=new Date(),p2=n=>String(n).padStart(2,"0"),ds=`${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}. ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+ const body={id:"cb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8),v:"visszahivas-1",nev,ceg:"📞 VISSZAHÍVÁS",email:"",telefon:tel,
+  feladat:`📞 Visszahívást kér: ${tel}`,havi_ora:"",havi_ft:"",kitoltesi_perc:"",
+  summary:`VISSZAHÍVÁST KÉR (a kérdőív fejlécéből)\nKérve: ${ds}\nNév: ${nev||"–"}\nTelefon: ${tel}\nAz oldalon ígérve: 3 munkanapon belül visszahívom.\nHozzájárulás (csak a visszahíváshoz, legfeljebb 90 nap): igen\n`,hp:el("cb_hp").value};
+ cbBusy=true;cbBtn.disabled=true;say("Küldés folyamatban…");
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+ const ok=()=>{clearTimeout(tm);cbBusy=false;for(const x of cbForm.querySelectorAll(".cb-row,.tick,#cb_send"))x.hidden=true;say(`Köszönöm! 3 munkanapon belül visszahívom ezen a számon: ${tel}`)};
+ const old=typeof google!=="undefined"&&google.script&&google.script.run;
+ fetch(API,{method:"POST",credentials:"omit",body:JSON.stringify(body),signal:ac.signal})
+  .then(r=>r.json()).then(j=>{if(!j||!j.ok)throw 0;ok()})
+  .catch(()=>{clearTimeout(tm);if(old)old.withSuccessHandler(ok).withFailureHandler(fail).submit(body);else fail()});
+});
+/* ---------- ellenőrzés: név + legalább egy elérhetőség + hozzájárulás; minden más kihagyható ---------- */
+const warn=el("warn");
+const bad=(msg,id)=>{warn.textContent=msg;const e=el(id);if(e){e.focus({preventScroll:true});e.scrollIntoView({block:"center",behavior:"smooth"})}return false};
+const check=()=>{
+ const tel=txt("telefon"),em=txt("email"),k=one("kapcs");
+ if(!txt("nev"))return bad("Írja be a nevét, hogy tudjam, kit keresek.","nev");
+ if(!tel&&!em)return bad("Adjon meg egy telefonszámot vagy e-mail címet, hogy válaszolni tudjak.","telefon");
+ if(tel&&tel.replace(/\D/g,"").length<8)return bad("A telefonszám túl rövidnek tűnik. Nézze meg, kérem.","telefon");
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad("Az e-mail cím hibásnak tűnik. Nézze meg, kérem.","email");
+ if(k.startsWith("Hívjon")&&!tel)return bad("A híváshoz kérem a telefonszámát is.","telefon");
+ if(k.startsWith("Előbb írásban")&&!em)return bad("Az e-mailes válaszhoz kérem az e-mail címét is.","email");
+ if(!el("hozzajar").checked)return bad("Pipálja be az adatkezelési hozzájárulást.","hozzajar");
+ warn.textContent="";return true;
+};
+const kSum=()=>{const r=est(),n=selF.length;if(!n&&!r)return "";
+ const what=n?selF.join(" + "):"A kiválasztott feladat";
+ return r?`${what}: most kb. ${fh(r.now)} óra havonta, ebből óvatos becsléssel ${rangeH(r.lo,r.hi)} óra szabadulhat fel (${rangeFt(r.lo*r.rate,r.hi*r.rate)} havonta).`:`${n>1?"A két legnagyobb időrablója":"A legnagyobb időrablója"}: ${what}.`};
+const show=k=>{el("survey").hidden=k;el("kesz").hidden=!k;window.scrollTo(0,0)};
+el("make").addEventListener("click",()=>{
+ if(!check())return;
+ el("k_title").textContent=`Köszönöm, ${txt("nev")}!`;
+ const ks=kSum();el("k_sum").textContent=ks;el("k_sum").hidden=!ks||!!est();
+ el("sum").value=summary();el("ok").textContent="";
+ show(true);efRun();
+ if(!K.sent||K.sent!==core())send();else sendUI();
+});
+el("back").addEventListener("click",()=>{show(false);el("kuld").scrollIntoView()});
+el("copy").addEventListener("click",async()=>{
+ const sum=el("sum"),ok=el("ok");
+ try{await navigator.clipboard.writeText(sum.value);ok.textContent="Kimásolva."}
+ catch(e){sum.focus();sum.select();ok.textContent="Itt nem engedélyezett az automatikus másolás. A szöveg ki van jelölve, másolja ki Ctrl+C vagy Cmd+C billentyűvel."}});
+let armed=false;const clr=el("clear");
+clr.addEventListener("click",()=>{
+ if(!armed){armed=true;clr.textContent="Biztosan? Kattintson újra";setTimeout(()=>{armed=false;clr.textContent="Újrakezdés"},4000);return}
+ armed=false;clr.textContent="Újrakezdés";f.reset();try{localStorage.removeItem(KEY);localStorage.removeItem(KKEY)}catch(e){}
+ K={sid:null,sent:null,t0:null,act:0,last:null};selR=[];selF=[];selFauto=false;lastX="";GH={};sendErr=false;warn.textContent="";refresh()});
+/* óradíj: ha a doboz először a képernyőre ér, és még üres, a kerete háromszor felvillan; beíráskor a forintösszeg felvillan */
+{const rb=el("oradij").closest(".rate");
+ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){if(!el("oradij").value)rb.classList.add("nudge");io.disconnect()}},{threshold:.7});io.observe(rb)}
+ el("oradij").addEventListener("input",()=>{const b=el("n_ft");b.classList.remove("flash");void b.offsetWidth;b.classList.add("flash")})}
+load();refresh();
+}
+</script>
+</body>
+</html>
