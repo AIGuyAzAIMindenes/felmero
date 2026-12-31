@@ -907,18 +907,32 @@ const add=(cls,html,into)=>{const d=document.createElement("div");d.className=cl
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,PRIV="adatkezeles.html";
 const MIC='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
 let rec=null;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const SRERR={
+ "not-allowed":"A böngésző nem kapott engedélyt a mikrofonhoz. Engedélyezze, vagy írja be a választ.",
+ "service-not-allowed":"Az eszköze most nem engedi a diktálást. Nézze meg, be van-e kapcsolva"+(IOS?": Beállítások, Általános, Billentyűzet, Diktálás.":" a rendszerbeállításokban.")+" Addig írja be a választ.",
+ "audio-capture":"Nem érem el a mikrofont. Lehet, hogy egy másik program használja. Próbálja újra, vagy írja be a választ.",
+ "network":"A diktáláshoz internet kell. Nézze meg a kapcsolatot, vagy írja be a választ.",
+ "language-not-supported":"Ez a böngésző nem tud magyarul diktálni. Írja be a választ.",
+ "no-speech":"Nem hallottam semmit. Koppintson újra a mikrofonra."};
 const dictate=(btn,field,note)=>{
  if(!SR){btn.hidden=true;return}
  btn.hidden=false;
  btn.onclick=()=>{
-  if(rec){rec.stop();return}
-  const r=rec=new SR(),base=field.value.trim()?field.value.trim()+" ":"";
-  r.lang="hu-HU";r.interimResults=true;r.continuous=!/Android/.test(navigator.userAgent);
+  if(rec){rec.halt();return}
+  const r=new SR(),base=field.value.trim()?field.value.trim()+" ":"";let tm=0,over=false,stop=false,got=false;
+  const end=(m="")=>{if(over)return;over=true;clearTimeout(tm);r.onstart=r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}
+   rec=null;btn.setAttribute("aria-pressed","false");note.textContent=m;status("figyel")};
+  const watch=ms=>{clearTimeout(tm);tm=setTimeout(()=>end(got?"":SRERR["no-speech"]),ms)};
+  rec={end,halt(){stop=true;try{r.stop()}catch(e){}watch(1500);got=true}};
+  r.lang="hu-HU";r.interimResults=true;r.continuous=!IOS&&!/Android/.test(navigator.userAgent);
   note.textContent="Hallgatom. A hangot a böngészője alakítja szöveggé.";btn.setAttribute("aria-pressed","true");status("hallgatom",3);
-  r.onresult=e=>{let s="";for(const x of e.results)s+=x[0].transcript;field.value=base+s.trim();field.dispatchEvent(new Event("input"))};
-  r.onerror=e=>{note.textContent=e.error==="not-allowed"?"A böngésző nem kapott engedélyt a mikrofonhoz. Engedélyezze, vagy írja be.":e.error==="no-speech"?"Nem hallottam semmit. Próbálja újra.":e.error==="aborted"?"":"A diktálás ebben a böngészőben most nem megy. Írja be, vagy használja a telefon billentyűzetének mikrofonját."};
-  r.onend=()=>{rec=null;btn.setAttribute("aria-pressed","false");if(note.textContent.startsWith("Hallgatom"))note.textContent="";status("figyel");field.focus({preventScroll:true})};
-  try{r.start()}catch(e){r.onend()}}};
+  r.onstart=()=>watch(12000);
+  r.onresult=e=>{got=true;if(!stop)watch(12000);let s="";for(const x of e.results)s+=x[0].transcript;field.value=base+s.trim();field.dispatchEvent(new Event("input"))};
+  r.onerror=e=>end(e.error==="aborted"?"":SRERR[e.error]||"A diktálás most nem megy. Írja be a választ.");
+  r.onend=()=>{end();field.focus({preventScroll:true})};
+  watch(40000);
+  try{r.start()}catch(e){end("A diktálás most nem megy. Írja be a választ.")}}};
 const see=n=>{if(slow())n.scrollIntoView({behavior:"smooth",block:"center"})};
 let anc=null;
 const follow=need=>{if(fast)return;const H=document.documentElement,y=n=>n.getBoundingClientRect();
@@ -991,7 +1005,7 @@ const aside=async(c,v,h)=>{
 const send=()=>{
  const c=cur;if(!c)return;const {t}=c,v=inp.value.trim();
  if(!v){if(!c.multi||!(c.sel.length||t.opt))return;A[t.id]=c.sel;return answer(t,c.box)}
- if(rec)rec.stop();clearTimeout(hearT);
+ if(rec)rec.end();clearTimeout(hearT);
  inp.value="";
  const q=t.id==="probalt"&&!/\?\s*$/.test(v)?"":asked(v,t);if(q)return aside(c,v,q);
  if(t.must&&/^(\W*|\w|passz|tovabb|ugorjunk|kihagy\w*|hagyjuk|mindegy|nem tudom|nem (akarok )?valaszol\w*|ok|oke)\W*$/.test(nrm(v).trim()))return aside(c,v,"Ezt az egy választ nem hagyhatjuk ki. Ha semmi nem tartja vissza, a „Semmi különös” is válasz.");
@@ -1005,7 +1019,7 @@ let hearT=0;
 const hear=()=>{bar();if(!cur)return;status("hallgatom",3);nudge();clearTimeout(hearT);hearT=setTimeout(()=>{if(cur&&!rec)status("figyel")},1400)};
 el("mic").innerHTML=MIC;dictate(el("mic"),inp,el("mnote"));
 inp.oninput=hear;comp.onsubmit=e=>{e.preventDefault();send()};
-const answer=async(t,box)=>{const r=run;cur=null;bar();box.querySelector(".dock").remove();box.classList.add("old");anc=me(shown(t),box,t);follow();if(slow())pulse();know();
+const answer=async(t,box)=>{if(rec)rec.end();el("mnote").textContent="";const r=run;cur=null;bar();box.querySelector(".dock").remove();box.classList.add("old");anc=me(shown(t),box,t);follow();if(slow())pulse();know();
  const said=await reply(t,box);if(r===run)next(said)};
 const next=cont=>{const t=live().find(x=>!done(x));if(t)return ask(t,cont);finish()};
 const rewind=async t=>{const r=++run,L=live(),k=L.indexOf(t);cur=null;inp.value="";bar();
@@ -1056,7 +1070,7 @@ const callback=()=>{const d=document.createElement("dialog");d.className="cbd";
   const ok=await ship({id:"cb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8),v:"visszahivas-2",nev,ceg:"📞 VISSZAHÍVÁS",email:"",telefon:tel,feladat:`📞 Visszahívást kér: ${tel}`,havi_ora:"",havi_ft:"",kitoltesi_perc:"",summary:`VISSZAHÍVÁST KÉR (a kérdőív tetejéről)\nKérve: ${new Date().toLocaleString("hu-HU")}\nNév: ${nev||"–"}\nTelefon: ${tel}\nAz oldalon ígérve: 2–3 munkanapon belül visszahívja.\nHozzájárulás (csak a visszahíváshoz, legfeljebb 90 nap): igen\n`,hp:q("#cb_hp").value});
   if(ok)q(".cbb").innerHTML=`<p role="status">Köszönöm! Havas, az AI mindenes 2–3 munkanapon belül felhívja ezen a számon: <b class="nw">${esc(tel)}</b></p>`;
   else{b.disabled=false;b.textContent="Kérem a visszahívást";bad("Nem sikerült elküldeni. Próbálja újra, vagy hívja: +36 20 776 2891")}}};
-const finish=async()=>{
+const finish=async()=>{if(rec)rec.end();
  const R=areas(),h=month(),top=order(R)[0],c=catOf(prio()[0]),e=est();
  const exp=A.kapcs.startsWith("Expressz");
  const nextSay=A.kapcs.startsWith("Hívjon")?"Havas, az AI mindenes felhívja a megadott számon, 2–3 munkanapon belül.":A.kapcs.startsWith("Találkozzunk")?"Havas, az AI mindenes 2–3 munkanapon belül jelentkezik, és időpontot egyeztetnek.":exp?"Havas, az AI mindenes 1 munkanapon belül írásban válaszol.":"Havas, az AI mindenes 2–3 munkanapon belül írásban küldi el a javaslatát.";
