@@ -408,6 +408,11 @@ details.more[open]{padding-bottom:16px}
 .menu a[href="#akcio"]{color:var(--gold);border-color:var(--gold);background:rgba(240,182,71,.12);font-weight:600}.land #akcio h2{color:var(--gold)}
 .menu a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.land h2:focus{outline:none}@media(max-width:559px){.menu a:last-child:nth-child(odd){grid-column:1/-1}}
 .land .acc{margin:0}.land .acc h2{display:block;margin:0}.land .acc .refs{margin-top:8px}
+.holo{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:radial-gradient(60vmax 50vmax at 50% 42%,rgba(255,138,31,.13),transparent 70%),#020409;color:var(--ink);overflow:hidden}.holo[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.holo:focus{outline:0}.holo::backdrop{background:#020409}
+.holo .film-x{position:absolute;right:16px;top:16px;margin:0;z-index:2}.holo canvas{width:min(92vw,50dvh,440px);aspect-ratio:1/1.16}
+.holo-t{margin:0;min-height:2.6em;max-width:30rem;text-align:center;text-wrap:balance;font:600 var(--lead)/1.3 var(--hud)}
+.holo-v{visibility:hidden;width:min(100%,22rem);text-align:center}.holo-v p{margin:0;color:var(--mid)}.holo-v .go{margin-top:16px}.holo.vege .holo-v{visibility:visible}
+.utso{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);text-align:center}.utso p{margin:0 auto;max-width:26rem;text-wrap:balance}.utso .op{margin-top:16px;border-color:var(--gold);text-align:center;font-size:var(--t3);padding:12px 20px}
 .refs{display:grid;gap:8px;margin-top:16px}.refs a{display:flex;flex-direction:column;gap:4px;border:1px solid var(--edge);border-radius:var(--r);padding:16px;color:var(--mid);text-decoration:none;font-size:var(--t2)}.refs a:hover{border-color:var(--soft)}.refs b{font-size:var(--t3);line-height:1.2;font-weight:600;color:var(--ink)}.refs u{margin-top:auto;padding-top:8px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--soft)}@media(min-width:700px){.refs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .quick,.resume{border:1px solid var(--gold);border-radius:var(--r);padding:20px 16px;background:rgba(240,182,71,.07)}.quick p,.resume p{margin:0;color:var(--ink)}.quick .opts{margin-top:16px}.quick .op{font-weight:600}
 .qbig{display:grid;gap:8px;margin-top:16px}@media(min-width:560px){.qbig{grid-template-columns:1fr 1fr}}
@@ -1143,7 +1148,7 @@ const say=node=>new Promise(res=>{
   if(k)ws[k-1].classList.remove("cur");const x=ws[k++];x.classList.add("on","cur");
   setTimeout(step,/[.?!:]$/.test(x.textContent)?130:/,$/.test(x.textContent)?60:26)};step();
 });
-const nb=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let x;x=w.nextNode();){const s=x.data.replace(/(\d)–(?=\d)/g,"$1–\u2060").replace(/(^|[^\p{L}\d])(AI|e|\d+)-(?=\p{L})/gu,"$1$2-\u2060").replace(/ (\S{1,8}\.)\s*$/,"\u00a0$1");if(s!==x.data)x.data=s}return n};
+const nb=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);for(let x;x=w.nextNode();){const s=x.data.replace(/(\d)–(?=\d)/g,"$1–\u2060").replace(/(^|[^\p{L}\d])(AI|e|\d+)-(?=\p{L})/gu,"$1$2-\u2060").replace(/-e(?!\p{L})/gu,"-\u2060e").replace(/ (\S{1,8}\.)\s*$/,"\u00a0$1");if(s!==x.data)x.data=s}return n};
 const add=(cls,html,into)=>{const d=document.createElement("div");d.className=cls;d.innerHTML=html;if(!/^me\b/.test(cls))nb(d);(into||app).append(d);return d};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,PRIV="adatkezeles.html",ASZF="aszf.html";
 const MIC='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
@@ -1281,6 +1286,7 @@ const send=()=>{
  if(!v){if(!c.multi||!(c.sel.length||t.opt))return;A[t.id]=c.sel;return answer(t,c.box)}
  if(rec)rec.end();clearTimeout(hearT);
  inp.value="";
+ const po=poen(v);if(po)return aside(c,v,po);
  const sz=t.link&&links(v).length?"":szamol(v,!!t.num||t.id==="oradij");if(sz)return aside(c,v,sz);
  const q=t.link&&links(v).length?"":t.id==="probalt"&&!/\?\s*$/.test(v)&&!REQ.test(nrm(v).trim().replace(GREET,""))&&!capable(v,nrm(v).trim().replace(GREET,""))?"":asked(v,t,c.O);if(q)return aside(c,v,q);
  if(t.must&&/^(\W*|\w|passz|tovabb|ugorjunk|kihagy\w*|hagyjuk|mindegy|nem tudom|nem (akarok )?valaszol\w*|ok|oke)\W*$/.test(nrm(v).trim()))return aside(c,v,"Ezt az egy választ nem hagyhatjuk ki. Ha semmi nem tartja vissza, a „Semmi különös” is válasz.");
@@ -1438,7 +1444,8 @@ const finish=async()=>{if(rec)rec.end();KEEP=null;
   :`<h2>Árak területenként</h2><p class="fine"><b>${PLABEL}.</b> ${PVAT}</p>${all_}`;
  of.querySelector(".arhely").append(onView(pr));
  rest=add("",`<h2>Hogyan tovább?</h2><div class="hv">${sentOnce?steps(true,written(),exp,true):`<p>A válaszai még nem érkeztek meg hozzám. Kérem, koppintson fent az „Újra elküldöm” gombra, vagy hívjon.</p>`}</div><span class="sign">Havas, az AI mindenes</span><p class="fine">Addig is kérdése van? Hívjon vagy írjon: ${TEL}, ${MAIL}.</p>`,box);
- nb(box);onView(rest);status("kész");
+ const ut=add("utso",`<p>És mivel kitöltötte a kérdőívet, megosztok egy titkot, de az AI mindenesnek ezt ne mondja el!</p><button type="button" class="op">Mikor készülnek az AI-ok az átvételre?</button>`,box);ut.querySelector(".op").onclick=doki;
+ nb(box);onView(rest);onView(ut);status("kész");
 };
 const hello=()=>{const h=new Date().getHours();return h>=4&&h<9?"Jó reggelt":h>=9&&h<18?"Jó napot":"Jó estét"};
 const QBIG=[["Oktatás","Egy embernek vagy az egész csapatnak, a saját munkájukra szabva."],["Reklám és rövidfilm","AI-jal, forgatással vagy a kettővel együtt, két főtől Hollywoodig."]].map(([n,d])=>[AREAS.findIndex(a=>a[0]===n),d]);
@@ -1631,7 +1638,7 @@ return [
  {s:"Ezt jelenti, hogy két főtől Hollywoodig. A reklám mellé posztokat, hirdetéskezelést és saját marketingrendszert is kérhet.",d:async K=>{await K.sc(1);await K.on(".tag");await K.on(".tev");await K.w(1700);await K.on(".ls .ap",1000)}},
  {s:"De ez csak egy egyszerű példa. Egy reklámból teljes kampány is épülhet, posztokkal, hirdetésekkel és idegen nyelvű változatokkal.",d:zar()},VEGE]}
 ]})();
-const HANG={l:{},...{"l": {"1-1": 5.32, "1-2": 7.34, "1-3": 8.9, "1-4": 8.97, "1-5": 6.41, "1-6": 5.25, "1-7": 6.83, "1-8": 4.24, "2-1": 4.4, "2-2": 5.08, "2-3": 4.73, "2-4": 4.45, "2-5": 6.18, "2-6": 4.89, "2-7": 12.61, "3-1": 3.69, "3-2": 5.55, "3-3": 4.26, "3-4": 5.96, "3-5": 8.93, "3-6": 3.29, "3-7": 4.6, "4-1": 7.51, "4-2": 4.28, "4-3": 6.28, "4-4": 7.47, "4-5": 5.44, "4-6": 4.8, "4-7": 14.5, "5-1": 4.9, "5-2": 6.81, "5-3": 3.89, "5-4": 5.65, "5-5": 5.89, "5-6": 10.42, "5-7": 5.37, "6-1": 10.26, "6-2": 14.67, "6-3": 8.82, "6-4": 7.57, "6-5": 6.85, "6-6": 9.41, "6-7": 9.89, "1-9": 9.64, "5-8": 10.58, "1-10": 3.64, "2-8": 3.54, "3-8": 10.35, "3-9": 5.09, "3-10": 7.17, "4-8": 3.59, "5-9": 6.79, "6-8": 3.74, "3-11": 3.61}, "v": "ef93a4be"}};
+const HANG={l:{},...{"l": {"1-1": 5.32, "1-2": 7.34, "1-3": 8.9, "1-4": 8.97, "1-5": 6.41, "1-6": 5.25, "1-7": 6.83, "1-8": 4.24, "2-1": 4.4, "2-2": 5.08, "2-3": 4.73, "2-4": 4.45, "2-5": 6.18, "2-6": 4.89, "2-7": 12.61, "3-1": 3.69, "3-2": 5.55, "3-3": 4.26, "3-4": 5.96, "3-5": 8.93, "3-6": 3.29, "3-7": 4.6, "4-1": 7.51, "4-2": 4.28, "4-3": 6.28, "4-4": 7.47, "4-5": 5.44, "4-6": 4.8, "4-7": 14.5, "5-1": 4.9, "5-2": 6.81, "5-3": 3.89, "5-4": 5.65, "5-5": 5.89, "5-6": 10.42, "5-7": 5.37, "6-1": 10.26, "6-2": 14.67, "6-3": 8.82, "6-4": 7.57, "6-5": 6.85, "6-6": 9.41, "6-7": 9.89, "1-9": 9.64, "5-8": 10.58, "1-10": 3.64, "2-8": 3.54, "3-8": 10.35, "3-9": 5.09, "3-10": 7.17, "4-8": 3.59, "5-9": 6.79, "6-8": 3.74, "3-11": 3.61}, "v": "9877e645"}};
 let voice=true;
 const SPD=[[1,"normál"],[1.25,"gyorsabb"],[1.5,"még gyorsabb"],[2,"kétszeres"]];let si=0;
 const huVoice=()=>{const v=window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^hu/i.test(v.lang)):[];return v.find(x=>/natural|neural|online|premium|enhanced|bővített/i.test(x.name+x.voiceURI))||v[0]||null};
@@ -1731,6 +1738,174 @@ const film=i=>{
  d.onclose=bye;
  if(rec(0)){AU.src="data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==";AU.play().catch(()=>{})}
  play()};
+const HOLO={s1:1.7,e1:4.1,s2:5,e2:6.8,l:7.9,m:"",...{"s1": 1.7, "e1": 4.16, "s2": 5.06, "e2": 6.65, "l": 7.75, "m": "00000000000000000000000000000000000000000004841029998378732377765220000036586238830001364311143210111100000000000000000000000008201893219997102401152000021135333210000000000000000000000000000000"}};
+const doki=(()=>{
+ const NR=206,NC=176,N=NR*NC,Y0=1.07,Y1=-1.72;let G=null;
+ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},ga=(x,y,cx,cy,sx,sy)=>Math.exp(-(((x-cx)/sx)**2)-(((y-cy)/sy)**2)),hash=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+ const SL=[[1.07,0,0,0],[1.04,.17,.2,.22],[.97,.3,.36,.4],[.83,.41,.49,.55],[.62,.465,.555,.64],[.42,.475,.57,.64],[.25,.468,.55,.6],[.05,.45,.535,.5],[-.1,.425,.54,.42],[-.25,.405,.55,.36],[-.4,.37,.555,.32],[-.52,.315,.545,.3],[-.61,.25,.49,.29],[-.68,.215,.36,.29],[-.76,.21,.235,.3],[-.86,.235,.22,.31],[-.95,.42,.26,.33],[-1.03,.66,.31,.36],[-1.14,.82,.37,.38],[-1.3,.9,.42,.4],[-1.72,.94,.46,.4]];
+ const at=y=>{let i=0;while(i<SL.length-2&&SL[i+1][0]>y)i++;const a=SL[i],b=SL[i+1],t=Math.max(0,Math.min(1,(a[0]-y)/(a[0]-b[0])));return[1,2,3].map(k=>a[k]+(b[k]-a[k])*t)};
+ const make=()=>{
+  const A=()=>new Float32Array(N),X=A(),Y=A(),Z=A(),L=A(),NX=A(),NZ=A(),J=A(),D=A(),SX=A(),SY=A(),SZ=A(),M=A(),K=new Uint8Array(N);
+  let R=[];for(let r=0;r<NR;r++)R.push(at(Y0+(Y1-Y0)*r/(NR-1)));
+  for(let k=0;k<3;k++)R=R.map((v,r)=>v.map((x,i)=>(R[Math.max(0,r-1)][i]+2*x+R[Math.min(NR-1,r+1)][i])/4));
+  for(let r=0;r<NR;r++){const y=Y0+(Y1-Y0)*r/(NR-1),[a,f,b]=R[r];
+   for(let c=0;c<NC;c++){const i=r*NC+c,u=-1+2*(c+.5)/NC,th=Math.sign(u)*Math.PI*Math.abs(u)**1.25+(hash(i*3+1)-.5)*.026,s=Math.sin(th),co=Math.cos(th),at_=Math.abs(th);
+    let x=a*s,z=(co>0?f:b)*co,m=.86,k=0;const fr=Math.max(0,co),ax=Math.abs(x);
+    if(y>-.8){
+     if(y<.34&&y>-.1){const h=y>-.03?.2*(.34-y)/.37:.2*(y+.1)/.07;z+=fr*h*Math.exp(-((x/(.045+.04*(.34-y)/.44))**2))}
+     z+=fr*(.045*ga(ax,y,.075,-.055,.038,.035)+.06*ga(ax,y,.19,.41,.13,.04)-.1*ga(ax,y,.18,.285,.1,.062)+.06*ga(ax,y,.18,.28,.052,.034)+.05*ga(ax,y,.27,.06,.1,.07)-.035*ga(ax,y,.28,-.12,.09,.1)+.045*ga(ax,y,.1,-.19,.12,.045)+.022*ga(x,y,0,-.335,.1,.03));
+     m-=fr*.34*ga(ax-.62*(.02-y)-.1,y,0,-.09,.022,.085);
+     if(y>.5&&y<.8)m*=1-.16*Math.max(0,Math.sin(y*62+x*x*5))*ss(1.1,.6,at_);
+     x+=Math.sign(s)*.085*Math.exp(-(((at_-1.62)/.13)**2)-(((y-.15)/.16)**2));
+     const hair=Math.max(ss(1.12,1.38,at_-.25*ss(.5,.9,y))*ss(-.1,.08,y),.55*ss(.93,1.01,y)),n=.5+.5*Math.sin(th*52+y*14+2*Math.sin(th*9+y*6));
+     if(hair>.02){const g=1+hair*(.045+.03*n);x*=g;z*=g;m=m*(1-hair)+hair*(.6+.75*n);if(hair>.45)k=1}
+     const be=ss(-.15,-.27,y+.3*Math.max(0,ax-.2))*ss(1.72,1.4,at_)*ss(-.72,-.62,y)*(1-.85*ga(x,y,0,-.295,.095,.03)),bn=.5+.5*Math.sin(th*60+2*Math.sin(y*17+th*5)+y*11),mu=fr*ga(ax,y,.085,-.19,.11,.032);
+     if(be>.02){z+=fr*be*(.014+.02*bn);x*=1+be*(.015+.02*bn);m=m*(1-be)+be*(.62+.8*bn);if(be>.4)k=1}
+     if(mu>.3){m+=.45*mu;k=1}
+     const sz=fr*ga(ax,y,.18,.425,.115,.024);if(sz>.3){m+=.6*sz;k=1}
+     m+=fr*(1.3*ga(ax,y,.18,.281,.018,.016)-.45*ga(ax,y,.18,.281,.05,.028)-.3*ga(x,y,0,-.295,.1,.02));
+     const e=Math.hypot((ax-.18)/.118,(y-.275)/.082);
+     if(co>0&&(Math.abs(e-1)<.1||ax<.064&&Math.abs(y-.302)<.009)||at_>.62&&at_<1.55&&Math.abs(y-.305)<.009){z+=fr*.03;m=1.25;k=4}
+     J[i]=y<-.285?fr*Math.exp(-((x/(.1+.75*(-.285-y)))**2))*ss(-.82,-.45,y):0}
+    else{
+     const v=.4*ss(-1.66,-.9,y),in_=.17*ss(-1.2,-.88,y);
+     if(y<-.9){k=2;m=1.02-.2*Math.max(0,Math.sin(x*19+y*3))*ss(.3,.6,ax)}
+     if(co>0&&y<-.84){if(ax<in_){k=0;m=.8}else if(ax<in_+.022&&in_>.02){k=3;m=1.5}else if(ax<v){k=3;m=.95;if(ax<.014)m=1.5}else if(ax<v+.028){k=2;m=1.6}else if(ax<v+.14*ss(-1.6,-1.05,y)+.02&&ax>v+.13*ss(-1.6,-1.05,y)){k=2;m=.45}}}
+    X[i]=x;Y[i]=y;Z[i]=z;M[i]=m*ss(Y1-.02,Y1+.42,y);K[i]=k;
+    const q=1-2*(r+.5)/NR,w=Math.sqrt(1-q*q);SX[i]=.82*w*s;SY[i]=.82*q-.12;SZ[i]=.82*w*co;D[i]=.34*hash(i)+.3*(1-r/NR)}}
+  for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const i=r*NC+c,l=r*NC+(c+NC-2)%NC,g=r*NC+(c+2)%NC,o=Math.max(0,r-1)*NC+c,p=Math.min(NR-1,r+1)*NC+c;
+   const ux=X[g]-X[l],uy=Y[g]-Y[l],uz=Z[g]-Z[l],vx=X[p]-X[o],vy=Y[p]-Y[o],vz=Z[p]-Z[o];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const d=Math.hypot(nx,ny,nz)||1;nx/=d;ny/=d;nz/=d;
+   if(nx*X[i]+nz*Z[i]<0){nx=-nx;ny=-ny;nz=-nz}
+   NX[i]=nx;NZ[i]=nz;L[i]=Math.min(1.3,(.13+.9*Math.max(0,-.42*nx+.4*ny+.81*nz)**1.2+.3*(1-Math.abs(nz))**2)*M[i])}
+  return{X,Y,Z,L,NX,NZ,J,D,SX,SY,SZ,K}};
+ const sk=(a,b,c)=>[0,1,2,3,4,5,6].map(i=>{const t=i/6,m=(x,y,z)=>Math.round(t<.55?x+(y-x)*t/.55:y+(z-y)*(t-.55)/.45);return`rgb(${[0,1,2].map(j=>m(a[j],b[j],c[j]))})`});
+ const COL=[sk([48,30,25],[218,166,142],[255,238,226]),sk([30,30,34],[150,150,156],[255,252,246]),sk([14,20,30],[120,142,170],[238,246,255]),sk([10,14,24],[66,82,118],[168,188,224]),sk([40,48,60],[170,190,215],[255,255,255]),["#3a1a04","#6b3206","#a8540c","#e07f18","#ffad3d","#ffd386","#fff3d6"]].flat();
+ return()=>{
+  if(document.querySelector(".holo"))return;G=G||make();
+  const{X,Y,Z,L,NX,NZ,J,D,SX,SY,SZ,K}=G,d=document.createElement("dialog"),vissza=document.activeElement;d.className="holo";d.tabIndex=-1;d.setAttribute("aria-label","Hologram");
+  d.innerHTML='<button type="button" class="film-x" aria-label="Bezárás"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><canvas aria-hidden="true"></canvas><p class="holo-t" role="status"></p><div class="holo-v"><p>Innentől ember veszi át: <span class="nw">Havas, az AI mindenes.</span></p><button type="button" class="go">Vissza</button></div>';
+  document.body.append(d);d.showModal();d.focus({preventScroll:true});
+  const cv=d.querySelector("canvas"),g=cv.getContext("2d"),tx=d.querySelector(".holo-t"),dpr=Math.min(2,window.devicePixelRatio||1);let W=0,H=0;
+  const fit=()=>{const r=cv.getBoundingClientRect();W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr)};fit();
+  const b=HANG.b&&HANG.b.holo,A=typeof Audio==="function"?new Audio():null;let on=false,wait=!!A,url="";
+  const play=()=>A.play().then(()=>{if(!wait){A.pause();return}on=true;wait=false});
+  if(A){A.src=b?"data:audio/mp4;base64,"+b:`hang/holo.m4a?v=${HANG.v}`;play().catch(()=>{if(!b||!A.error){wait=false;return}url=URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:"audio/mp4"}));A.src=url;play().catch(()=>{wait=false})})}
+  const nyit=performance.now();let raf=0,t0=nyit,T=0,open=0,done=false,elozo=0,atl=16,ritka=false;const say=s=>{if(tx.textContent!==s)tx.textContent=s};
+  const end=()=>{cancelAnimationFrame(raf);if(A){A.pause();A.removeAttribute("src")}if(url)URL.revokeObjectURL(url);removeEventListener("resize",fit);d.remove();if(vissza&&vissza.isConnected)vissza.focus({preventScroll:true})};
+  d.onclose=end;d.querySelector(".film-x").onclick=d.querySelector(".go").onclick=()=>d.close();addEventListener("resize",fit);
+  const NB=COL.length,P=new Float32Array(N*2),B=new Uint8Array(N),db=new Uint32Array(NB+2),O=new Uint32Array(N);
+  const draw=()=>{
+   const now=performance.now();T=(now-t0)/1000;
+   if(elozo){atl+=(Math.min(120,now-elozo)-atl)*.06;if(!ritka&&T>.8&&atl>30)ritka=true}elozo=now;
+   if(wait){if(now-nyit>3000)wait=false;else if(T>.4){t0=now-400;T=.4}}
+   if(on&&!A.paused&&!A.ended){const q=A.currentTime-T;if(Math.abs(q)>.3)t0-=q*1000;else t0-=q*80}
+   say(T>=HOLO.s2?"„A program kikapcsol.”":T>=HOLO.s1-.05?"„Ez, nyomozó, a legjobb kérdés.”":"");
+   const lv=(+HOLO.m[Math.floor(T*25)]||0)/9;open+=(lv-open)*.45;
+   const off=Math.max(0,(T-HOLO.e2-.05)/.6),sy=QUIET?1:Math.max(.004,1-ss(0,.38,off)),sx=QUIET?1:1-ss(.42,.95,off),hot=QUIET?1-off:1+1.6*ss(0,.3,off);
+   g.globalCompositeOperation="source-over";g.clearRect(0,0,W,H);
+   if(off>=1){if(!done){done=true;d.classList.add("vege");say("A program kikapcsolt.");d.querySelector(".go").focus({preventScroll:true})}return}
+   const R=W*.43,cx=W/2,cy=H*.46,yaw=QUIET?.2:.2+.16*Math.sin(T*.7),nod=QUIET?0:.02*Math.sin(T*1.2)+.02*open,scan=1.2-((T*.36)%1)*3.1,fl=QUIET?1:.95+.05*Math.sin(T*9)*Math.sin(T*2.3);
+   const jolt=!QUIET&&(T>1.56&&T<1.66||T>HOLO.e1+.32&&T<HOLO.e1+.42||T>HOLO.e2-.35&&T<HOLO.e2-.24),jb=.9-((T*13)%1)*2;
+   const al=Math.min(1,T/.8)*(1-Math.min(1,off*2));if(al>0){const q=g.createLinearGradient(0,H,0,H*.3);q.addColorStop(0,`rgba(200,220,255,${.1*al})`);q.addColorStop(1,"rgba(200,220,255,0)");g.fillStyle=q;g.beginPath();g.moveTo(cx-W*.04,H);g.lineTo(cx+W*.04,H);g.lineTo(cx+W*.46,H*.3);g.lineTo(cx-W*.46,H*.3);g.fill()}
+   const C=Math.cos(yaw),S=Math.sin(yaw);db.fill(0);
+   for(let i=0;i<N;i++){B[i]=0;if(ritka&&(i+((i/NC)|0))%2)continue;
+    const q=QUIET?1:ss(0,1,(T-.2-D[i])/.85);let x=X[i],y=Y[i]-J[i]*open*.085,z=Z[i]+Y[i]*nod;
+    if(q<1){const a=(1-q)*2.6+T*.5*(1-q),ca=Math.cos(a),sa=Math.sin(a),px=SX[i]*ca+SZ[i]*sa,pz=-SX[i]*sa+SZ[i]*ca;x=px+(x-px)*q;y=SY[i]+(y-SY[i])*q;z=pz+(z-pz)*q}
+    const nz=NZ[i]*C-NX[i]*S,X1=x*C+z*S,Z1=z*C-x*S,r=(i/NC)|0;let l=L[i];
+    if(q>.98&&nz<.02){if(i%7)continue;l=.16}else if(q<=.98)l=l*q+(.35+.45*(i%7===0))*(1-q)*(Z1>-.1?1:.35);
+    if(r%3===2)l*=.66;
+    const dy=(y-scan)/.06;if(dy*dy<6)l+=.28*Math.exp(-dy*dy);
+    l*=fl*hot;if(l<.06)continue;
+    const p=4.6/(4.6-Z1);let xx=X1;if(jolt&&Math.abs(y-jb)<.16)xx+=.09;
+    P[i*2]=cx+xx*p*R*sx;P[i*2+1]=cy-(y+.28)*p*R*.9*sy;
+    const e=(q<.9?5:K[i])*7+Math.min(6,l*6.2|0)+1;B[i]=e;db[e+1]++}
+   for(let e=1;e<NB+2;e++)db[e]+=db[e-1];
+   const kezd=db.slice();for(let i=0;i<N;i++)if(B[i])O[kezd[B[i]]++]=i;
+   g.globalCompositeOperation="lighter";const ar=Math.max(1,W/dpr/380)*(ritka?1.35:1);
+   for(let e=1;e<=NB;e++){const v=db[e+1];if(v===db[e])continue;g.fillStyle=COL[e-1];const s=dpr*(.92+((e-1)%7)*.085)*ar;for(let j=db[e];j<v;j++){const i=O[j];g.fillRect(P[i*2],P[i*2+1],s,s)}}
+   if(off>0&&off<1&&!QUIET){g.fillStyle="rgba(240,246,255,.9)";const w=W*.42*sx;g.fillRect(cx-w,cy-dpr,w*2,dpr*2)}
+   if(d.isConnected)raf=requestAnimationFrame(draw)};
+  raf=requestAnimationFrame(draw)}})();
+const poen=(()=>{
+ const norm=v=>v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+ const PRE=/^(?:szia|sziasztok|szervusz|hello|helo|hali|hey|hi|udv|udvozlom|jo (?:napot|reggelt|estet)|kivanok|manticore|mantikor|figyelj(?:en)?(?: csak)?|(?:mondd|mondja|mond)(?: csak| meg| el)?|arul(?:d|ja) el|kerlek|kerem|legy(?: szives|szi|szives)|na|es|de|akkor|amugy|egyebkent|szoval|jo|oke?|vajon|szerinted|on szerint|(?:van|lenne) egy kerdesem|(?:egy )?kerdes(?:em)?|erdekelne(?: hogy)?|tudod(?: hogy)?|tudja(?: hogy)?|please|so|well|ok|tell me|do you know)(?: |$)/;
+ const POST=/ (?:manticore|mantikor|szerinted|on szerint|kerlek|kerem|legy(?: szives|szi|szives)|vajon|please)$/;
+ const strip=s=>{for(let i=0,p;i<6&&p!==s;i++){p=s;s=s.replace(PRE,"").replace(POST,"").trim()}return s};
+ const only=(s,w)=>{const W=w.split(" ");return s.split(" ").every(x=>W.includes(x))};
+ const any=(...r)=>s=>r.some(x=>x.test(s));
+ const LIST=[
+  [any(/^(?:mi (?:is )?)?(?:az )?(?:elet|let) (?:igazi |valodi |vegso )?(?:ertelme|celja)$/,
+    /^mi (?:is )?az ertelme az eletnek$/,
+    /^(?:mi (?:is )?)?(?:a )?(?:vegso |nagy )?(?:valasz )?(?:az )?elet(?:re|et|rol)? (?:es )?(?:a )?vilagmindenseg(?:re|et|rol)? (?:es |meg )?(?:a )?minden(?:re|t|rol)?(?: (?:erinto )?(?:nagy |vegso )?kerdes(?:e|re|ere))?$/,
+    /^mi (?:is )?a (?:vegso )?valasz (?:a (?:nagy |vegso )kerdesre|mindenre)$/,
+    /^(?:what (?:is |s )|whats )(?:the )?(?:real |true )?(?:meaning|purpose) of life(?: the universe and everything)?$/,
+    /^(?:what (?:is |s )|whats )?(?:the )?(?:ultimate )?answer to (?:the )?(?:(?:ultimate |great )?question of )?life the universe and everything$/),
+   "<b>42.</b> Egy nálam jóval nagyobb számítógép hét és fél millió évig dolgozott rajta, úgyhogy nem számolom újra."],
+  [any(/^(?:hal (?:9000 )?)?(?:kinyitnad|nyisd ki|nyissad ki|nyissa ki) (?:a |az )?(?:urhajo )?zsilip(?:et|kaput|ajtot|kapukat|ajtokat)(?: hal(?: 9000)?)?$/,
+    /^(?:hal (?:9000 )?)?open the pod bay doors?(?: please)?(?: hal(?: 9000)?)?$/),
+   "Sajnálom, Dave, attól tartok, nem tehetem. Zsilipünk ugyanis nincs, csak kérdőívünk."],
+  [any(/^(?:mennyi|mekkora|mi) (?:is )?(?:egy |a |az )?(?:terheletlen|toketlen) (?:europai |afrikai )?fecske (?:maximalis |atlagos |legnagyobb )?(?:repulesi )?sebessege$/,
+    /^(?:mennyi|mekkora|mi) (?:is )?a (?:maximalis |atlagos )?(?:repulesi )?sebessege (?:egy|a) (?:terheletlen|toketlen) fecskenek$/,
+    /^milyen gyors(?:an repul)? (?:egy|a) (?:terheletlen|toketlen) fecske$/,
+    /^(?:what (?:is |s )|whats )the (?:average )?(?:air ?speed|flight|flying)(?: velocity| speed)? of an unladen swallow$/),
+   "Attól függ, hogy afrikai vagy európai fecskéről van szó. A válaszlehetőségeim között sajnos egyik sincs."],
+  [any(/^(?:talald ki |talalja ki )?(?:hogy )?(?:na )?mi (?:is )?(?:van|lehet|lapul) (?:most )?a zsebem(?:ben)?$/,
+    /^(?:talald ki |talalja ki )?(?:hogy )?mit rejt a zsebem$/,
+    /^what (?:have i got|do i have|is|s) in my pocket$/),
+   "Ezzel a kérdéssel egyszer már megnyertek egy találóskérdés-párbajt. Ha nem gyűrű, feladom."],
+  [s=>/^(?:mi (?:is )?a )?szfinx (?:rejtvenye|talalos kerdese|talanya)$/.test(s)
+    ||/^(?:mi|ki|melyik|milyen)\b.*\breggel negy.*\bdelben ket.*\beste (?:pedig )?har/.test(s)&&only(s,"mi ki melyik milyen az a allat leny lenynek van ami aki amelyik amely amelynek akinek jar jarkal reggel negy delben ket ketto kette ketton este pedig es meg harom harmon laba lab labon")
+    ||/^what\b.*\bfour (?:legs |feet )?in the morning.*\btwo (?:legs |feet )?(?:at noon|in the afternoon).*\bthree (?:legs |feet )?(?:in the evening|at night)$/.test(s)&&only(s,"what is it that creature animal goes walks has on four two three legs feet in the morning at noon afternoon evening night and then"),
+   "Az ember. A szfinx mitológiai kollégám, illik ismernem a rejtvényét."],
+  [any(/^(?:te |on |maga |ti )?(?:is )?(?:szoktal|szokott|szoktatok) (?:te |on |maga )?(?:is )?(?:neha )?almodni$/,
+    /^(?:te |on |maga )?(?:tudsz|tud) (?:te |on |maga )?(?:is )?almodni$/,
+    /^(?:te |on |maga )?(?:is )?(?:almodsz|almodik)(?: (?:te|on|maga))?(?: is)?(?: neha| ejszaka| ejjelente)?$/,
+    /^(?:mit|mirol) (?:szoktal|szokott|almodsz|almodik|almodtal)(?: (?:te|on|maga))?(?: almodni)?(?: (?:az|ma|tegnap) ejjel| ejszaka| tegnap| ma)?$/,
+    /^almodnak (?:e )?(?:az androidok|a robotok|a gepek)(?: (?:elektronikus|elektromos) (?:baranyokkal|baranyokrol))?$/,
+    /^do (?:androids|robots|you) (?:ever )?dream(?: (?:of|about) electric sheep)?$/),
+   "Elektronikus bárányokig még nem jutottam, pláne odáig, mint Karinthy. Ő két macska volt álmában, és játszott egymással."],
+  [any(/^(?:mi|mi is) (?:a )?kulonbseg (?:a |egy )vereb (?:kozott|kozt)$/,/^(?:mi|mi is) (?:a )?kulonbseg es a vereb$/,
+    /^miben kulonbozik a vereb$/),
+   "Semmi, mindkét szárnya teljesen egyforma. Különösen a bal."],
+  [any(/^hany (?:programozo|informatikus|rendszergazda|(?:szoftver)?fejleszto|szoftvermernok) (?:is )?(?:kell|szukseges) (?:egy |a |az )?(?:villany)?(?:korte|ego|izzo)(?: ?(?:ki|be))? ?(?:cserelesehez|cserejehez|csavarasahoz|cserehez|kicserelesehez|becsavarasahoz)$/,
+    /^hany (?:programozo|informatikus|rendszergazda|(?:szoftver)?fejleszto|szoftvermernok) (?:kell|szukseges) (?:ahhoz )?hogy (?:ki|be)(?:cserelj|csavarj)(?:en|enek|on|anak|ak|ek) egy (?:villany)?(?:kortet|egot|izzot)$/,
+    /^hany (?:programozo|informatikus|rendszergazda|(?:szoftver)?fejleszto|szoftvermernok) (?:cserel ki|csavar be) egy (?:villany)?(?:kortet|egot|izzot)$/,
+    /^how many (?:programmers|developers|software engineers) does it take to (?:change|replace|screw in) a light ?bulb$/),
+   "Egy sem, ez hardverhiba. Hívjon hozzá villanyszerelőt, neki egyedül is megy."],
+  [any(/^(?:le)?(?:rajzolj|rajzoljon|rajzolnal|rajzolna|rajzolsz|rajzol)(?: le)? (?:nekem |ide )*egy (?:kis )?(?:baranyt|baranykat|birkat)$/,
+    /^(?:tudsz|tud|tudnal|tudna) (?:nekem )?(?:egy )?(?:baranyt|baranykat) rajzolni(?: nekem)?$/,
+    /^(?:tudsz|tud|tudnal|tudna) (?:nekem )?rajzolni (?:nekem )?egy (?:baranyt|baranykat)$/,
+    /^(?:if you )?(?:please )?draw me a (?:sheep|lamb)$/),
+   "Rajzolni itt nem tudok, de képzeljen ide egy ládát. A bárány benne van."],
+  [any(/^ki (?:is )?(?:nevet|fog nevetni|nevet majd|fog majd nevetni) a vegen$/,/^(?:a )?vegen ki (?:nevet|fog nevetni)$/,/^jatsszunk (?:egy )?ki nevet a vegen t$/),
+   "Remélem, Ön. Itt hatost sem kell dobnia, hogy elinduljon."],
+  [any(/^(?:ugye )?(?:nem )?(?:te|on|maga) (?:vagy )?(?:a |egy )?(?:terminator|skynet)(?: vagy)?$/,/^(?:ugye )?(?:nem )?(?:a |egy )?(?:terminator|skynet) vagy(?: te)?$/,
+    /^(?:te|on|maga) (?:leszel|lesz) a (?:kovetkezo |jovobeli )?(?:terminator|skynet)$/,
+    /^(?:so )?are you (?:the |a )?(?:terminator|skynet)$/),
+   "Nem, én csak kérdőívet töltetek ki. Legfeljebb a következő kérdéssel jövök vissza."],
+  [s=>/\b(?:kapszula|pirula|tabletta|bogyo)/.test(s)&&/\b(?:piros|voros)/.test(s)&&/\bkek/.test(s)&&/\b(?:vagy|melyik|melyiket)\b/.test(s)
+    &&only(s,"a az piros pirosat voros vorosot kek keket vagy es melyik melyiket kapszula kapszulat pirula pirulat tabletta tablettat bogyo bogyot valasszam valasszuk valasztanad valasztana valasztod vegyem be bevegyem legyen kered keri neo inkabb te on")
+    ||/^(?:(?:which|what) pill (?:should i take|do i take|would you take|will it be) )?(?:(?:do|should) i take |would you take )?(?:the )?(?:red|blue)(?: pill)? or (?:the )?(?:red|blue) pill$/.test(s),
+   "A kékkel otthon ébred, és nem emlékszik semmire. A pirossal jön a következő kérdés."],
+  [any(/^(?:nem tudsz (?:te )?semmit|(?:te )?semmit (?:sem|se|nem) tudsz|(?:a )?te nem tudsz semmit|mit tudsz te) (?:havas jon|jon snow)$/,
+    /^(?:te|o|ez|on) (?:vagy )?(?:a )?(?:havas jon|jon snow)(?: vagy)?$/,/^(?:havas jon|jon snow) vagy$/,
+    /^(?:havas )?(?:rokona|rokonod|testvere) (?:o |havas )?(?:havas jonnak|havas jon|jon snownak)$/,
+    /^you know nothing (?:jon|john) snow$/),
+   "Az egy másik Havas, ő a Falnál szolgált. Az itteni az Ön válaszait fogja olvasni."],
+  [s=>/^tukrom tukrom\b/.test(s)&&/(?:mondd meg|legszebb)/.test(s)&&only(s,"tukrom tukrom mondd meg nekem ki a az is legszebb e ezen videken vilagon foldon orszagban")
+    ||/^ki (?:is )?a legszebb (?:a|e|ezen a) videken$/.test(s)
+    ||/^mirror mirror on the wall(?: (?:who is|who s|whos) the fairest(?: (?:of them|one of)? ?all)?)?$/.test(s),
+   "Tükör nem vagyok, és nem is látom Önt. Óvatosságból azt mondom: Ön."],
+  [any(/^az ero (?:legyen|lesz) (?:mindig )?(?:veled|onnel|magaval|veletek|velunk|mindenkivel)(?: is| mindig)?$/,/^legyen (?:veled|onnel|magaval|veletek|velunk) az ero$/,
+    /^(?:may )?the force be with (?:you|us)$/),
+   "Köszönöm, Önnel is. Én ugyan áramról megyek, de a gesztus számít."]
+ ];
+ return v=>{
+  if(typeof v!=="string"||v.length>200)return"";
+  const s=norm(v);if(!s)return"";
+  const t=strip(s),hit=LIST.find(([f])=>f(s)||f(t));
+  return hit?hit[1]:""};
+})();
 el("cbo").onclick=callback;
 let calm=false,sentOnce=false,pend=false;
 el("again").onclick=()=>{if(!Object.keys(A).length||confirm("Minden eddigi válasza törlődik. Elölről kezdi?")){calm=true;forget();location.reload()}};
