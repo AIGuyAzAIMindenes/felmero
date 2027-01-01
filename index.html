@@ -392,7 +392,7 @@ input[type=text],input[type=tel],input[type=email],textarea{border:1px solid var
 .booting{overflow:hidden}
 .boot-h{display:none}.booting .boot-h{display:block;position:fixed;z-index:31;left:16px;right:16px;bottom:32px;margin:0;text-align:center;visibility:hidden;animation:bh 0s 8s forwards}@keyframes bh{to{visibility:visible}}
 .booting #orb{opacity:0}
-.sw{overflow:hidden}.sw::before{transition:opacity .5s}.sw.fly p{opacity:0}
+.sw{overflow:hidden}.sw .boot-s{font-variant-numeric:tabular-nums}.sw::before{transition:opacity .5s}.sw.fly p{opacity:0}
 .sw .orb::after{content:"";position:absolute;inset:6%;border:2px solid var(--gold);border-radius:50%;opacity:0}.sw.on .orb::after{animation:swr .9s ease-out}@keyframes swr{from{transform:scale(.6);opacity:.9}to{transform:scale(2.2);opacity:0}}
 .sw.at{pointer-events:none}.sw.at::before,.sw.at p{opacity:0}.sw.at .orb{transform:scale(3.4);opacity:0;transition:transform .75s cubic-bezier(.5,0,.8,.4),opacity .6s .1s}
 .kapcs{overflow:hidden}.kapcs #orb{opacity:0}
@@ -1467,13 +1467,14 @@ const kapcsol=async mid=>{
  const go=e=>{if(e.repeat||performance.now()-t1<450)return;skip=true;wake()}; 
  const b=document.createElement("div");b.className="boot sw fly";b.setAttribute("aria-hidden","true");b.innerHTML='<div class="orb"></div><p class="boot-n"></p><p class="boot-s"></p>';
  document.body.append(b);document.body.classList.add("kapcs");b.onclick=go;addEventListener("keydown",go);
- const o=b.querySelector(".orb"),nm=b.querySelector(".boot-n"),st=b.querySelector(".boot-s"),BO=makeOrb(o,true),N=AINAME.toUpperCase(),AB="ABCDEFGHIKLMNOPRSTUVXZ",f=o.getBoundingClientRect(),h=orb.getBoundingClientRect();
+ const o=b.querySelector(".orb"),nm=b.querySelector(".boot-n"),st=b.querySelector(".boot-s"),BO=makeOrb(o,true),N="FELMÉRŐ MÓD",L=["Számoló bekapcsolása","Kiértékelő bekapcsolása","Beszélgetés megnyitása"],AB="ABCDEFGHIKLMNOPRSTUVXZ",f=o.getBoundingClientRect(),h=orb.getBoundingClientRect();
  o.style.transition="none";o.style.transform=`translate(${h.left+h.width/2-f.left-f.width/2}px,${h.top+h.height/2-f.top-f.height/2}px) scale(${h.width/f.width})`;void o.offsetWidth;o.style.transition="";
- st.textContent=`Kapcsolom ${AINAME}-t`;BO.mode(2);BO.prog(0);
+ st.textContent=L[0];BO.mode(2);BO.prog(0);
  await bw(40);b.classList.remove("fly");o.style.transform="";
  await bw(840);mid();
- const k0=performance.now();while(!skip){const q=Math.min(1,(performance.now()-k0)/1000),lock=Math.floor(q*N.length);BO.prog(q);nm.textContent=[...N].map((c,i)=>i<lock?c:AB[Math.floor(Math.random()*AB.length)]).join("");if(q>=1)break;await bw(54)}
- nm.textContent=N;st.textContent=`${AINAME} átveszi`;
+ let was=0;const k0=performance.now();while(!skip){const q=Math.min(1,(performance.now()-k0)/2100),lock=Math.floor(q*1.5*N.length),n=Math.min(2,Math.floor(q*3));BO.prog(q);if(n!==was){was=n;BO.kick()} 
+  nm.textContent=[...N].map((c,i)=>i<lock||c===" "?c:AB[Math.floor(Math.random()*AB.length)]).join("");st.textContent=`${L[n]} ${Math.round(q*100)}%`;if(q>=1)break;await bw(54)}
+ nm.textContent=N;st.textContent="Bekapcsolva";
  if(!skip){b.classList.add("on");BO.mode(1);BO.kick();await bw(750)}
  removeEventListener("keydown",go);document.body.classList.remove("kapcs");b.classList.add("at");O.kick();
  if(skip)b.classList.add("out");else await bw(560);
