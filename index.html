@@ -796,7 +796,7 @@ const HIM="Havas, az AI mindenes",
  AREA6=AREAS.map(([n])=>`<b>${n.replace(/ \(.*/,"").toLowerCase()}</b>`).join(", ").replace(/, ([^,]*)$/,", valamint $1");
 const REFS=[["LED-⁠lámpakatalógus","https://led-katalogus.pages.dev","Hat márka lámpái és kiegészítői egy helyen, gyártói adatokból. Megmutatja, mi mihez jó."],
  ["Vállalkozói kalkulátor (demó)","https://vallalkozi-kalkulator-azaimindenestol.pages.dev","Megmutatja, mennyi marad KATA-⁠val, átalányadóval, Kft.-⁠vel vagy Bt.-⁠vel. A könyvelőmmel közösen készült."],
- ["Virtuális asszisztens kalkulátor","https://aiguyazaimindenes.github.io/felmero/virtualis-asszisztens-kalkulator/","Kiszámolja, mikor éri meg virtuális asszisztens, és mikor alkalmazott."]];
+ ["Virtuális asszisztens kalkulátor","virtualis-asszisztens-kalkulator/","Kiszámolja, mikor éri meg virtuális asszisztens, és mikor alkalmazott."]];
 const REFSAY=()=>`Három munkáját most is megnézheti: ${REFS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(", ")}.`;
 const ABOUT=[
  [/\b(te|on|maga) vagy .{0,8}(mindenes|havas)|\b(veled|onnel|magaval|vele) .{0,14}mindenes|mindenessel (beszel|ir|cseveg)|^(te |on |maga )?(az? )?(ai )?mindenes vagy\W*$/,()=>`Nem, én ${AINAME} vagyok, az egyik MI-ügynöke. ${HIM} hús-vér ember: a kérdéseket ő állította össze, és a válaszait is ő értékeli ki.`],
