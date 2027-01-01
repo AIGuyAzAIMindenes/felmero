@@ -144,6 +144,7 @@ input[type=text],input[type=tel],input[type=email],textarea{border:1px solid var
 .mic{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r);background:none;color:var(--mid);cursor:pointer}
 .mic[hidden]{display:none}
 .mic:hover{color:var(--ink)}
+.mic.wait{color:var(--gold);box-shadow:inset 0 0 0 2px var(--goldd)}
 .mic[aria-pressed=true]{color:#17120a;background:var(--gold)}
 .mic:focus-visible,.play:focus-visible,.film button:focus-visible,.gdpr:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .mnote{max-width:648px;margin:8px auto 0;font-size:var(--t1);line-height:1.4;color:var(--soft)}
@@ -700,6 +701,7 @@ const numOf=s=>{const r=s.match(/(\d+)\s*[-–]\s*(\d+)/);if(r)return(+r[1]+ +r[
 const fits=(o,n)=>{let m;return(m=o.match(/^Több mint (\d+)/))?n>+m[1]:(m=o.match(/^(\d+) vagy több/))?n>=+m[1]:(m=o.match(/^(\d+)–(\d+)/))?n>=+m[1]&&n<+m[2]+1:(m=o.match(/^(\d+)$/))?Math.round(n)===+m[1]:false};
 const words=s=>nrm(s).split(/[^a-z0-9]+/).filter(w=>w.length>3).map(w=>w.slice(0,5));
 const read=(v,t,O)=>{
+ v=v.replace(/(^|[^\p{L}])hát(?!\p{L})[\s,]*/giu,"$1"); 
  const s=nrm(v),syn=t.syn||[],hit=new Set(),own=[],one=t.ty==="radio";
  for(const [r,b] of syn)if(r.test(s)){const o=O.find(o=>o.startsWith(b));if(o){if(one)return[o];hit.add(o)}}
  if(t.id==="oradij"){let n=numOf(s.replace(/(\d)[\s.](?=\d{3}(?!\d))/g,"$1"));if(n==null)return[];if(n<200)n*=1000;return n>=1000&&n<=200000?[huf(Math.round(n))]:[]}
@@ -742,11 +744,15 @@ const SMALL=[
  [/^(te |on |maga |es te )?(ki|mi|kicsoda|elo|valodi|igazi|ember|robot|gep|program|bot|ai|mi) vagy( te)?\W*$|hogy hiv(nak|jalak|jam)|\bmi a neve?d?\b|\b(ki|mi|kicsoda) (is )?vagy\b|^kivel (beszel|irok|csevel)|\b(vagy|on|maga|te) (egy )?(elo|robot|gep|program|ember|ai|bot|valodi|igazi)\b[^,]{0,12}\?|\b(elo|valodi|igazi|ember|robot|gep|bot|ai) vagy\b[^,]{0,12}\?|(emberrel|geppel|robottal|ai-val|mi-vel) (beszel|ir)|\belsz\b|chatgpt|manticore|mesterseges intelligencia/,()=>ID],
  [/^(es |de )?(ez )?mi(cso\w+|fele)? ez( az egesz| itt| a (felmeres|kerdoiv|oldal|beszelgetes|program))?\W*$|^mire (jo|valo) ez|^mirol szol|^hol vagyok|^mi tortenik|^mit (kell )?(csinal|tegyek|irjak)|^(ez )?hogy(an)? mukodik( ez)?\W*$/,()=>WHAT],
  [/^(es |de )?(miert|minek|mire) (kerdez|kerdi|kell|fontos|erdekli)|nem ertem|hogy erti/,t=>t.w],
- [/^(vissza|javit|elrontottam|rosszat irtam|elirtam)/,()=>"Bármelyik korábbi válaszát átírhatja: alatta ott a „Javítom” gomb."]];
-const asked=(v,t)=>{const s=nrm(v).trim(),him=aboutHim(v,s);
+ [/^(vissza(?!hiv)|javit|elrontottam|rosszat irtam|elirtam)/,()=>"Bármelyik korábbi válaszát átírhatja: alatta ott a „Javítom” gomb."]];
+const GREET=/^(szia|sziasztok|hello|helo|hali|udv|udvozlom|jo (napot|reggelt|estet))( kivanok)?[\s,!.]+(?=\w+ \w)/;
+const REQ=/^((kerlek|kerem|legyszi|legyszives|legy szives|most|akkor|de|na|jo|ok|oke|figyelj|es|inkabb)[\s,]+)*((el|meg|be|ki|ide|fel|le) )?(add|adj|adja|adjon|adjal|mondd|mond|mondj|mondja|mondjon|mondjal|ird|irj|irja|irjon|irjal|kuldd|kuldj|kuldje|kuldjon|mutasd|mutass|mutassa|mutasson|meselj|meseld|meseljen|magyarazd|magyarazz|magyarazza|segits|segitsen|csinalj|csinald|csinaljon|keress|keresd|keressen|szamold|szamolj|szamolja|forditsd|fordits|forditsa|sorold|sorolj|sorolja|ajanlj|ajanljon|talalj|talald|talaljon|jatssz|enekelj|tudod|tudnad|tudnal|tudna|tudja|tudsz|megadod|megadnad|megadna|elmondod|elmondanad|elmondana)\b|\brecept(je|jet|et|eket)?\b|\bidojaras|\bviccet?\b|\bverset\b|horoszkop|lottoszam/;
+const WISH=/^(kerek|kernek|szeretnek|szeretnem)\b/;
+const asked=(v,t,O)=>{const s0=nrm(v).trim(),s=s0.replace(GREET,""),him=aboutHim(v,s);
  if(him){(A.kerdes=A.kerdes||[]).push(v);return him}
- for(const [r,f] of SMALL)if(r.test(s))return f(t);
- if(!/\?\s*$/.test(v)&&!/^(mennyi|mibe|mire |mit |mivel |miert|milyen|melyik|hogyan|meddig|mi a |mi az |mi ez|ki |kik |kicsoda|tudsz|tudna|kepes vagy|lehet-e|van-e)/.test(s))return "";
+ for(const [r,f] of SMALL)if(r.test(s0)||r.test(s))return f(t);
+ const hit=()=>read(v,t,O).some(x=>O.includes(x)),req=t.id==="kapcs"?REQ.test(s)&&!(/\b(fel)?(hiv|kuld|ir|keres)/.test(s)&&hit()):REQ.test(s)||t.ty==="radio"&&WISH.test(s)&&(t.id==="iparag"||!hit());
+ if(!req&&!/\?\s*$/.test(v)&&!/^(mennyi|mibe|mire |mit |mivel |miert|milyen|melyik|hogyan|meddig|mi a |mi az |mi ez|ki |kik |kicsoda|tudsz|tudna|kepes vagy|lehet-e|van-e)/.test(s))return "";
  const n=live().filter(x=>!done(x)).length;
  if(/hany kerdes|hany perc|(meddig|mennyi ideig) tart( meg| ez)?\W*$|(sok|mennyi) van (meg|hatra)/.test(s))return `Ezzel együtt még ${n} kérdésem van.`;
  (A.kerdes=A.kerdes||[]).push(v);
@@ -906,7 +912,7 @@ const say=node=>new Promise(res=>{
 const add=(cls,html,into)=>{const d=document.createElement("div");d.className=cls;d.innerHTML=html;(into||app).append(d);return d};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,PRIV="adatkezeles.html";
 const MIC='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
-let rec=null;
+let rec=null,ghost=null,KB=false,heard=false;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const SRERR={
  "not-allowed":"A böngésző nem kapott engedélyt a mikrofonhoz. Engedélyezze, vagy írja be a választ.",
@@ -915,24 +921,39 @@ const SRERR={
  "network":"A diktáláshoz internet kell. Nézze meg a kapcsolatot, vagy írja be a választ.",
  "language-not-supported":"Ez a böngésző nem tud magyarul diktálni. Írja be a választ.",
  "no-speech":"Nem hallottam semmit. Koppintson újra a mikrofonra."};
+const KBD="Koppintson a billentyűzeten a mikrofonra, azzal folyamatosan diktálhat.";
+const cue=()=>new Promise(res=>{let d=false,tm=0;const ok=()=>{if(d)return;d=true;clearTimeout(tm);setTimeout(res,400)};tm=setTimeout(ok,4000);
+ try{const S=window.speechSynthesis,u=cue.u=new SpeechSynthesisUtterance("Hallgatom Önt, kérem."),v=S.getVoices().find(v=>/^hu/i.test(v.lang));
+  u.lang="hu-HU";if(v)u.voice=v;u.onend=u.onerror=ok;if(S.speaking||S.pending)S.cancel();S.speak(u)}catch(e){ok()}});
 const dictate=(btn,field,note)=>{
  if(!SR){btn.hidden=true;return}
  btn.hidden=false;
- btn.onclick=()=>{
+ btn.onclick=async()=>{
+  if(KB){note.textContent=KBD;field.focus();return}
   if(rec){rec.halt();return}
-  const r=new SR(),base=field.value.trim()?field.value.trim()+" ":"";let tm=0,over=false,stop=false,got=false;
-  const end=(m="")=>{if(over)return;over=true;clearTimeout(tm);r.onstart=r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}
-   rec=null;btn.setAttribute("aria-pressed","false");note.textContent=m;status("figyel")};
-  const watch=ms=>{clearTimeout(tm);tm=setTimeout(()=>end(got?"":SRERR["no-speech"]),ms)};
-  rec={end,halt(){stop=true;try{r.stop()}catch(e){}watch(1500);got=true}};
-  r.lang="hu-HU";r.interimResults=true;r.continuous=!IOS&&!/Android/.test(navigator.userAgent);
-  note.textContent="Hallgatom. A hangot a böngészője alakítja szöveggé.";btn.setAttribute("aria-pressed","true");status("hallgatom",3);
-  r.onstart=()=>watch(12000);
-  r.onresult=e=>{got=true;if(!stop)watch(12000);let s="";for(const x of e.results)s+=x[0].transcript;field.value=base+s.trim();field.dispatchEvent(new Event("input"))};
-  r.onerror=e=>end(e.error==="aborted"?"":SRERR[e.error]||"A diktálás most nem megy. Írja be a választ.");
-  r.onend=()=>{end();field.focus({preventScroll:true})};
-  watch(40000);
-  try{r.start()}catch(e){end("A diktálás most nem megy. Írja be a választ.")}}};
+  let r=null,tm=0,over=false,got=false;
+  const watch=(ms,f=late)=>{clearTimeout(tm);tm=setTimeout(f,ms)};
+  const close=(m="")=>{if(over)return;over=true;rec=null;btn.classList.remove("wait");btn.setAttribute("aria-pressed","false");note.textContent=m;status("figyel")};
+  const kill=()=>{clearTimeout(tm);if(r){r.onstart=r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}};
+  const deaf=()=>{kill();KB=true;close(got?"":"Most nem hallom Önt. "+KBD)};
+  const late=()=>{if(IOS)return deaf();kill();close(got?"":SRERR["no-speech"])};
+  rec={
+   end(){close();if(!IOS)return kill();if(!r)return;
+    ghost=new Promise(res=>{const fin=()=>{clearTimeout(tm);ghost=null;res()};r.onstart=r.onresult=null;r.onend=r.onerror=fin;watch(8000,()=>{kill();KB=true;fin()})})},
+   halt(){if(!r)return close();if(IOS){note.textContent="Rendben, amint elhallgat, befejezem.";return}
+    try{r.stop()}catch(e){}got=true;watch(1500)}};
+  btn.classList.add("wait");note.textContent="Egy pillanat.";
+  if(ghost){await ghost;if(over)return;if(KB)return deaf()}
+  if(IOS){await cue();if(over)return}
+  const base=field.value.trim()?field.value.trim()+" ":"";
+  r=new SR();r.lang="hu-HU";r.interimResults=true;r.continuous=!IOS&&!/Android/.test(navigator.userAgent);
+  r.onstart=()=>{heard=true;btn.classList.remove("wait");btn.setAttribute("aria-pressed","true");status("hallgatom",3);
+   note.textContent=IOS?"Hallgatom. Ha befejezte, csak hallgasson el.":"Hallgatom. A hangot a böngészője alakítja szöveggé.";watch(IOS?8000:12000)};
+  r.onresult=e=>{got=true;watch(IOS?8000:12000);let s="";for(const x of e.results)s+=x[0].transcript;field.value=base+s.trim();field.dispatchEvent(new Event("input"))};
+  r.onend=()=>{if(IOS&&!got)return deaf();kill();close(IOS?"Folytatná? Koppintson újra a mikrofonra.":"");if(!IOS)field.focus({preventScroll:true})};
+  r.onerror=e=>{if(got||IOS&&/aborted|no-speech/.test(e.error))return r.onend();kill();close(e.error==="aborted"?"":SRERR[e.error]||"A diktálás most nem megy. Írja be a választ.")};
+  watch(heard?8000:40000);
+  try{r.start()}catch(e){kill();close("A diktálás most nem megy. Írja be a választ.")}}};
 const see=n=>{if(slow())n.scrollIntoView({behavior:"smooth",block:"center"})};
 let anc=null;
 const follow=need=>{if(fast)return;const H=document.documentElement,y=n=>n.getBoundingClientRect();
@@ -1007,7 +1028,7 @@ const send=()=>{
  if(!v){if(!c.multi||!(c.sel.length||t.opt))return;A[t.id]=c.sel;return answer(t,c.box)}
  if(rec)rec.end();clearTimeout(hearT);
  inp.value="";
- const q=t.id==="probalt"&&!/\?\s*$/.test(v)?"":asked(v,t);if(q)return aside(c,v,q);
+ const q=t.id==="probalt"&&!/\?\s*$/.test(v)&&!REQ.test(nrm(v).trim().replace(GREET,""))?"":asked(v,t,c.O);if(q)return aside(c,v,q);
  if(t.must&&/^(\W*|\w|passz|tovabb|ugorjunk|kihagy\w*|hagyjuk|mindegy|nem tudom|nem (akarok )?valaszol\w*|ok|oke)\W*$/.test(nrm(v).trim()))return aside(c,v,"Ezt az egy választ nem hagyhatjuk ki. Ha semmi nem tartja vissza, a „Semmi különös” is válasz.");
  const m=read(v,t,c.O);
  if(!m.length)return aside(c,v,"Ezt nem tudtam besorolni. Kérem, koppintson arra, amelyik a legközelebb áll.");
