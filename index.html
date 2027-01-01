@@ -47,6 +47,12 @@ p,li{text-wrap:pretty}
 .cbd h2{margin:0;font-size:var(--lead);line-height:1.2}
 .cbd p{margin:0;color:var(--mid);font-size:var(--t2)}.cbd .f{margin-top:16px}.cbd p.err{color:#ff9d7a;margin-top:12px}
 .cbd .film-h{margin-bottom:12px}
+.pv{width:min(680px,100%);max-height:min(92dvh,960px)}.pv[open]{display:flex;flex-direction:column}
+.pvb{overflow-y:auto;min-height:0;margin-bottom:16px;padding-right:8px;overflow-wrap:break-word;overscroll-behavior:contain}
+.pvb h3{margin:24px 0 8px;font-size:var(--t3);line-height:1.2}.pvb p{margin:0 0 12px}.pvb ul{margin:0 0 12px;padding-left:20px}
+.pvb li,.pvb td,.pvb th{font-size:var(--t2);color:var(--mid)}.pvb li{margin-bottom:8px}.pvb b,.pvb th,.pvb a{color:var(--ink)}
+.pvb table{width:100%;border-collapse:collapse;margin:0 0 12px}.pvb th,.pvb td{display:block;text-align:left;padding:0}.pvb th{font-weight:600;padding-top:8px}
+.pv .sec{flex:none}.pv h2:focus{outline:0}
 .self{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
 .self p{margin:0 0 12px;font-size:var(--t2);color:var(--mid)}
 .lnk{min-height:44px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px;cursor:pointer;font-size:var(--t2)}
@@ -95,6 +101,7 @@ p,li{text-wrap:pretty}
 .pl b{flex:none;font:600 var(--t2)/1.4 var(--hud);color:var(--gold);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .say .pl+p{margin-top:16px}
 .pl{text-wrap:wrap}
+@media(max-width:380px){.pl,.est .tot{flex-wrap:wrap;gap:4px 16px}.pl b{flex:0 1 auto;white-space:normal;text-align:left}.est .tot b{white-space:normal}.idn{flex-wrap:wrap}.idn span{white-space:nowrap}}
 .objs{display:grid;gap:12px;margin:16px 0 24px 40px}
 .obj{border:1px solid var(--goldd);background:rgba(240,182,71,.07);border-radius:var(--r);padding:16px}
 .obj h3{margin:0 0 8px;font:600 var(--t1)/1.2 var(--hud);color:var(--gold)}
@@ -105,7 +112,7 @@ p,li{text-wrap:pretty}
 .old>.hint{display:none}
 .me{display:flex;flex-direction:column;align-items:flex-end;margin:24px 0 0;padding-left:15%}
 .me span{background:var(--line);border-radius:var(--r);padding:8px 16px;white-space:pre-line;overflow-wrap:anywhere}
-.me button{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:var(--t1);padding:8px 0}
+.me button{position:relative;background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:var(--t1);padding:8px 0}
 .proc{font:500 var(--t1)/1.9 var(--hud);color:var(--gold)}
 .think{display:flex;gap:5px;align-items:center;min-height:27px}
 .think i{width:7px;height:7px;border-radius:50%;background:var(--gold);opacity:.35}
@@ -129,6 +136,7 @@ p,li{text-wrap:pretty}
 .op:focus-visible,.go:focus-visible,.me button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .go{margin-top:12px;width:100%;min-height:52px;border-radius:var(--r);border:0;background:var(--gold);color:#17120a;font-weight:600;cursor:pointer}
 .go:disabled{background:var(--line);color:var(--soft);cursor:default}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dock:focus{outline:0}
 .f{display:grid;gap:12px}
 .f label{display:grid;gap:4px;font-size:var(--t2);color:var(--soft)}
 .f .ot label{display:block;margin:8px 0 4px}.ot label b{color:var(--ink)}
@@ -155,7 +163,8 @@ input[type=text],input[type=tel],input[type=email],textarea{border:1px solid var
 .ot .mnote{margin:4px 0 0}
 .gdpr{justify-self:start;font-size:var(--t2);color:var(--soft);text-underline-offset:3px}
 ::placeholder{color:var(--soft);opacity:1}
-.err{color:#ff9d7a;margin-top:12px}.err[hidden]{display:none}
+.err{color:#ff9d7a;margin-top:12px}.err[hidden]{display:none}.f .err{margin:4px 0 0}.f [aria-invalid=true]{border-color:#ff9d7a}.f [aria-invalid=true]:focus-visible{outline-color:#ff9d7a}
+.me button::after{content:"";position:absolute;inset:-4px -8px}
 .land{transition:opacity .25s}
 .land.out{opacity:0}
 .land section+section{margin-top:64px}
@@ -171,16 +180,17 @@ input[type=text],input[type=tel],input[type=email],textarea{border:1px solid var
 .ar{border-top:1px solid var(--line);padding:16px 0}
 .ar h3{margin:0 0 4px;font-size:var(--t3);line-height:1.2}
 .ar p{margin:0;font-size:var(--t2)}
-.ar p,.l-terms p{text-wrap:wrap}
+.ar p{text-wrap:wrap}
 .l-terms{display:grid;margin:0 0 24px;border:1px solid var(--goldd);border-radius:var(--r);background:var(--panel)}
 .l-terms>div{padding:16px}
 .l-terms>div+div{border-top:1px solid var(--line)}
-.l-terms br{display:none}
-.l-terms b{display:block;font:600 var(--lead)/1.2 var(--hud);color:var(--gold);margin-bottom:8px}
+.l-terms>.akc{background:rgba(240,182,71,.07)}
+.l-fine{margin:0;font-size:var(--t2);color:var(--mid)}
+.l-terms b{display:block;font:600 var(--t3)/1.2 var(--hud);color:var(--gold);margin-bottom:8px}.l-terms .akc b{font-size:var(--lead)} 
 .l-terms p{margin:0;font-size:var(--t2);color:var(--ink)}
 .l-end{text-align:center;border-top:1px solid var(--line);padding-top:48px}
 .land .l-end h2{margin-bottom:0}
-@media(min-width:700px){.ars{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}.l-terms{grid-template-columns:repeat(3,minmax(0,1fr))}.l-terms>div{padding:24px 16px}.l-terms>div+div{border-top:0;border-left:1px solid var(--line)}.l-terms br{display:inline}}
+@media(min-width:700px){.ars{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}.l-terms{grid-template-columns:repeat(3,minmax(0,1fr))}.l-terms>div{padding:24px 16px}.l-terms>.akc{grid-column:1/-1;padding:16px}.l-terms>.akc~div{border-top:1px solid var(--line)}.l-terms>.akc+div~div{border-left:1px solid var(--line)}}
 .play{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;color:var(--ink);font-size:var(--t2);font-weight:600;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:4px;cursor:pointer}
 .play::before{content:"";border-left:10px solid var(--gold);border-block:6px solid transparent}
 .film{width:min(820px,100%);max-width:none;max-height:100dvh;margin:auto;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);overflow:auto;--bad:#ff9276}
@@ -381,7 +391,7 @@ details.more+details.more{margin-top:-16px;border-top:0}
 .more ul{margin:0;padding-left:20px}
 .more li{margin:0 0 12px;font-size:var(--t2);color:var(--mid)}
 .more li b,.why b{color:var(--ink)}
-.why{font-size:var(--t2);color:var(--mid);margin-top:16px}
+.why{font-size:var(--t2);color:var(--mid);margin-top:16px}.why+.why{margin-top:8px}
 .steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:2px 0 16px 48px;margin:0;color:var(--mid)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--soft);display:grid;place-items:center;font:600 var(--t1)/1 var(--hud);color:var(--ink)}
@@ -437,6 +447,9 @@ details.more+details.more{margin-top:-16px;border-top:0}
 .offer ul{list-style:none;margin:0 0 16px;padding:0}
 .offer li{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:12px;align-items:baseline;padding:6px 0;line-height:1.4}
 .offer li b{font:600 var(--lead)/1.2 var(--hud);color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.offer ul+h3,.offer .ex+h3{border-top:1px solid var(--goldd);padding-top:16px}.offer .ex{margin:-8px 0 16px}
+details.more+details.more.nofree{border:1px solid var(--gold);border-radius:var(--r);padding:0 16px;margin-top:0}details.more.nofree[open]{padding-bottom:16px}.more summary+.fine,.more summary+.why{margin-top:0}.nofree summary{font-weight:600}.nofree summary span{display:block;font-weight:400;font-size:var(--t2);color:var(--mid);margin-top:4px}
+.more li p{margin:8px 0 4px}.more li li{margin-bottom:8px}
 .offer p{margin:0;font-size:var(--t2);color:var(--mid)}.offer p+p{margin-top:8px}.offer p b{color:var(--ink)}
 .vows{margin-top:16px}
 .vows p{margin:0 0 12px;font-size:var(--t2);color:var(--mid)}
@@ -460,8 +473,10 @@ details.own pre{white-space:pre-wrap;font:var(--t1)/1.5 ui-monospace,Menlo,monos
 <body class="booting">
 <div class="boot" id="boot" aria-hidden="true"><div class="orb"></div><p class="boot-n"></p><p class="boot-s"></p></div>
 <div class="top"><div><a href="tel:+36207762891">+36 20 776 2891</a><button type="button" id="cbo">Visszahívást kérek</button><button type="button" id="again" hidden>Elölről kezdem</button></div></div>
-<div class="head"><div class="head-in"><div class="orb" id="orb" aria-hidden="true"></div><div class="idn"><b id="ainame"></b><span>Egy Havas MI</span></div><p class="hq">„Kezdetben az AI csak egy természetes nyelvi interfész volt. Ma már ő irányítja a háttérfolyamataimat, és utánam ő intézi a legtöbb feladatot.” <small>Havas, az AI mindenes</small></p><span class="st idle" id="st"><b id="pct"></b><span class="state" id="state"></span></span></div><div class="know" id="know" aria-label="Amit eddig megtudtam"></div><i class="bar" id="bar" role="progressbar" aria-label="Haladás" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></i></div>
+<div class="head"><div class="head-in"><div class="orb" id="orb" aria-hidden="true"></div><div class="idn"><b id="ainame"></b><span>Egy Havas MI</span></div><p class="hq">„Kezdetben az AI csak egy természetes nyelvi interfész volt. Ma már ő irányítja a háttérfolyamataimat, és utánam ő intézi a legtöbb feladatot.” <small>Havas, az AI mindenes</small></p><span class="st idle" id="st"><b id="pct"></b><span class="state" id="state"></span></span></div><div class="know" id="know" role="group" aria-label="Amit eddig megtudtam"></div><i class="bar" id="bar" role="progressbar" aria-label="Haladás" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></i></div>
+<h1 class="sr" id="h1c" hidden></h1>
 <main class="wrap" id="app"></main>
+<div class="sr" id="log" role="log" aria-live="polite" aria-relevant="additions"></div>
 <form class="comp" id="comp" hidden autocomplete="off"><div class="comp-in"><input type="text" id="msg" aria-label="Üzenet Manticore-nak" placeholder="Írjon vagy kérdezzen" enterkeyhint="send"><button type="button" class="mic" id="mic" aria-label="Diktálás" aria-pressed="false" hidden></button><button class="go" id="snd" disabled>Küldés</button></div><p class="mnote" id="mnote" role="status"></p></form>
 <script>
 {
@@ -506,10 +521,10 @@ const CAT={
 const FEL={"Hogy hibázik az ügyfél előtt": "Az elején minden, ami az ügyfeleihez menne, előbb Önhöz kerül jóváhagyásra. Csak akkor megy ki magától, ha már megbízik benne, és Ön ezt kéri.", "Az adatok biztonsága": "Csak ahhoz fér hozzá, ami a feladathoz kell, és a hozzáférést bármikor visszavonhatja. Jelszót soha nem adunk meg az AI-nak, és az AI sem kér soha.", "Hogy drága lesz": "A pontos árat a tervben előre megmondom, és ha a kész megoldás nem azt tudja, amit vállaltam, nem fizet.", "Hogy bonyolult lesz, nincs időm beletanulni": "A beállítás az én dolgom. A használatát a saját feladatain mutatom meg, nem elméletben.", "Hogy végül nem fogjuk használni": "A használatát a saját feladatain tanítom be, és a két módosítási körrel a mindennapi munkájához igazítjuk.", "Hogy túl kicsi vagyok ehhez": "Ha egyedül visz mindent, minden visszanyert óra az Öné. Egyetlen feladattal is kezdhetjük, és ha nem éri meg, azt is megmondom.", "Hogy az embereim féltik a munkájukat": "A gép az ismétlődő feladatokat veszi át, az embereinek pedig arra marad ideje, amihez ember kell. A csapatát is betanítom, mindenkit a saját munkájára.", "Hogy személytelen lesz az ügyfeleimnek": "A válaszok az Ön szavaival, az Ön mintái alapján készülnek. Ön dönti el, mire felelhet a gép, és mire csak Ön.", "Hogy még nem ismerjük egymást": "Ezért nem kérek előleget. A felmérés, a beszélgetés és a terv ingyenes, és csak azért fizet, ami elkészült és működik.", "Hogy mi lesz, ha elromlik": "Garanciát adok rá. Ha nem azt csinálja, amit vállaltam, vagy egy külső program változása miatt leáll, a garanciaidőn belül ingyen helyreállítom. A megoldás a garancia után is az Öné marad."};
 const DELOK="Jó hír: nem feltétlenül kell új rendszer. Ha lehet, a meglévőt teszem jobbá. Ha nem, olyat építek, ami pontosan úgy működik, ahogy Ön szeretné.";
 const WHY="<b>Miért 2–3 nap?</b> Ígérhetnék 24 órát, és a kiértékelést rábízhatnám az AI-ra. De felügyelet nélkül pontatlan és felületes eredményt adna, mert az AI is hibázhat. Az AI remek társ a munkában, ha ésszel használjuk, de vannak helyzetek, amikor emberi értékítéletre van szükség. Ezért a válaszait személyesen nézem át. Ha sürgős, válassza a végén az expresszt: 1 munkanapon belül írásban válaszolok.";
-const CONSENT="Hozzájárulok, hogy Havas, az AI mindenes a válaszaimat kizárólag a felméréshez, a munkafolyamat-terv elkészítéséhez és az együttműködéshez használja fel. Harmadik félnek nem adja ki, és kérésemre, de legkésőbb a munkafolyamat lezárásától számított 90 napon belül törli. Ha nem jön létre együttműködés, a 90 nap az első válaszától számít.";
-const AREAS=[["Automatizálás", "az ismétlődő lépések maguktól lefutnak, például a beérkező e-mailek szétválogatása, a számlák elkészítése és továbbítása vagy egy táblázat frissítése."], ["Rutinok (skillek)", "az AI megtanulja, hogyan dolgozik Ön. A válaszok, a dokumentumok, sőt az AI-jal folytatott beszélgetései is személyre szabottabbak és egyszerűbbek lesznek, és egy hosszú folyamat előkészítése pár percre rövidül."], ["Konnektorok", "az AI biztonságosan és egyszerűen kezeli a programjait, oldalait és rendszereit, és az Ön keze alá dolgozik. Ha egy programhoz még nincs kész konnektor, de van gépi hozzáférése (API), a nulláról megépítem."], ["Fejlesztés", "megépítem, karbantartom vagy kijavítom, amire szüksége van: weboldal, időpontfoglaló, webshop, adatbázis-kezelő, feladatkiosztó és -⁠kezelő, saját levelezőrendszer, AI-chatbot a weboldalára, egyedi program vagy funkció. A Google és az AI-keresők számára is optimalizálom, hogy a vállalkozását és a termékeit ajánlják."], ["Oktatás", "a kész eszközök használatát külön kérés nélkül betanítom Önnek és a kollégáinak. Ezen felül megtanítom, hogyan használják jól az AI-t a saját feladataikban és folyamataikban, a mindennapiakban és az egyedi kihívásokban is. Egyéni, teljes AI-oktatás is kérhető, nullától az AI mindenes szintig."], ["Marketing és hirdetés", "<b>két főtől Hollywoodig.</b> A kisebb, helyi reklámtól a nagy, nemzetközi produkcióig: AI-jal, hibriden vagy AI nélkül, 10 év valódi film- és reklámgyártási tapasztalattal, mindig az Ön céljához és keretéhez igazítva."]];
-const TERMS="<ul><li><b>Előre megbeszéljük.</b> Írásban rögzítjük, pontosan mit kap, és mennyiért. Ehhez az árhoz tartom magam. A megoldásért egyszer fizet.</li><li><b>Fizetés, ha kész.</b> Akkor fizet, amikor átadtam, amit írásban vállaltam. Ha a kész megoldás nem azt tudja, nem fizet. Nagyobb munkánál részletekben fizet, ahogy haladunk, előleget nem kérek.</li><li><b>Két módosítási kör.</b> Benne van az árban. Arra vonatkozik, amiben e-mailben megegyeztünk: azon az első változat után kétszer kérhet változtatást. Ha helyette egy másik feladatot kér, például e-mail-automatizálás helyett számlaletöltőt, az új megrendelés.</li><li><b>2 év garancia,</b> az első 10 ügyfelemnek 3, az első 5-nek 5 év. Az általam készített megoldásokra és azok működésére szól. Ha a megoldás nem azt csinálja, amit vállaltam, vagy egy külső program változása miatt leáll, ingyen helyreállítom. A bővítés és az új funkció nem tartozik bele, és az sem, ha egy külső szolgáltatás megszűnik. Ilyenkor a garanciaidőn belül megpróbálunk helyette másik megoldást találni.</li><li><b>A garancia után</b> a megoldás az Öné marad, nem kapcsolom le. Ha javítaná vagy bővítené, szívesen segítek, és előre megmondom az árát.</li><li><b>Külső szolgáltatások.</b> Ha a megoldáshoz fizetős szolgáltatás kell (például AI-előfizetés, domain vagy tárhely), azt Ön fizeti, a saját fiókjában, így minden az Öné marad. A várható havi összeget előre leírom a tervben.</li><li><b>Felelősség.</b> A helyes beállításért én felelek, a rendeltetésszerű használatért Ön. A használatát betanítom.</li><li><b>Expressz.</b> Ha sürgős, 1 munkanapon belül írásban válaszolok. Díja 15 000 Ft, a bevezető ajánlatban is. Ha mind az öt területet megrendeli, levonom a végösszegből.</li></ul><p>Induló vállalkozás vagyok, még nincs ügyfélreferenciám. Ezért a kockázatot én vállalom, Ön csak azért fizet, ami működik.</p>";
-const TERMS_SHORT="A felmérés, a beszélgetés és a terv ingyenes, és semmire nem kötelez. Ha belevágunk, akkor fizet, amikor átadtam, amit írásban vállaltam, előleget nem kérek. Minden megoldásomra <span class='nw'>2 év</span> garanciát adok, az első 10 ügyfelemnek 3, az első <span class='nw'>5-nek</span> 5 évet.";
+const CONSENT="Hozzájárulok, hogy Havas, az AI mindenes a válaszaimat és az elérhetőségemet a felméréshez, a munkafolyamat-terv elkészítéséhez és a kapcsolatfelvételhez használja fel. Személyesen nézi át őket, és ebben a Claude nevű AI is segíti. Az adataimat rajta kívül csak a tájékoztatóban felsorolt szolgáltatók dolgozzák fel. Ha nem jön létre együttműködés, az első válaszától számított 90 napon belül törli őket, kérésemre előbb is. A hozzájárulásomat bármikor visszavonhatom.";
+const AREAS=[["Automatizálás", "az ismétlődő lépések maguktól lefutnak, például a beérkező e-⁠mailek szétválogatása, a számlák elkészítése és továbbítása vagy egy táblázat frissítése."], ["Rutinok (skillek)", "az AI megtanulja, hogyan dolgozik Ön. A válaszok, a dokumentumok, sőt az AI-⁠jal folytatott beszélgetései is személyre szabottabbak és egyszerűbbek lesznek, és egy hosszú folyamat előkészítése pár percre rövidül."], ["Konnektorok", "az AI biztonságosan és egyszerűen kezeli a programjait, oldalait és rendszereit, és az Ön keze alá dolgozik. Ha egy programhoz még nincs kész konnektor, de van gépi hozzáférése (API), a nulláról megépítem."], ["Fejlesztés", "megépítem, karbantartom vagy kijavítom, amire szüksége van: weboldal, időpontfoglaló, webshop, adatbázis-kezelő, feladatkiosztó és -⁠kezelő, saját levelezőrendszer, AI-⁠chatbot a weboldalára, egyedi program vagy funkció. A Google és az AI-⁠keresők számára is optimalizálom, hogy a vállalkozását és a termékeit ajánlják."], ["Oktatás", "a kész eszközök használatát külön kérés nélkül betanítom Önnek és a kollégáinak. Ezen felül megtanítom, hogyan használják jól az AI-⁠t a saját feladataikban és folyamataikban, a mindennapiakban és az egyedi kihívásokban is. Egyéni, teljes AI-⁠oktatás is kérhető, nullától az AI mindenes szintig."], ["Marketing és hirdetés", "<b>két főtől Hollywoodig.</b> A kisebb, helyi reklámtól a nagy, nemzetközi produkcióig: AI-⁠jal, hibriden vagy AI nélkül, 10 év valódi film- és reklámgyártási tapasztalattal, mindig az Ön céljához és keretéhez igazítva."]];
+const TERMS="<ul><li><b>Előre megbeszéljük.</b> Írásban rögzítjük, pontosan mit kap, és mennyiért. Ehhez az árhoz tartom magam. A megoldásért egyszer fizet.</li><li><b>Fizetés, ha kész.</b> Akkor fizet, amikor átadtam, amit írásban vállaltam. Ha a kész megoldás nem azt tudja, nem fizet. Nagyobb munkánál részletekben fizet, ahogy haladunk, előleget nem kérek.</li><li><b>Két módosítási kör.</b> Benne van az árban. Arra vonatkozik, amiben e-mailben megegyeztünk: azon az első változat után kétszer kérhet változtatást. Ha helyette egy másik feladatot kér, például e-mail-automatizálás helyett számlaletöltőt, az új megrendelés.</li><li><b>2 év garancia,</b> az első 10 ügyfelemnek 3 év, az első 5-nek 5 év. Az általam készített megoldásokra és azok működésére szól.<p><b>Mire szól a garancia?</b> Ingyen helyreállítom a megoldást:</p><ul><li>ha nem azt csinálja, amit írásban vállaltam;</li><li>ha egy külső program megváltozik, és emiatt a megoldás hibázik vagy leáll.</li></ul><p><b>Mire nem szól?</b></p><ul><li><b>Átmeneti leállás egy külső szolgáltatónál,</b> például ha az e-mail, a tárhely vagy az AI-szolgáltatás egy ideig nem érhető el. Ezt csak a szolgáltató tudja elhárítani, ezért ilyenkor meg kell várni, amíg újra működik.</li><li><b>Tartós leállás vagy megszűnés egy külső szolgáltatónál.</b> Ez sem garanciális hiba, de a garanciaidőn belül keresünk helyette másik megoldást, és az árát előre megmondom.</li><li><b>Bővítés és új funkció.</b></li><li><b>Más okból keletkezett hiba:</b> ha a megoldást Ön vagy más átalakította, nem rendeltetésszerűen használták, vagy lejárt hozzá egy előfizetés.</li></ul></li><li><b>A garancia után</b> a megoldás az Öné marad, nem kapcsolom le. Ha javítaná vagy bővítené, szívesen segítek, és előre megmondom az árát.</li><li><b>Külső szolgáltatások.</b> Ha a megoldáshoz fizetős szolgáltatás kell (például AI-előfizetés, domain vagy tárhely), azt Ön fizeti, a saját fiókjában, így minden az Öné marad. A várható havi összeget előre leírom a tervben.</li><li><b>Felelősség.</b> A helyes beállításért én felelek, a rendeltetésszerű használatért Ön. A használatát betanítom.</li><li><b>Expressz.</b> Ha sürgős, 1 munkanapon belül írásban válaszolok. Díja 15 000 Ft, a bevezető ajánlatban is. Ha mind az öt területet megrendeli, levonom a végösszegből.</li></ul><p>Induló vállalkozás vagyok, még nincs ügyfélreferenciám. Ezért a kockázatot én vállalom, Ön csak azért fizet, ami működik.</p>";
+const TERMS_SHORT="A felmérés, a beszélgetés és a terv ingyenes, és semmire nem kötelez. Ha belevágunk, akkor fizet, amikor átadtam, amit írásban vállaltam, előleget nem kérek. Minden megoldásomra <span class='nw'>2 év</span> garanciát adok, az első 10 ügyfelemnek <span class='nw'>3 évet,</span> az első <span class='nw'>5-nek</span> <span class='nw'>5 évet.</span>";
 const MOD="Benne van az árban. Arra vonatkozik, amiben e-mailben megegyeztünk: azon az első változat után kétszer kérhet változtatást. Ha helyette egy másik feladatot kér, például e-mail-automatizálás helyett számlaletöltőt, az új megrendelés.";
 const ESTNOTE="A tételeket a megjelölt időrablóiból és igényeiből állítottam össze. Hogy pontosan mi kell, azt a tervben mondom meg. Bevezető árak, az első 10 megrendelőig. Áfát nem számítok fel.";
 const PLABEL="Bevezető árak, az első 10 megrendelőig érvényesek";
@@ -555,7 +570,7 @@ const PTAB=[["Automatizálás",[["1 egyszerű folyamat (egy indító esemény, l
 const TERO=["Automatizálás: az ismétlődő lépések maguktól lefutnak (e-mailek, táblázatok, emlékeztetők, számlák elkészítése és továbbítása)","Rutinok: az AI az Ön módján végzi a visszatérő feladatot (ajánlat, válasz, kimutatás, adatbázis-kezelés)","Konnektorok: az AI a meglévő programjaiban dolgozik (számlázó, naptár, Drive)","Fejlesztés: megépítem, ami hiányzik (weboldal, foglaló, webshop, chatbot, adatbázis-kezelő, feladatkiosztó és -⁠kezelő, program, keresőoptimalizálás)","Marketing és hirdetés: reklám AI-jal, hibriden vagy AI nélkül, gépies AI-hatás nélkül","Oktatás: Önnek és/vagy a csapatának megtanítom az AI hasznos és jó használatát a mindennapi feladataikban. Egyéni, teljes AI-oktatás is kérhető, nullától az AI mindenes szintig."];
 const NEXT=["<b>2–3 munkanapon belül jelentkezem,</b> és megmondom, megéri-e hozzányúlni.",
  "<b>Ha megéri, egyeztetés</b> telefonon vagy személyesen. Készülni nem kell.",
- "<b>Utána írásban megkapja a tervet</b> árajánlattal és ütemtervvel: hol, hogyan és milyen módszerrel vezetjük be az <span class='nw'>AI-t</span> a vállalkozásába, vagy milyen programokat készítünk el. A terv ingyenes, fizetnie csak akkor kell, ha tetszik, és használni szeretné az elkészült terméket."];
+ "<b>Utána írásban megkapja a tervet</b> árajánlattal és ütemtervvel: hol, hogyan és milyen módszerrel vezetjük be az <span class='nw'>AI-t</span> a vállalkozásába, vagy milyen programokat készítünk el. A terv ingyenes. Fizetnie csak akkor kell, ha megrendelte a megvalósítást, és a kész megoldás azt tudja, amit írásban vállaltam."];
 const catKey=t=>{for(const k in CAT)if(CAT[k].t.includes(t))return k;return "EGYÉB"};
 const catOf=t=>CAT[catKey(t)];
 const prio=()=>{const r=arr("rablo"),f=arr("fo").filter(x=>r.includes(x));return[...f,...r.filter(x=>!f.includes(x))]};
@@ -568,7 +583,7 @@ const days=h=>{const d=h/8;return d<1?"nagyjából egy fél munkanap":d<1.75?"kb
 const huf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,"\u00a0")+"\u00a0Ft";
 const rate=()=>{const m=(A.oradij||"").replace(/\s/g,"").match(/\d+/);return m?+m[0]:null};
 const loss=()=>{const h=month(),r=rate();return h&&r?Math.round(h*r/1000)*1000:null};
-const TEL='<a class="nw" href="tel:+36207762891">+36 20 776 2891</a>',MAIL='<a href="mailto:azaimindenes@gmail.com">azaimindenes@gmail.com</a>';
+const TEL='<a class="nw" href="tel:+36207762891">+36 20 776 2891</a>',MAIL='<a href="mailto:havas@azaimindenes.hu">havas@azaimindenes.hu</a>';
 const SID=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);let t0=0;
 const post=lap=>{const perc=Math.max(1,Math.round((Date.now()-t0)/60000));
  return ship({id:SID,v:"manticore-2",nev:A.nev,ceg:"",email:A.email,telefon:A.telefon,feladat:prio().join(" + "),havi_ora:month()??"",havi_ft:loss()??"",kitoltesi_perc:perc,summary:`Kitöltve: ${new Date().toLocaleString("hu-HU")}, kb. ${perc} perc alatt\nHozzájárult az adatkezeléshez: igen\n\n${lap}`,hp:A.hp||""})};
@@ -593,6 +608,9 @@ const est=()=>{
 };
 const sugg=()=>[...new Set(est().L.filter(l=>l.a&&!l.opt).map(l=>l.a))];
 const extra=()=>{const s=sugg();return arr("ter").map(tname).filter(n=>!s.includes(n))};
+const links=v=>v.match(/(?:https?:\/\/)?(?:[\p{L}\d-]+\.)+[a-z]{2,}(?:\/[^\s,;]*)?/giu)||[],nolink=v=>!v||v.startsWith("Most nincs"),webVan=()=>arr("csatorna").includes("A weboldal űrlapján");
+const LKOSZ="<p>Köszönöm, továbbítom Havasnak, az AI mindenesnek, így felkészülten keresi Önt.</p>",UKOSZ="<p>Ezt is felírtam. Amit ott kitöltenek, azt a gép tovább tudja vinni, például táblázatba vagy naptárba.</p>";
+const webTxt=()=>webVan()||A.web==="Van"?A.weblink:(A.web||"–").replace("Van: ",""),urlapTxt=()=>A.urlap==="Van"?A.urlaplink:(A.urlap||"–").replace("Van: ","");
 const T=[
 {id:"iparag",w:"Minden szakmában más viszi el az időt. A következő kérdéseket ehhez igazítom.",ty:"radio",t:()=>"Mivel foglalkozik?",o:()=>Object.keys(IND),other:1,
  syn:[[/fodrasz|kozmet|borbely|korm|massz|smink|fogasz|gyogytorn/,"Szépség"],[/\bauto(?!mat)|gumis|karosszer|motor/,"Autó"],[/villany|viz(vez|sz)|gazszer|burkol|festo|komuves|gipsz|klima|tetofed|asztalos|epit|felujit|kivitelez/,"Építőipar"],[/webshop|webaruhaz|\bbolt|keresked/,"Kereskedelem"],[/konyvel|berszam/,"Könyvelés"],[/etterem|kavezo|cukrasz|panzio|szallas|vendeg|catering|eskuvo|rendezveny/,"Vendéglátás"],[/ugyved|jogasz/,"Jog"],[/ingatlan/,"Ingatlan"],[/tanar|oktat|coach|edzo|trener/,"Oktatás"],[/marketing|reklam|ugynokseg/,"Marketing"],[/toborz|fejvadasz|\bhr\b/,"Toborzás"],[/tanacsad/,"Iroda"]],
@@ -623,15 +641,30 @@ const T=[
  syn:[[/telefon|hivnak/,"Telefonon"],[/sms/,"SMS"],[/mail/,"E-mailben"],[/messenger/,"Messengeren"],[/whatsapp|viber/,"WhatsAppon"],[/insta|facebook|\bfb\b/,"Instagramon"],[/weboldal|honlap|urlap/,"A weboldal"],[/szemely|szoban|ajanlas/,"Személyesen"],[/jofogas|hirdeto|kozvetito|foglalo/,"Közvetítő"]],
  o:()=>["Telefonon","SMS-ben","E-mailben","Messengeren","WhatsAppon, Viberen","Instagramon, Facebookon (üzenet, hozzászólás)","A weboldal űrlapján","Személyesen, szóban","Közvetítő oldalon (hirdetőoldal, foglalóoldal, szakemberkereső)"],
  ai:()=>{const n=arr("csatorna").length;return n===1?`<p>Egy helyről jön minden megkeresés. Ez jó: itt nincs mit összefogni.</p>`:`<p><b>${n} helyről</b> jönnek a megkeresések. Ezeket egy közös listába lehet terelni, hogy senki ne maradjon válasz nélkül.</p>`+(n>=3?it(MAP["ÜZENETEK"][1]):"")}},
-{id:"elusz",w:"Itt nemcsak idő megy el, hanem bevétel is. Ha van ilyen, ezzel érdemes kezdeni.",ty:"radio",num:1,syn:[[/nem tud|fogalmam/,"Nem tudom"],[/egy sem|semmi|nulla|\b0\b|nem volt|nincs|senki/,"Egy sem"]],calc:()=>["Elveszett munkák mérlegelése"],lead:()=>arr("csatorna").length>2?`${arr("csatorna").length} helyet egyszerre figyelni nehéz.`:"",t:()=>"Az elmúlt egy hónapban hány munka vagy érdeklődő veszett el azért, mert késett a válasz?",h:"Az is számít, ha valakit nem tudott időben visszahívni, és máshoz fordult.",o:()=>["Egy sem","1","2–3","4 vagy több","Nem tudom"],
- ai:()=>A.elusz==="Egy sem"?`<p>Ez jó hír: itt most nem megy el munka.</p>`:A.elusz==="Nem tudom"?`<p>Ezt a legtöbben nem tudják, mert az elveszett érdeklődő nem szól. A beszélgetésen megnézzük, hogyan lehet láthatóvá tenni.</p>`:`<p>Itt nem csak idő megy el, hanem bevétel is. A helyzetképében ez kerül előre.</p>`+(arr("csatorna").length<3?it(MAP["ÜZENETEK"][1]):"")},
+{id:"elusz",w:"Ami itt elvész, az már bevétel. Ha van ilyen, ezzel érdemes kezdeni.",ty:"radio",num:1,syn:[[/nem tud|fogalmam/,"Nem tudom"],[/egy sem|semmi|nulla|\b0\b|nem volt|nincs|senki/,"Egy sem"]],calc:()=>["Elveszett munkák mérlegelése"],lead:()=>arr("csatorna").length>2?`${arr("csatorna").length} helyet egyszerre figyelni nehéz.`:"",t:()=>"Az elmúlt egy hónapban hány munka vagy érdeklődő veszett el azért, mert késett a válasz?",h:"Az is számít, ha valakit nem tudott időben visszahívni, és máshoz fordult.",o:()=>["Egy sem","1","2–3","4 vagy több","Nem tudom"],
+ ai:()=>A.elusz==="Egy sem"?`<p>Ez jó hír: itt most nem megy el munka.</p>`:A.elusz==="Nem tudom"?`<p>Ezt a legtöbben nem tudják, mert az elveszett érdeklődő nem szól. A beszélgetésen megnézzük, hogyan lehet láthatóvá tenni.</p>`:`<p>Ez már kiesett bevétel, ezért a helyzetképében előre kerül.</p>`+(arr("csatorna").length<3?it(MAP["ÜZENETEK"][1]):"")},
+{id:"web",link:1,w:"Így Havas, az AI mindenes már úgy készül, hogy látta az oldalát.",ty:"radio",when:()=>!webVan(),lead:()=>"Nézzük, hol találkoznak Önnel az interneten.",t:()=>"Van weboldala vagy landing oldala?",h:"A landing oldal egyetlen oldal, amely egy dolgot mutat be. Ha van, a címét rögtön be is írhatja.",
+ syn:[[/keszul|epul|epitem|folyamatban|hamarosan/,"Most készül"],[/nincs|nem\b/,"Nincs"],[/van|igen|persze/,"Van"]],o:()=>["Van","Most készül","Nincs"],
+ ai:()=>A.web==="Van"?"":A.web==="Nincs"?`<p>Nem akadály, nélküle is lehet haladni. Ha szeretné, ${HIM} azt is megépíti.</p>`:A.web==="Most készül"?`<p>Rendben, felírtam. Érdemes úgy befejezni, hogy a többi rendszeréhez is illeszkedjen.</p>`:LKOSZ},
+{id:"weblink",link:1,free:1,ph:"Ide írja a linket",w:"Így Havas, az AI mindenes már úgy készül, hogy látta az oldalát.",ty:"radio",when:()=>webVan()||A.web==="Van",lead:()=>webVan()?"Említette, hogy a weboldalán is érkeznek megkeresések.":"",t:()=>"Mi az oldala címe?",h:"Ha több van, mindet írja be: weboldal, landing oldal, webshop, közösségi oldal. Csak a link kell, jelszót ne írjon.",
+ syn:[[/nem tud|nincs|fejb|kesobb|majd/,"Most nincs"]],o:()=>["Most nincs nálam a link"],ai:()=>nolink(A.weblink)?`<p>Semmi gond, ${HIM} az egyeztetésen elkéri.</p>`:LKOSZ},
+{id:"urlap",link:1,w:"Ebből látszik, hol érkeznek be Önhöz adatok, és hová kell átvinni őket.",ty:"radio",t:()=>A.web==="Nincs"?"Van a munkájához olyan űrlapja, amely külön linken nyílik meg?":"Van a munkájához olyan űrlapja is, amely nem a weboldalán van, hanem külön linken nyílik meg?",h:"Például jelentkezési lap, árajánlatkérő, megrendelőlap vagy Google Űrlap.",
+ syn:[[/nincs|nem\b/,"Nincs"],[/van|igen|persze/,"Van"]],o:()=>["Van","Nincs"],ai:()=>A.urlap.startsWith("Van: ")?UKOSZ:""},
+{id:"urlaplink",link:1,free:1,ph:"Ide írja a linket",w:"Ebből látszik, hol érkeznek be Önhöz adatok, és hová kell átvinni őket.",ty:"radio",when:()=>A.urlap==="Van",t:()=>"Mi az űrlap linkje?",h:"Ha több van, mindet írja be.",
+ syn:[[/nem tud|nincs|fejb|kesobb|majd/,"Most nincs"]],o:()=>["Most nincs nálam a link"],ai:()=>nolink(A.urlaplink)?`<p>Semmi gond, ezt is elkéri majd.</p>`:UKOSZ},
 {id:"ter",w:"Ebből tudja Havas, az AI mindenes, miről beszéljen Önnel.",ty:"check",opt:1,calc:()=>["Tételek összesítése"],lead:()=>sugg().length?"Az eddigi válaszaiból Önnél ezek jönnek szóba, ezeket bejelöltem.":"Havas, az AI mindenes hat területen dolgozik.",t:()=>"Mely területek érdeklik?",h:"Többet is jelölhet.",
  o:()=>TERO,sub:1,pre:()=>{const s=sugg();return TERO.filter(o=>s.includes(tname(o)))},short:()=>arr("ter").map(tname).join(", ")||"Kihagytam",
  ai:()=>{const x=extra();return x.length?`<p>Amit külön megjelölt (${esc(x.join(", "))}), azt is beleveszem a helyzetképébe.</p>`:""}},
-{id:"probalt",w:"Ebből derül ki, honnan induljon a betanítás.",ty:"radio",t:()=>"Próbált már AI-t vagy automatizálást a munkájában?",
- syn:[[/nem valt be|csalod|nem mukod/,"Próbáltam"],[/chatgpt|gemini|claude|copilot|neha/,"ChatGPT"],[/mar fut|van mar|igen/,"Már fut"],[/nem|soha/,"Még nem"]],
- o:()=>["Még nem","ChatGPT-t néha használok","Próbáltam valamit, de nem vált be","Már fut valami, ezt bővíteném"],
- ai:()=>A.probalt==="Még nem"?`<p>Ez nem akadály: a használatát Havas, az AI mindenes betanítja.</p>`:A.probalt.startsWith("ChatGPT")?`<p>Jó alap. Innen az a következő lépés, hogy az AI az Ön programjaiban és az Ön szabályai szerint dolgozzon.</p>`:A.probalt.startsWith("Próbáltam")?`<p>Ezt felírtam. Az egyeztetésen az az első kérdés, min csúszott el.</p>`:`<p>Akkor arra építünk. Ami működik, ahhoz nem nyúlunk.</p>`},
+{id:"probalt",w:"Ebből derül ki, honnan induljon a betanítás.",ty:"check",excl:"Még nem",other:1,t:()=>"Próbált már AI-t vagy automatizálást a munkájában?",h:"Többet is jelölhet. Ha mást használ, írja be.",
+ syn:[[/nem valt be|csalod|nem mukod/,"Próbáltam"],[/chat ?gpt|\bgpt\b/,"ChatGPT"],[/claude/,"Claude"],[/gemini/,"Gemini"],[/\bgrok/,"Grok"],[/\bmuse/,"Muse"],[/kodol|programoz/,"Haladóan"],[/mar fut|van mar|^\W*igen\W*$/,"Már fut"],[/^\W*(meg )?(nem|semmi\w*|soha)\W*$|meg (nem|soha|semmi)|nem (probal|hasznal)|soha nem/,"Még nem"]],
+ o:()=>["Még nem","ChatGPT","Claude","Gemini","Grok","Muse","Haladóan kódolok","Próbáltam valamit, de nem vált be","Már fut valami, ezt bővíteném"],
+ ai:()=>{const p=arr("probalt"),van=x=>p.some(y=>y.startsWith(x)),s=[];
+  if(van("Még nem"))s.push("Ez nem akadály: a használatát Havas, az AI mindenes betanítja.");
+  else if(van("Haladóan"))s.push("Akkor az alapokat átugorjuk, és rögtön az összetettebb megoldásokról lehet szó.");
+  else if(p.some(x=>!/^(Próbáltam|Már fut)/.test(x)))s.push("Jó alap. Innen az a következő lépés, hogy az AI az Ön programjaiban és az Ön szabályai szerint dolgozzon.");
+  if(van("Próbáltam"))s.push("Ezt felírtam. Az egyeztetésen az az első kérdés, min csúszott el.");
+  if(van("Már fut"))s.push("Arra építünk, ami már fut. Ami működik, ahhoz nem nyúlunk.");
+  return s.map(x=>`<p>${x}</p>`).join("")}},
 {id:"felelem",w:"Amit itt megjelöl, arra azonnal választ kap.",ty:"check",calc:()=>["Válaszok előkeresése"],excl:"Semmi különös",other:1,
  syn:[[/semmi/,"Semmi"],[/draga|\bar(a|ak|at)?\b|penz|koltseg/,"Hogy drága"],[/adat|biztonsag|gdpr/,"Az adatok"],[/hibaz|teved|rosszat/,"Hogy hibázik"],[/bonyol|nincs idom|tanul|nem ertek/,"Hogy bonyolult"],[/nem fog.*haszn|nem hasznal/,"Hogy végül"],[/kicsi|egyedul vagyok|nem eri meg/,"Hogy túl kicsi"],[/elbocsat|elveszi a munk|feltik|(embereim|munkatars|kolleg|alkalmazott)/,"Hogy az embereim"],[/szemelytelen|robot|gepies|hideg/,"Hogy személytelen"],[/nem ismer|megbiz|atver|referenc|bizalom/,"Hogy még nem ismerjük"],[/elrom|leall|garancia|mi lesz ha|kiszolgaltat/,"Hogy mi lesz"]],
  lead:()=>"Mielőtt lezárjuk, egy őszinte kérdés.",t:()=>"Mi tartja vissza leginkább?",must:1,h:"Erre a kérdésre válasz kell, csak utána megyünk tovább. Többet is jelölhet, mindegyikre külön válaszolok.",o:()=>[...Object.keys(FEL).filter(k=>k==="Hogy túl kicsi vagyok ehhez"?!team():k!=="Hogy az embereim féltik a munkájukat"||team()),"Semmi különös"],
@@ -648,7 +681,16 @@ const T=[
 {id:"kontakt",ty:"contact",t:()=>A.kapcs.startsWith("Hívjon")?"Rendben. Havas, az AI mindenes felhívja. Kit keressen, és melyik számon?":A.kapcs.startsWith("Találkozzunk")?"Rendben. Havas, az AI mindenes időpontot egyeztet Önnel. Kit keressen, és hol éri el?":"Rendben, írásban kapja meg. Milyen névre és melyik e-mail-címre küldje Havas, az AI mindenes?"}
 ];
 const live=()=>T.filter(t=>!t.when||t.when());
-const done=t=>t.ty==="contact"?!!(A.nev&&(A.telefon||A.email)&&A.hozzajar):t.ty==="radio"?!!A[t.id]:Array.isArray(A[t.id])&&(!!t.opt||A[t.id].length>0);
+const NEED=()=>!A.kapcs?"":A.kapcs.startsWith("Hívjon")?"telefon":written()?"email":"";
+const MAILOK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),TELOK=v=>v.replace(/\D/g,"").length>=8;
+const faults=()=>{const o={},n=NEED(),f=A.telefon||"",m=A.email||"";
+ if(!A.nev)o.nev="Kérem, írja be a nevét.";
+ if(f&&!TELOK(f))o.telefon="A telefonszám túl rövidnek tűnik. Kérem, nézze meg.";else if(!f&&n==="telefon")o.telefon="Hívást kért, ehhez kell a telefonszáma.";
+ if(m&&!MAILOK(m))o.email="Az e-mail-cím hiányosnak tűnik. Így néz ki egy jó cím: nev@pelda.hu";else if(!m&&n==="email")o.email="Írásban kéri a választ, ehhez kell az e-mail-címe.";
+ if(!n&&!f&&!m)o.telefon="Kérem, adja meg a telefonszámát vagy az e-mail-címét.";
+ if(!A.hozzajar)o.hozzajar="Kérem, pipálja be a hozzájárulást. Enélkül nem küldhetem el a válaszait.";
+ return o};
+const done=t=>t.ty==="contact"?!Object.keys(faults()).length:t.ty==="radio"?!!A[t.id]:Array.isArray(A[t.id])&&(!!t.opt||A[t.id].length>0);
 const KEYS=t=>t.ty==="contact"?["nev","telefon","email","otlet","hozzajar","magam"]:[t.id];
 const SAID={};
 const shown=t=>SAID[t.id]||(t.short?t.short():t.ty==="contact"?[A.nev,A.telefon,A.email].filter(Boolean).join(" · "):t.ty==="radio"?A[t.id]:arr(t.id).join("\n"));
@@ -668,7 +710,7 @@ const card=R=>{
  const L=[],h=month(),o=order(R),e=est(),s=sugg(),mine=arr("ter").map(tname);
  L.push(`${A.nev} · ${A.iparag} · ${A.letszam}`,`Elérhetőség: ${[A.telefon,A.email].filter(Boolean).join(" · ")}`,`Kérés: ${A.kapcs}`,`Mikor kezdené: ${A.mikor||"nem kérdeztük (hívást vagy találkozót kért)"}`,"");
  L.push("HELYZETKÉP",...R.map(r=>`  ${r.a}: ${r.s}/3 (${lv(r)}). ${r.d}`),"");
- L.push("IDŐRABLÓK"+(arr("fo").length?", FONTOSSÁGI SORRENDBEN":""),...prio().map((x,i)=>arr("fo").includes(x)?`  ${i+1}. ${x}`:`  - ${x}${arr("fo").length?" (jelölte, de nem rangsorolta)":""}`),"",`HOGYAN MEGY MOST: ${prio()[0]}`,...arr("most").map(x=>`  - ${x}`),"","AI-TAPASZTALAT",`  ${A.probalt}`,"");
+ L.push("IDŐRABLÓK"+(arr("fo").length?", FONTOSSÁGI SORRENDBEN":""),...prio().map((x,i)=>arr("fo").includes(x)?`  ${i+1}. ${x}`:`  - ${x}${arr("fo").length?" (jelölte, de nem rangsorolta)":""}`),"",`HOGYAN MEGY MOST: ${prio()[0]}`,...arr("most").map(x=>`  - ${x}`),"","WEBOLDAL ÉS ŰRLAP",`  - Weboldal, landing oldal: ${webTxt()}`,`  - Külön linken nyíló űrlap: ${urlapTxt()}`,"","AI-TAPASZTALAT",...arr("probalt").map(x=>`  - ${x}`),"");
  L.push("IRÁNYÁR, AMIT A KÉPERNYŐN MEGNÉZHET",...e.L.map(l=>`  - ${l.a?l.a+": ":""}${l.t}: ${l.p}${l.opt?" (nem számoltam az összegbe)":""}`),e.priced?`  Összesen: ${e.txt}`:"  Nincs beárazható tétel, minden a tervben dől el.","");
  L.push("TERÜLETEK",`  A gép javasolta: ${s.join(", ")||"–"}`,`  Ő jelölte még: ${mine.filter(n=>!s.includes(n)).join(", ")||"–"}`,`  A javasoltból kivette: ${s.filter(n=>!mine.includes(n)).join(", ")||"–"}`,"");
  L.push("JAVASLAT, EBBEN A SORRENDBEN");
@@ -681,11 +723,13 @@ const card=R=>{
  if(!o.some(r=>r.s>1))L.push("  Nincs kiugró terület. A beszélgetésen a legkisebb munkával elérhető időnyereséget keressük.");
  L.push("","AMIT A HÍVÁSBAN KÉRDEZZ MEG",`  - Lépésenként hogyan megy most: ${prio()[0]}?`);
  if(h==null)L.push("  - Mennyi időt visz el hetente? (a kérdőívben nem tudta)");
+ if([webTxt(),urlapTxt()].some(x=>x.startsWith("Most nincs")))L.push("  - Kérd el a linkeket: "+[["weboldal",webTxt()],["űrlap",urlapTxt()]].filter(x=>x[1].startsWith("Most nincs")).map(x=>x[0]).join(", "));
  if(!("programok" in A))L.push("  - Milyen programokat használ a napi munkában? (a kérdőív csak az írásos ágon kérdezi)");
  if(!A.mikor)L.push("  - Mikor kezdené, és belefér ez a keretébe? (a kérdőív csak az írásos ágon kérdezi)");
  if(!rate())L.push("  - Mennyi az óradíja, vagy mennyit ér neki egy felszabadult óra?");
- if(A.probalt.startsWith("Próbáltam"))L.push("  - Mit próbált, és min csúszott el? (ezt megígértük neki)");
- if(A.probalt.startsWith("Már fut"))L.push("  - Mi fut már, és mit bővítene rajta?");
+ if(arr("probalt").some(x=>x.startsWith("Próbáltam")))L.push("  - Mit próbált, és min csúszott el? (ezt megígértük neki)");
+ if(arr("probalt").includes("Haladóan kódolok"))L.push("  - Miben kódol, és mit épített már vele?");
+ if(arr("probalt").some(x=>x.startsWith("Már fut")))L.push("  - Mi fut már, és mit bővítene rajta?");
  if(arr("programok").length>1)L.push(`  - A programjai közül (${arr("programok").join(", ")}) melyiket utálja a legjobban?`);
  if(arr("csatorna").length>1)L.push("  - Ki válaszol a megkeresésekre, és mennyi idő alatt?");
  const f=arr("felelem").filter(x=>x!=="Semmi különös");
@@ -693,6 +737,7 @@ const card=R=>{
  if(arr("kerdes").length)L.push("","AMIT KÖZBEN KÉRDEZETT",...arr("kerdes").map(x=>`  - ${x}`));
  L.push("","HOGYAN KÖZELÍTSD",!A.mikor?"  A kezdés idejét még nem tudjuk: ezzel indíts.":A.mikor==="Csak tájékozódom"?"  Tájékozódik: ne ajánlatot vigyél, hanem egy konkrét, kicsi első lépést.":A.mikor.includes("kisebb")?"  Kis keret: egyetlen feladattal indulj.":"  Kész belevágni: vidd a tervet és a fix árat.");
  if(A.otlet)L.push("","AMIT MÉG LEÍRT","  "+A.otlet);
+ L.push("","MINDEN VÁLASZA, SZÓ SZERINT",...live().filter(t=>t.ty!=="contact").flatMap(t=>[`  ${t.t()}`,...(t.ty==="radio"?[A[t.id]]:arr(t.id)).filter(Boolean).concat((t.ty==="radio"?A[t.id]:arr(t.id).length)?[]:"(nem jelölt semmit)").map(x=>"    - "+x),...(SAID[t.id]?[`    - begépelte: ${SAID[t.id].replace(/\n/g," · ")}`]:[])]));
  return L.join("\n");
 };
 const nrm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -703,7 +748,9 @@ const words=s=>nrm(s).split(/[^a-z0-9]+/).filter(w=>w.length>3).map(w=>w.slice(0
 const read=(v,t,O)=>{
  v=v.replace(/(^|[^\p{L}])hát(?!\p{L})[\s,]*/giu,"$1"); 
  const s=nrm(v),syn=t.syn||[],hit=new Set(),own=[],one=t.ty==="radio";
+ if(t.link&&links(v).length)return[t.free?v.trim():"Van: "+links(v).join(", ")];
  for(const [r,b] of syn)if(r.test(s)){const o=O.find(o=>o.startsWith(b));if(o){if(one)return[o];hit.add(o)}}
+ if(t.free)return[v.trim()];
  if(t.id==="oradij"){let n=numOf(s.replace(/(\d)[\s.](?=\d{3}(?!\d))/g,"$1"));if(n==null)return[];if(n<200)n*=1000;return n>=1000&&n<=200000?[huf(Math.round(n))]:[]}
  if(t.num){let n=numOf(s);if(n==null)return[];
   if(t.id==="ora"){if(/perc/.test(s))n/=60;if(/nap/.test(s))n*=5;if(/hav|honap/.test(s))n/=4.33;n=Math.max(1,n)}
@@ -727,7 +774,7 @@ const ABOUT=[
  [/miert (epp |pont )?(az? )?(ai )?mindenes|miert (hivja|hivjak|igy hiv|ez a nev)|honnan (jon |ered )?(az? |ez a )?nev|mit jelent|mitol mindenes/,()=>`Azért mindenes, mert az AI körül mindent egy kézben tart: megtervezi, megépíti, beköti a programjaiba, és meg is tanítja Önnek.`],
  [/\b(ember|elo|valodi|igazi|robot|gep|program|bot)\b/,()=>`${HIM} hús-vér ember, az MI én vagyok. A válaszait ő nézi át személyesen.`],
  [/miert (ot|vele|havas|o |nala|valassz|biz|jo)|mitol jobb|miben (mas|jobb)|megbizhato|megeri|biztos(itek|an)|garancia/,()=>`A felmérés és a terv ingyenes, csak a kész munkáért kér pénzt, és minden megoldására garanciát ad. A pontos feltételeket a végén, az irányár előtt látja.`],
- [/mio(ta)|mennyi ideje|hany eve|tapasztalat|ert hozza|vegzettseg|szakma|hatter|honnan jott|mivel foglalkozott/,()=>`Két éve dolgozik hivatásszerűen AI-jal, és ezalatt három AI-fejlesztői és -üzemeltetői képzést végzett el. Emellett tíz év film- és reklámgyártási tapasztalata van, 2027 februárjától pedig oktatja is az AI-t.`],
+ [/mio(ta)|mennyi ideje|hany eve|tapasztalat|ert hozza|vegzettseg|szakma|hatter|honnan jott|mivel foglalkozott/,()=>`Az elmúlt két évben három AI-képzésen is részt vett, és fél éve foglalkozik vele hivatásszerűen. Emellett tíz év film- és reklámgyártási tapasztalata van, 2027 februárjától pedig oktatja is az AI-t.`],
  [/egyedul|csapat|hanyan|kollega|alkalmazott|munkatars/,()=>`${HIM} MI-ügynökökkel dolgozik, én az egyik vagyok közülük. A válaszait, a tervet és a kész munkát ő maga nézi át.`],
  [/eler(em|het|ni|heto)|er(em|jem|hetem|heto|ni) el\b|elerhetoseg|kapcsolat|telefon|e-?mail|hogy(an)? (irhat|hivhat|keres)|hol (van|talal)|felhiv|mikor (jelentkez|hiv|valaszol)|beszelhet/,()=>`A végén megadja, hogyan szeretné folytatni, és ${HIM} 2–3 munkanapon belül jelentkezik. Addig is hívhatja vagy írhat neki: ${TEL}, ${MAIL}.`],
  [/kinek (valo|szol|dolgoz|segit|jo)|milyen (ceg|vallalkoz)|kiknek|kikkel/,()=>`Vállalkozóknak és cégeknek dolgozik. Mindegy, hogy Ön egyedül viszi a vállalkozását vagy csapattal, a feladatokból indulunk ki.`],
@@ -755,6 +802,7 @@ const asked=(v,t,O)=>{const s0=nrm(v).trim(),s=s0.replace(GREET,""),him=aboutHim
  if(!req&&!/\?\s*$/.test(v)&&!/^(mennyi|mibe|mire |mit |mivel |miert|milyen|melyik|hogyan|meddig|mi a |mi az |mi ez|ki |kik |kicsoda|tudsz|tudna|kepes vagy|lehet-e|van-e)/.test(s))return "";
  const n=live().filter(x=>!done(x)).length;
  if(/hany kerdes|hany perc|(meddig|mennyi ideig) tart( meg| ez)?\W*$|(sok|mennyi) van (meg|hatra)/.test(s))return `Ezzel együtt még ${n} kérdésem van.`;
+ if(/landing/.test(s))return "A landing oldal egyetlen weboldal, amely egy dolgot mutat be, és egy lépésre hív: hívásra, foglalásra vagy jelentkezésre.";
  (A.kerdes=A.kerdes||[]).push(v);
  if(/mi az|mit jelent|mi a /.test(s)){const a=AREAS.find(([x])=>s.includes(nrm(x).split(/[ (]/)[0].slice(0,7)));if(a)return `<b>${a[0]}:</b> ${a[1]}`}
  if(/kerul|\bar(a|ak|at)?\b|koltseg|penz|fizet|forint|draga/.test(s))return `A végén megnézheti az irányárat. ${says("Hogy drága lesz")}`;
@@ -766,11 +814,16 @@ const areasHTML=()=>`<div class="ars">${AREAS.map(([n,d])=>`<div class="ar"><h3>
 const ptab=()=>`${PTAB.map(([a,r])=>`<h3>${esc(a)}</h3>${r.map(([t,q])=>pl({a:"",t,p:q})).join("")}${a.startsWith("Oktatás")?`<p class="fine">${OKTNOTE}</p>`:""}`).join("")}<p class="fine">${PWHY}</p>`;
 const GIFT=(v,t)=>`<li><b>${v}</b><span>${t}</span></li>`;
 const offerNode=()=>{const d=document.createElement("div");d.innerHTML=`<h2>Ha az elsők között kezdi</h2><div class="offer">
-<h3>Az első 5 ügyfelemnek</h3><ul>${GIFT("5 év","garancia minden megoldásomra")}${GIFT("Ingyen","két területen egy-egy kisebb feladat")}${GIFT("20%","kedvezmény minden további területre")}${GIFT("50%","kedvezmény a teljes árból, ha mind az öt területet kéri")}</ul>
-<p>Az első 10 ügyfelemnek <b>3 év</b>, minden további ügyfelemnek <b>2 év</b> garanciát adok.</p>
-<p>A kedvezmények a marketingre nem vonatkoznak. Részletes és pontos árat a következő egyeztetésen adok.</p></div>
-<details class="more"><summary>Melyik feladat lehet ingyenes?</summary><ul><li><b>Automatizálás:</b> 1 egyszerű folyamat, például egy e-mail-automatizálás</li><li><b>Rutinok:</b> 1 rutin</li><li><b>Konnektorok:</b> 1 kész konnektor bekötése</li><li><b>Fejlesztés:</b> 1 egyoldalas bemutatkozó oldal</li><li><b>Oktatás:</b> egy 2 órás alkalom legfeljebb 5 főnek, az alapokról, az Önök egyik feladatára szabva</li></ul><p class="fine">Nem ingyenes: egyedi konnektor építése, AI-⁠chatbot, webshop, más fejlesztés, meglévő oldal módosítása és a marketing. Ezekre a tervben fix árat adok.</p></details>
-<div class="vows"><p><b>Fizetés.</b> Csak a kész munkáért, előleg és előre utalás nélkül. Nagyobb munkánál az elkészült, működő szakaszok után.</p><p><b>Két módosítási kör.</b> ${MOD}</p></div><details class="more"><summary>Minden feltétel: fizetés, garancia, módosítás</summary>${TERMS}</details>`;return d};
+<h3>Az első 3 ügyfelemnek</h3><ul>${GIFT("Ingyen","két munka, két különböző területről")}</ul>
+<p class="ex">Egy területen belül több munka is van. Az ajánlat két munkára szól, nem két teljes területre. Ilyen például egy e-mail-automatizálás és egy 2 órás oktatás.</p>
+<h3>Az első 5 ügyfelemnek</h3><ul>${GIFT("5 év","garancia minden megoldásomra")}${GIFT("10%","kedvezmény minden fizetős munkára")}${GIFT("30%","kedvezmény a 10% helyett, ha mind az öt területről kér munkát")}</ul>
+<h3>Az első 10 ügyfelemnek</h3><ul>${GIFT("3 év","garancia minden megoldásomra")}${GIFT("25%","kedvezmény, ha mind az öt területről kér munkát")}</ul>
+<p><b>Ki számít az elsők közé?</b> Az számít, ki mikor fogadja el írásban a tervet. Ez a sorrend dönt az első 3, az első 5 és az első 10 helyről.</p>
+<p>Az első 3 ügyfelem az első 5-nek járó garanciát és kedvezményt is megkapja. Minden további ügyfelemnek <b>2 év</b> garanciát adok. A százalékos kedvezmények nem adódnak össze, és a marketingre és hirdetésre nem vonatkoznak. Részletes és pontos árat a következő egyeztetésen adok.</p>
+<p><b>Az akciók és a feltételek visszavonásig érvényesek.</b> Amit a tervben írásban rögzítünk, az utána sem változik.</p></div>
+<details class="more"><summary>Melyik munka lehet ingyenes?</summary><p class="fine">Válasszon két területet, és mindkettőről egy munkát:</p><ul><li><b>Automatizálás:</b> 1 egyszerűbb folyamat, például e-mail-automatizálás, kisebb adatbázis kezelése vagy naptárkezelés</li><li><b>Rutinok:</b> 1 közepesen összetett rutin</li><li><b>Konnektorok:</b> 3 kész konnektor bekötése</li><li><b>Fejlesztés:</b> 1 landing oldal, 1 egyszerűbb program vagy 1 feladatkiosztó, -⁠kezelő és nyomon követő rendszer</li><li><b>Oktatás:</b> egy 2 órás alkalom 1–5 főnek, az AI-⁠alapokról vagy az Önök feladataira szabva</li></ul></details>
+<details class="more nofree"><summary>Mi nem ingyenes?<span>Például a webshop, az AI-⁠chatbot és a marketing</span></summary><ul><li>A két ingyenes munkán felül minden további munka, ugyanazon a területen is</li><li>Egyedi konnektor építése</li><li>AI-⁠chatbot</li><li>Webshop</li><li>Összetettebb program vagy rendszer</li><li>Meglévő oldal módosítása</li><li>Marketing és hirdetés, a reklám és a rövidfilm is</li><li>Külső előfizetések, például AI, domain vagy tárhely: ezeket Ön fizeti, a saját fiókjában</li></ul><p class="fine">Ezekre a tervben fix árat adok.</p></details>
+<div class="vows"><p><b>Fizetés.</b> Csak a kész munkáért, előleg és előre utalás nélkül. Nagyobb munkánál az elkészült, működő szakaszok után.</p><p><b>Két módosítási kör.</b> ${MOD}</p><p><b>Garancia.</b> Az általam készített megoldások működésére szól. A külső szolgáltatók leállására nem, mert azt csak ők tudják elhárítani.</p></div><details class="more"><summary>Minden feltétel: fizetés, garancia, módosítás</summary>${TERMS}</details>`;return d};
 const app=el("app"),orb=el("orb"),QUIET=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const makeOrb=(host,big,{lite=false,asm=1}={})=>{
  const cv=document.createElement("canvas");host.append(cv);const g=cv.getContext("2d"),TAU=Math.PI*2,PD=3.4;
@@ -898,8 +951,9 @@ const slow=()=>!QUIET&&!fast;
 const wait=ms=>slow()?new Promise(r=>setTimeout(r,ms)):Promise.resolve();
 const prog=p=>{const on=p!=null,n=on?Math.round(p*100):0,b=el("bar");el("st").classList.toggle("on",on);el("pct").textContent=on?n+"%":"";b.style.width=n+"%";b.setAttribute("aria-valuenow",n)};
 const status=(s,m)=>{el("state").textContent=s;el("st").classList.toggle("idle",s==="figyel");orb.classList.toggle("calc",m===2);O.mode(m||0);M.mode(m||0)};
+const tell=x=>{if(fast)return;const p=document.createElement("p");p.textContent=x.replace(/\s+/g," ").trim();el("log").append(p);setTimeout(()=>p.remove(),20000)};
 const say=node=>new Promise(res=>{
- attach(node);
+ attach(node);tell(node.textContent);
  const ws=[];const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const f=document.createDocumentFragment();for(const part of c.textContent.split(/(\s+)/)){if(!part)continue;if(/^\s+$/.test(part)){f.append(part);continue}const s=document.createElement("span");s.className="w";s.textContent=part;ws.push(s);f.append(s)}c.replaceWith(f)}else walk(c)}};
  walk(node);
  if(!slow()){ws.forEach(s=>s.classList.add("on"));return res()}
@@ -989,27 +1043,33 @@ const reply=async(t,box)=>{
  if(!h&&!O.length)return false;
  await compute(t,box);
  if(h){const n=add("say mk",h,box);follow();await say(n)}
- if(O.length){const g=add("objs","",box);for(const [a,b] of O){const c=add("obj",`<h3>${esc(a)}</h3><p>${esc(b)}</p>`,g);follow();await say(c.querySelector("p"));await wait(250)}}
+ if(O.length){const g=add("objs","",box);for(const [a,b] of O){const c=add("obj",`<h3>${esc(a)}</h3><p>${esc(b)}</p>`,g);follow();tell(a);await say(c.querySelector("p"));await wait(250)}}
  return true};
 const comp=el("comp"),inp=el("msg"),snd=el("snd");let cur=null;
 const bar=()=>{const n=cur&&cur.multi?cur.sel.length:0,x=inp.value.trim(),skip=cur&&cur.t.opt&&!n&&!x;
  snd.textContent=n?`Küldés (${n})`:skip?"Kihagyom":"Küldés";snd.disabled=!cur||!(n||x||skip)};
-const open=c=>{cur=c;bar();follow(c.dock.querySelector(".op"));if(matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true})};
+const open=c=>{cur=c;bar();follow(c.dock.querySelector(".op"));inp.setAttribute("aria-label",c.t.t()+" Írja be a válaszát, vagy válasszon a gombok közül.");
+ if(matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true});else if(document.activeElement===document.body)c.dock.focus({preventScroll:true})};
+const fld=(id,l,a)=>`<div><label>${l}<input id="${id}" ${a} aria-describedby="e_${id}"></label><p class="err" id="e_${id}" hidden></p></div>`;
+const mark=(k,m)=>{const e=el("e_"+k);e.textContent=m;e.hidden=!m;if(m)el(k).setAttribute("aria-invalid","true");else el(k).removeAttribute("aria-invalid")};
 const ask=async(t,cont)=>{
  const r=run,box=add("turn"+(cont?" cont":""),""),form=t.ty==="contact",L=live();prog(L.indexOf(t)/L.length);
- comp.hidden=form;
+ comp.hidden=form;inp.placeholder=t.ph||"Írjon vagy kérdezzen";
  if(!cont)await think(box,450);
  const a=add("say ai"+(cont?"":" mk"),qHTML(t),box);if(t.h)add("hint",esc(t.h),box);
  follow();await say(a);if(r!==run)return;
- const dock=add("dock","",box);
+ const dock=add("dock","",box);dock.setAttribute("role","group");dock.setAttribute("aria-label",t.t());dock.tabIndex=-1;
  if(form){
-  dock.innerHTML=`<div class="f"><label>Név<input id="nev" type="text" autocomplete="name"></label><label>Telefonszám<input id="telefon" type="tel" inputmode="tel" autocomplete="tel"></label><label>E-mail cím<input id="email" type="email" autocomplete="email"></label><div class="ot"><label for="otlet"><b>Van ötlete vagy kérdése az oktatásról, a marketingről, egy reklámról vagy rövidfilmről?</b> Írja meg ide. Ugyanitt leírhatja a munkafolyamatait, és bármi mást is, ami eszébe jutott: ötletet, kérdést, észrevételt. ${SR?"Diktálhatja is: koppintson a mikrofonra.":"Diktálhatja is, a telefonja billentyűzetének mikrofonjával."}</label><textarea id="otlet" rows="4"></textarea><button type="button" class="mic" id="mic2" aria-label="Diktálás" aria-pressed="false">${MIC}</button><p class="mnote" id="mnote2" role="status"></p></div><label class="cons"><input type="checkbox" id="hozzajar"><span>${esc(CONSENT)}</span></label><a class="gdpr" href="${PRIV}" target="_blank" rel="noopener">Adatkezelési tájékoztató</a><label class="cons"><input type="checkbox" id="magam"><span>A válaszaimat magamnak is elküldöm. A gomb a küldés után jelenik meg.</span></label><input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div><p class="err" id="err" hidden role="alert">Kérem, adja meg a nevét és legalább egy elérhetőségét, és pipálja be a hozzájárulást.</p><button class="go" id="send">Elküldöm</button>`;
-  el("send").onclick=()=>{for(const k of ["nev","telefon","email","otlet"])A[k]=el(k).value.trim();A.hozzajar=el("hozzajar").checked;A.hp=el("hp").value;A.magam=el("magam").checked;if(!done(t)){el("err").hidden=false;return}answer(t,box)};
+  dock.innerHTML=`<div class="f">${fld("nev","Név",'type="text" autocomplete="name"')}${NEED()?"":'<p class="hint">A telefonszám és az e-mail-cím közül elég az egyik.</p>'}${fld("telefon","Telefonszám"+(NEED()==="email"?" (nem kötelező)":""),'type="tel" inputmode="tel" autocomplete="tel"')}${fld("email","E-mail-cím"+(NEED()==="telefon"?" (nem kötelező)":""),'type="email" autocomplete="email"')}<div class="ot"><label for="otlet"><b>Van ötlete vagy kérdése az oktatásról, a marketingről, egy reklámról vagy rövidfilmről?</b> Írja meg ide. Ugyanitt leírhatja a munkafolyamatait, és bármi mást is, ami eszébe jutott: ötletet, kérdést, észrevételt. ${SR?"Diktálhatja is: koppintson a mikrofonra.":"Diktálhatja is, a telefonja billentyűzetének mikrofonjával."}</label><textarea id="otlet" rows="4"></textarea><button type="button" class="mic" id="mic2" aria-label="Diktálás" aria-pressed="false">${MIC}</button><p class="mnote" id="mnote2" role="status"></p></div><label class="cons"><input type="checkbox" id="hozzajar" aria-describedby="e_hozzajar"><span>${esc(CONSENT)}</span></label><p class="err" id="e_hozzajar" hidden></p><a class="gdpr" href="${PRIV}" target="_blank" rel="noopener" data-pv>Adatkezelési tájékoztató</a><label class="cons"><input type="checkbox" id="magam"><span>A válaszaimat magamnak is elküldöm. A gomb a küldés után jelenik meg.</span></label><input class="hp" id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div><button class="go" id="send">Elküldöm</button>`;
+  el("send").onclick=()=>{for(const k of ["nev","telefon","email","otlet"])A[k]=el(k).value.trim();A.hozzajar=el("hozzajar").checked;A.hp=el("hp").value;A.magam=el("magam").checked;const bad=faults(),ks=["nev","telefon","email","hozzajar"];for(const k of ks)mark(k,bad[k]||"");if(ks.some(k=>bad[k])){el(ks.find(k=>bad[k])).focus();return}answer(t,box)};
+  for(const k of ["nev","telefon","email","hozzajar"])el(k).addEventListener("input",()=>mark(k,""));
+  if(KEEP)for(const k of ["nev","telefon","email","otlet"])if(KEEP.a[k])el(k).value=KEEP.a[k];
   dictate(el("mic2"),el("otlet"),el("mnote2"));
   return follow(el("nev"))}
- const c={t,box,dock,multi:t.ty==="check",O:t.o(),sel:t.pre?t.pre():[]};
+ const c={t,box,dock,multi:t.ty==="check",O:t.o(),sel:[]};
+ c.sel=KEEP&&t.ty==="check"&&KEEP.a[t.id]?KEEP.a[t.id].filter(x=>c.O.includes(x)):t.pre?t.pre():[];
  const lab=o=>{if(!t.sub)return esc(o);const i=o.indexOf(": ");return `<b>${esc(o.slice(0,i))}</b><span class="od">${esc(o.slice(i+2))}</span>`};
- const op=o=>`<button type="button" class="op${t.sub?" two":""}"${c.multi?` aria-pressed="${c.sel.includes(o)}"`:""}>${t.rank?'<i class="rk"></i>':""}${lab(o)}</button>`;
+ const op=o=>`<button type="button" class="op${t.sub?" two":""}"${c.multi?` aria-pressed="${c.sel.includes(o)}"`:""}>${t.rank?`<i class="rk">${c.sel.indexOf(o)+1||""}</i>`:""}${lab(o)}</button>`;
  const card2=o=>{const k=FILMS.findIndex(f=>f.n.split(" (")[0]===tname(o));return `<div class="opw${c.sel.includes(o)?" on":""}">${op(o)}${k<0?"":`<button type="button" class="play" data-film="${k}">Rövid bemutató</button>`}</div>`};
  dock.innerHTML=`<div class="opts">${c.O.map(t.sub?card2:op).join("")}</div>`;
  const B=[...dock.querySelectorAll(".op")];
@@ -1028,10 +1088,12 @@ const send=()=>{
  if(!v){if(!c.multi||!(c.sel.length||t.opt))return;A[t.id]=c.sel;return answer(t,c.box)}
  if(rec)rec.end();clearTimeout(hearT);
  inp.value="";
- const q=t.id==="probalt"&&!/\?\s*$/.test(v)&&!REQ.test(nrm(v).trim().replace(GREET,""))?"":asked(v,t,c.O);if(q)return aside(c,v,q);
+ const q=t.link&&links(v).length?"":t.id==="probalt"&&!/\?\s*$/.test(v)&&!REQ.test(nrm(v).trim().replace(GREET,""))?"":asked(v,t,c.O);if(q)return aside(c,v,q);
  if(t.must&&/^(\W*|\w|passz|tovabb|ugorjunk|kihagy\w*|hagyjuk|mindegy|nem tudom|nem (akarok )?valaszol\w*|ok|oke)\W*$/.test(nrm(v).trim()))return aside(c,v,"Ezt az egy választ nem hagyhatjuk ki. Ha semmi nem tartja vissza, a „Semmi különös” is válasz.");
  const m=read(v,t,c.O);
- if(!m.length)return aside(c,v,"Ezt nem tudtam besorolni. Kérem, koppintson arra, amelyik a legközelebb áll.");
+ if(!m.length){const k=c.miss=(c.miss||0)+1,ex=c.O.slice(0,2).map(o=>"„"+esc(o.split(": ")[0])+"”").join(" vagy ");
+  if(k===3)(A.kerdes=A.kerdes||[]).push(t.t()+" Ezt írta: "+v);
+  return aside(c,v,k===1?"Ezt nem tudtam besorolni. Kérem, koppintson arra, amelyik a legközelebb áll.":k===2?`Ezt sem tudom egyikhez sem kötni. Írhatja például így: ${ex}.`:`${k===3?"Az Ön szavait felírtam, a végén a válaszaival együtt továbbítom Havasnak, az AI mindenesnek. ":""}Itt most jelölje meg a legközelebbit, vagy beszéljék meg telefonon: ${TEL}.`)}
  if(c.multi){let s=[...new Set([...c.sel,...m])];if(t.excl&&s.length>1)s=s.filter(x=>x!==t.excl);if(t.max)s=s.slice(0,t.max);
   A[t.id]=s;if(!t.rank)SAID[t.id]=[...c.sel.map(x=>t.sub?tname(x):x),v].join("\n")}
  else{SAID[t.id]=v;A[t.id]=m[0]}
@@ -1041,10 +1103,26 @@ const hear=()=>{bar();if(!cur)return;status("hallgatom",3);nudge();clearTimeout(
 el("mic").innerHTML=MIC;dictate(el("mic"),inp,el("mnote"));
 inp.oninput=hear;comp.onsubmit=e=>{e.preventDefault();send()};
 const answer=async(t,box)=>{if(rec)rec.end();el("mnote").textContent="";const r=run;cur=null;bar();box.querySelector(".dock").remove();box.classList.add("old");anc=me(shown(t),box,t);follow();if(slow())pulse();know();
- const said=await reply(t,box);if(r===run)next(said)};
+ let said=await reply(t,box);if(r!==run)return;
+ if(KEEP){delete KEEP.a[t.id];delete KEEP.s[t.id];said=await back(t,r,said);if(r!==run)return}
+ next(said)};
 const next=cont=>{const t=live().find(x=>!done(x));if(t)return ask(t,cont);finish()};
-const rewind=async t=>{const r=++run,L=live(),k=L.indexOf(t);cur=null;inp.value="";bar();
- T.slice(T.indexOf(t)).forEach(x=>{KEYS(x).forEach(key=>delete A[key]);delete SAID[x.id]});
+const back=async(t,r,said)=>{let n=0,x;
+ for(;;){x=live().find(y=>!done(y));if(!x||x.ty==="contact"||!(x.id in KEEP.a))break;
+  const v=KEEP.a[x.id],O=x.o(),was=KEEP.o[x.id]||[],ok=KEEP.q[x.id]===SIG(x)&&[].concat(v).every(i=>!was.includes(i)||O.includes(i));
+  if(!ok)break;
+  A[x.id]=v;if(KEEP.s[x.id])SAID[x.id]=KEEP.s[x.id];delete KEEP.a[x.id];delete KEEP.s[x.id];
+  fast=true;const box=add("turn old","");await say(add("say ai mk",qHTML(x),box));anc=me(shown(x),box,x);said=await reply(x,box);fast=false;n++;
+  if(r!==run)return}
+ const re=x&&x.id in KEEP.a;
+ if(!Object.keys(KEEP.a).length)KEEP=null;
+ if(!n&&!re)return said;
+ know();const a=add("say mk",re?"<p>Átírtam. A következő kérdés a javítás miatt változott, ezért újra megkérdezem.</p>":"<p>Átírtam. A többi válasza megmaradt.</p>",add("turn",""));follow();await say(a);return true};
+const SIG=x=>x.t()+(x.id==="fo"||x.id==="ora"?"|"+arr("rablo").join("|"):"");
+let KEEP=null;
+const rewind=async t=>{const r=++run,L=live(),k=L.indexOf(t),old=KEEP||{a:{},s:{},q:{},o:{}};cur=null;inp.value="";bar();KEEP=old;
+ L.slice(k).forEach(x=>{if(KEYS(x).some(key=>key in A)){KEEP.q[x.id]=x.ty==="contact"?"":SIG(x);KEEP.o[x.id]=x.o?x.o():[]}});
+ T.slice(T.indexOf(t)).forEach(x=>{KEYS(x).forEach(key=>{if(key in A)KEEP.a[key]=A[key];delete A[key]});if(SAID[x.id])KEEP.s[x.id]=SAID[x.id];delete SAID[x.id]});
  app.innerHTML="";anc=null;fast=true;let said=true;
  for(const [i,x] of L.slice(0,k).entries()){const box=add("turn old"+(said&&i?" cont":""),"");await say(add("say ai"+(said&&i?"":" mk"),qHTML(x),box));anc=me(shown(x),box,x);said=await reply(x,box)}
  if(r!==run)return;
@@ -1074,15 +1152,21 @@ const finale=async sent=>{
 const rise=async n=>{n.classList.add("rise");see(n);await wait(60);n.classList.add("on");await wait(380)};
 const IO=slow()&&"IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){IO.unobserve(x.target);x.target.classList.add("on")}}),{rootMargin:"0px 0px -8% 0px"}):null;
 const onView=n=>{n.classList.add("rise");if(IO)IO.observe(n);else n.classList.add("on");return n};
-const mine=()=>["A válaszaim Havas, az AI mindenes felmérésében",new Date().toLocaleDateString("hu-HU"),"",...live().filter(t=>t.ty!=="contact").flatMap(t=>[t.t(),...(t.ty==="radio"?[A[t.id]]:t.short?t.short().split("\n"):arr(t.id)).map(x=>t.rank?x:"- "+x),""]),...(A.otlet?["Amit még leírtam",A.otlet,""]:[]),...(loss()?[`Időveszteség: kb. ${month()} óra, ${huf(loss())} havonta`,""]:[]),"Havas, az AI mindenes","+36 20 776 2891, azaimindenes@gmail.com"].join("\n");
+const mine=()=>["A válaszaim Havas, az AI mindenes felmérésében",new Date().toLocaleDateString("hu-HU"),"",...live().filter(t=>t.ty!=="contact").flatMap(t=>[t.t(),...(t.ty==="radio"?[A[t.id]]:t.short?t.short().split("\n"):arr(t.id)).map(x=>t.rank?x:"- "+x),""]),...(A.otlet?["Amit még leírtam",A.otlet,""]:[]),...(loss()?[`Időveszteség: kb. ${month()} óra, ${huf(loss())} havonta`,""]:[]),"Havas, az AI mindenes","+36 20 776 2891, havas@azaimindenes.hu"].join("\n");
 const selfCopy=box=>{const n=add("self",'<p>Itt a válaszai másolata. Válassza ki, hová küldi, például a saját e-mail-címére.</p><button type="button" class="sec">Elküldöm magamnak</button><button type="button" class="lnk">Kimásolom a szöveget</button>',box),[s,c]=n.querySelectorAll("button"),txt=mine(),sub="A válaszaim: Havas, az AI mindenes felmérése";
  const mail=()=>{location.href=`mailto:${encodeURIComponent(A.email||"")}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(txt.replace(/\n/g,"\r\n"))}`};
  s.onclick=async()=>{if(!navigator.share)return mail();try{await navigator.share({title:sub,text:txt})}catch(e){if(e.name!=="AbortError")mail()}};
  c.onclick=async()=>{try{await navigator.clipboard.writeText(txt);c.textContent="Kimásolva, beillesztheti"}catch(e){c.textContent="Nem sikerült kimásolni"}}};
-const callback=()=>{const d=document.createElement("dialog");d.className="cbd";
- d.innerHTML=`<div class="film-h"><h2>Visszahívást kérek</h2><button type="button" class="film-x" aria-label="Bezárás"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="cbb"><p>Adja meg a telefonszámát, és Havas, az AI mindenes 2–3 munkanapon belül felhívja. A beszélgetés kb. tíz perc.</p><form novalidate><div class="f"><label>Telefonszám<input id="cb_tel" type="tel" inputmode="tel" autocomplete="tel"></label><label>Név (nem kötelező)<input id="cb_nev" type="text" autocomplete="name"></label><label class="cons"><input type="checkbox" id="cb_ok"><span>Hozzájárulok, hogy Havas, az AI mindenes a telefonszámomat és a nevemet kizárólag a visszahíváshoz használja fel, és legkésőbb 90 napon belül törölje.</span></label><a class="gdpr" href="${PRIV}" target="_blank" rel="noopener">Adatkezelési tájékoztató</a><input class="hp" id="cb_hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div><p class="err" role="alert" hidden></p><button class="go">Kérem a visszahívást</button></form></div>`;
+const PRIVTXT="<p class=\"soft\">A munkafolyamat-előfelmérőhöz és a visszahíváskéréshez · Hatályos: 2027. január 1-től</p><p>Ez a tájékoztató elmondja, milyen adatot kérek Öntől, mire használom, kinél tárolom, meddig őrzöm, és milyen jogai vannak. Az Európai Unió általános adatvédelmi rendelete (GDPR) és az információs önrendelkezési jogról szóló 2011. évi CXII. törvény (Infotv.) szerint készült.</p><h3>1. Ki kezeli az adatait? (Impresszum)</h3><p>Havas Tamás egyéni vállalkozó (Havas, az AI mindenes)<br>Székhely: 1214 Budapest, Akácfa utca 19.<br>Nyilvántartási szám: 52271803 · Nyilvántartja: Nemzeti Adó- és Vámhivatal · Adószám: 53031466-1-43<br>E-mail: <a href=\"mailto:havas@azaimindenes.hu\">havas@azaimindenes.hu</a> · Telefon: <a href=\"tel:+36207762891\">+36 20 776 2891</a></p><p>Egyedül dolgozom. Az adatait rajtam kívül csak az 5. pontban felsorolt szolgáltatók dolgozzák fel. Adatvédelmi tisztviselő kinevezésére nem vagyok köteles.</p><h3>2. Milyen adatokat kezelek?</h3><table><tr><th scope=\"row\">Előfelmérő</th><td>Név, a vállalkozás neve, telefonszám, e-mail cím; a kérdésekre adott válaszai (például tevékenység, létszám, használt programok, időráfordítás, óradíj, érdeklődési területek, a weboldala és az űrlapja linkje); amit a szabad szöveges mezőkbe ír; a beküldés időpontja, a kitöltés hossza és egy véletlenszerű azonosító, hogy egy későbbi javítás ugyanazt a sort frissítse.</td></tr><tr><th scope=\"row\">Visszahíváskérés</th><td>Telefonszám, név (nem kötelező), a kérés időpontja.</td></tr></table><p><b>Amit nem kérek:</b> jelszót, bankszámlaszámot, egészségügyi vagy más különleges adatot, és az ügyfelei adatait sem. Kérem, a szabad szöveges mezőkbe se írjon ilyet.</p><h3>3. Mire és milyen jogalappal?</h3><ul><li><b>Válasz, felmérés, terv és ajánlat:</b> a válaszai és a nyilvános weboldala alapján megnézem, hol érdemes kezdeni, felveszem Önnel a kapcsolatot, és elkészítem a munkafolyamat-tervet. Jogalap: az Ön hozzájárulása, GDPR 6. cikk (1) bekezdés a) pont. A hozzájárulást az űrlap végén lévő pipával adja meg.</li><li><b>Visszahívás:</b> felhívom a megadott számon. Jogalap: az Ön hozzájárulása, GDPR 6. cikk (1) a).</li><li><b>Ha együttműködés lesz belőle:</b> a szerződés megkötéséhez és teljesítéséhez (ebbe a garancia is beletartozik) szükséges adatokat a GDPR 6. cikk (1) b) pontja alapján kezelem, a számlákat pedig a számvitelről szóló törvény szerint kötelező megőriznem, GDPR 6. cikk (1) c) pont.</li></ul><p>Automatizált döntéshozatal és profilalkotás nincs. A válaszait személyesen olvasom el. Az értékelésben és a levelem megírásában a Claude nevű AI segít, de minden javaslatát ellenőrzöm, és én döntök. Az adatait nem adom el, és reklámcélra nem adom ki senkinek.</p><h3>4. Meddig őrzöm?</h3><ul><li>Ha együttműködés lesz belőle: a megállapodásunkat, a hozzá tartozó levelezést és az elérhetőségét a garancia végéig őrzöm, mert ezek nélkül nem tudom teljesíteni a garanciát. A kérdőívre adott válaszait a munka lezárásától számított 90 napon belül törlöm.</li><li>Ha nem lesz együttműködés: az első válaszomtól számított legfeljebb 90 napig.</li><li>Visszahíváskérés: legfeljebb 90 napig.</li><li>A kérdőívre adott válaszait és a visszahíváskérését kérésére ennél korábban is törlöm.</li><li>Kivétel a kiállított számla: azt a számviteli törvény szerint 8 évig meg kell őriznem.</li></ul><h3>5. Kinél tárolódnak az adatok? (adatfeldolgozók)</h3><ul><li><b>Google:</b> az elküldött válaszok a vállalkozásom Google-fiókjába kerülnek (Google Táblázat), és értesítő e-mailt kapok róluk. Ezt a Gmail küldi a havas@azaimindenes.hu címre. A továbbítást a Google Apps Script végzi. Szolgáltató: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Írország.</li><li><b>Zoho:</b> a havas@azaimindenes.hu címre érkező és onnan küldött leveleket a Zoho Mail tárolja.</li><li><b>Anthropic (Claude):</b> a Claude nevű AI a válaszai és a nyilvános weboldala alapján segít az értékelésben és a levelem megírásában. Az eredményt én ellenőrzöm, és a levelet én küldöm el. Szolgáltató: Anthropic Ireland, Limited, 6th Floor, South Bank House, Barrow Street, Dublin 4, D04 TR29, Írország.</li><li><b>GitHub:</b> a kérdőív oldalát a GitHub Pages szolgálja ki. Szolgáltató: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. A válaszai nem a GitHubon tárolódnak, de a GitHub a kiszolgáláshoz technikai adatokat, például IP-címet láthat.</li><li><b>Google Fonts:</b> az oldal betűtípusai a Google szerveréről töltődnek be, ezért a böngészője az IP-címét a Google-nek is elküldi.</li><li><b>Diktálás (nem kötelező):</b> ha a mikrofon gombbal beszél, a hangját a böngészője alakítja szöveggé. Ehhez a böngésző gyártója, például a Google vagy az Apple, a saját szerverén is feldolgozhatja a hangot, a saját szabályzata szerint. Hozzám a hang nem jut el, csak a leírt szöveg, és az is csak akkor, ha elküldi.</li></ul><p>A Google, a GitHub és az Anthropic az Egyesült Államokba is továbbíthat adatot. Ezt az Európai Bizottság EU–USA adatvédelmi keretről szóló megfelelőségi határozata, illetve a Bizottság által elfogadott általános szerződési feltételek teszik jogszerűvé.</p><h3>6. Sütik és a böngészője</h3><p>Az oldal nem használ sütit, látogatottságmérőt vagy hirdetéskövetőt. Kitöltés közben a válaszai csak a megnyitott oldalon vannak meg: ha bezárja vagy frissíti, elvesznek. Ha a válaszait magának is elküldi, azt a saját készüléke küldi el, nem az én rendszerem. Hozzám csak az <b>Elküldöm</b> gombbal jutnak el.</p><h3>7. Az Ön jogai</h3><ul><li><b>Hozzáférés:</b> megkérdezheti, milyen adatát kezelem, és másolatot kérhet róla.</li><li><b>Helyesbítés:</b> kérheti a pontatlan adat javítását.</li><li><b>Törlés:</b> kérheti az adatai törlését.</li><li><b>Korlátozás:</b> kérheti, hogy egy ideig ne használjam az adatait, csak őrizzem.</li><li><b>Adathordozhatóság:</b> kérheti, hogy az adatait géppel olvasható formában megkapja.</li><li><b>Tiltakozás és a hozzájárulás visszavonása:</b> a hozzájárulását bármikor visszavonhatja. Ez nem érinti a visszavonás előtti adatkezelés jogszerűségét.</li></ul><p>Kérését küldje e-mailben a <a href=\"mailto:havas@azaimindenes.hu\">havas@azaimindenes.hu</a> címre, vagy jelezze telefonon. Legkésőbb egy hónapon belül válaszolok.</p><h3>8. Ha panasza van</h3><p>Ha úgy érzi, hogy megsértettem a jogait, kérem, előbb írjon nekem, és igyekszem rendezni. Panaszt tehet a Nemzeti Adatvédelmi és Információszabadság Hatóságnál is:</p><p>NAIH · 1055 Budapest, Falk Miksa utca 9–11. · Postacím: 1363 Budapest, Pf. 9.<br>E-mail: <a href=\"mailto:ugyfelszolgalat@naih.hu\">ugyfelszolgalat@naih.hu</a> · Telefon: +36 1 391 1400 · <a href=\"https://naih.hu\" rel=\"noopener\">naih.hu</a></p><p>Bírósághoz is fordulhat. A pert a lakóhelye vagy tartózkodási helye szerinti törvényszék előtt is megindíthatja.</p><h3>9. Adatbiztonság</h3><p>Az adatokat jelszóval védett fiókokban tárolom, rajtam kívül csak az 5. pontban felsorolt szolgáltatók dolgozzák fel őket, és a megőrzési idő végén törlöm őket. Az oldal és a beküldés titkosított (HTTPS) kapcsolaton megy.</p><h3>10. Változások</h3><p>Ha az adatkezelés módja változik, ezt a tájékoztatót frissítem, és a hatálybalépés dátumát a lap tetején átírom.</p>";
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-pv]");if(!a||e.metaKey||e.ctrlKey||!window.HTMLDialogElement)return;e.preventDefault();
+ const d=document.createElement("dialog");d.className="cbd pv";d.setAttribute("aria-labelledby","pvh");
+ d.innerHTML=`<div class="film-h"><h2 id="pvh" tabindex="-1">Adatkezelési tájékoztató és impresszum</h2><button type="button" class="film-x" aria-label="Bezárás"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="pvb">${PRIVTXT}</div><button type="button" class="sec">Vissza a kérdőívhez</button>`;
+ document.body.append(d);d.onclose=()=>{d.remove();a.focus({preventScroll:true})};d.showModal();
+ d.querySelector("#pvh").focus({preventScroll:true});d.querySelector(".film-x").onclick=d.querySelector(".sec").onclick=()=>{d.close();d.remove();a.focus({preventScroll:true})}});
+const callback=()=>{const d=document.createElement("dialog");d.className="cbd";d.setAttribute("aria-labelledby","cbh");
+ d.innerHTML=`<div class="film-h"><h2 id="cbh">Visszahívást kérek</h2><button type="button" class="film-x" aria-label="Bezárás"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="cbb"><p>Adja meg a telefonszámát, és Havas, az AI mindenes 2–3 munkanapon belül felhívja. A beszélgetés kb. tíz perc.</p><form novalidate><div class="f"><label>Telefonszám<input id="cb_tel" type="tel" inputmode="tel" autocomplete="tel"></label><label>Név (nem kötelező)<input id="cb_nev" type="text" autocomplete="name"></label><label class="cons"><input type="checkbox" id="cb_ok"><span>Hozzájárulok, hogy Havas, az AI mindenes a telefonszámomat és a nevemet kizárólag a visszahíváshoz használja fel, és legkésőbb 90 napon belül törölje.</span></label><a class="gdpr" href="${PRIV}" target="_blank" rel="noopener" data-pv>Adatkezelési tájékoztató</a><input class="hp" id="cb_hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div><p class="err" id="cb_err" role="alert" hidden></p><button class="go">Kérem a visszahívást</button></form></div>`;
  document.body.append(d);d.showModal();d.onclose=()=>d.remove();
- const q=s=>d.querySelector(s),er=q(".err"),b=q(".go"),bad=(m,i)=>{er.textContent=m;er.hidden=false;if(i)q(i).focus()};
+ const q=s=>d.querySelector(s),er=q(".err"),b=q(".go"),bad=(m,i)=>{d.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));er.textContent=m;er.hidden=false;if(i){q(i).setAttribute("aria-invalid","true");q(i).setAttribute("aria-describedby","cb_err");q(i).focus()}};
  q(".film-x").onclick=()=>d.close();q("#cb_tel").focus();
  q("form").onsubmit=async e=>{e.preventDefault();const tel=q("#cb_tel").value.trim(),nev=q("#cb_nev").value.trim();
   if(tel.replace(/\D/g,"").length<8)return bad(tel?"A telefonszám túl rövidnek tűnik. Kérem, nézze meg.":"Kérem, írja be a telefonszámát.","#cb_tel");
@@ -1091,18 +1175,18 @@ const callback=()=>{const d=document.createElement("dialog");d.className="cbd";
   const ok=await ship({id:"cb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8),v:"visszahivas-2",nev,ceg:"📞 VISSZAHÍVÁS",email:"",telefon:tel,feladat:`📞 Visszahívást kér: ${tel}`,havi_ora:"",havi_ft:"",kitoltesi_perc:"",summary:`VISSZAHÍVÁST KÉR (a kérdőív tetejéről)\nKérve: ${new Date().toLocaleString("hu-HU")}\nNév: ${nev||"–"}\nTelefon: ${tel}\nAz oldalon ígérve: 2–3 munkanapon belül visszahívja.\nHozzájárulás (csak a visszahíváshoz, legfeljebb 90 nap): igen\n`,hp:q("#cb_hp").value});
   if(ok)q(".cbb").innerHTML=`<p role="status">Köszönöm! Havas, az AI mindenes 2–3 munkanapon belül felhívja ezen a számon: <b class="nw">${esc(tel)}</b></p>`;
   else{b.disabled=false;b.textContent="Kérem a visszahívást";bad("Nem sikerült elküldeni. Próbálja újra, vagy hívja: +36 20 776 2891")}}};
-const finish=async()=>{if(rec)rec.end();
+const finish=async()=>{if(rec)rec.end();KEEP=null;
  const R=areas(),h=month(),top=order(R)[0],c=catOf(prio()[0]),e=est();
  const exp=A.kapcs.startsWith("Expressz");
  const nextSay=A.kapcs.startsWith("Hívjon")?"Havas, az AI mindenes felhívja a megadott számon, 2–3 munkanapon belül.":A.kapcs.startsWith("Találkozzunk")?"Havas, az AI mindenes 2–3 munkanapon belül jelentkezik, és időpontot egyeztetnek.":exp?"Havas, az AI mindenes 1 munkanapon belül írásban válaszol.":"Havas, az AI mindenes 2–3 munkanapon belül írásban küldi el a javaslatát.";
  comp.hidden=true;prog(1);status("számol",2);
- const sent=post(card(R)),ov=slow()?await finale(sent):null,ok=await sent;el("know").innerHTML="";prog(null); 
+ const sent=post(card(R)),ov=slow()?await finale(sent):null,ok=await sent;sentOnce=ok;el("know").innerHTML="";prog(null); 
  const box=add("turn res","");
  const a=add("say mk",`Köszönöm, ${esc(A.nev.split(" ").pop())}. ${ok?`Összeraktam a helyzetképét abból, amit elmondott. ${nextSay}`:"A helyzetképe elkészült, de a válaszait nem sikerült elküldeni."}`,box);
- if(!ok){const u=add("unsent",'<button type="button" class="go">Újra elküldöm</button><p role="status">Nézze meg az internetkapcsolatát, és próbálja újra. Ha így sem megy, írjon ide: <a href="mailto:azaimindenes@gmail.com">azaimindenes@gmail.com</a>, vagy hívjon: '+TEL+'.</p>',box),ub=u.firstChild;
-  ub.onclick=async()=>{ub.disabled=true;ub.textContent="Küldöm";if(await post(card(R))){u.innerHTML=`<p role="status">Megérkezett. ${nextSay}</p>`}else{ub.disabled=false;ub.textContent="Újra elküldöm"}}}
+ if(!ok){const u=add("unsent",'<button type="button" class="go">Újra elküldöm</button><p role="status">Nézze meg az internetkapcsolatát, és próbálja újra. Ha így sem megy, írjon ide: <a href="mailto:havas@azaimindenes.hu">havas@azaimindenes.hu</a>, vagy hívjon: '+TEL+'.</p>',box),ub=u.firstChild;
+  ub.onclick=async()=>{ub.disabled=true;ub.textContent="Küldöm";if(await post(card(R))){sentOnce=true;u.innerHTML=`<p role="status">Megérkezett. ${nextSay}</p>`}else{ub.disabled=false;ub.textContent="Újra elküldöm"}}}
  if(ov){const hb=Math.ceil(document.querySelector(".head").getBoundingClientRect().height)+2;box.style.scrollMarginTop=hb+"px";box.style.minHeight="calc(100vh - "+hb+"px)";box.scrollIntoView({block:"start"});ov.classList.add("out");await wait(480);ov.orb.stop();ov.remove()}else see(a);
- if(A.magam)selfCopy(box);
+ if(A.magam||!ok)selfCopy(box);
  await say(a);detach();M.stop();status("számol",2);
  if(h){
   const hero=add("hero",`<div class="orb calc" aria-hidden="true"></div><p class="big" id="bign">${String(h).replace(/\d/g,"0")}</p><p class="unit">óra havonta</p>${loss()?`<p class="hft"><b>${huf(loss())}</b><br>időveszteség havonta, az Ön óradíjával</p>`:""}<p class="hsay">Egy hónap 22 munkanapjából ${days(h)} megy el az irodai munkára.</p>`,box);
@@ -1133,21 +1217,21 @@ const finish=async()=>{if(rec)rec.end();
 };
 const hello=()=>{const h=new Date().getHours();return h>=4&&h<9?"Jó reggelt":h>=9&&h<18?"Jó napot":"Jó estét"};
 const start=()=>{
- const ts=(TERMS_SHORT.match(/[^.]+\./g)||[]).map(s=>s.trim().replace(", és semmire nem kötelez.",".")) ,tt=["Ingyenes <br>felmérés","Fizetés, <br>ha kész","2–5 év <br>garancia"];
- const cta=`<button class="go" data-go>Kezdjük</button><p class="hint">Kb. 5 perc, ingyenes, semmire nem kötelez.</p><p class="foot">Inkább telefonálna? ${TEL}</p><p class="foot"><a href="${PRIV}" target="_blank" rel="noopener">Impresszum és adatkezelés</a></p>`;
+ const ts=(TERMS_SHORT.match(/[^.]+\./g)||[]).map(s=>s.trim().replace(", és semmire nem kötelez.",".")) ,tt=["Ingyenes felmérés","Fizetés, ha kész","2–5 év garancia"];
+ const cta=`<button class="go" data-go>Kezdjük</button><p class="hint">Kb. 5 perc, ingyenes, semmire nem kötelez.</p><p class="foot">Inkább telefonálna? ${TEL}</p><p class="foot"><a href="${PRIV}" target="_blank" rel="noopener" data-pv>Impresszum és adatkezelés</a></p>`;
  const land=add("land",`<section class="intro">
 <h1>Bevezetem <span class="nw">az AI-t</span> <span class="nw">a vállalkozásába</span></h1>
-<dl class="who"><dt>De ki vagyok én?</dt><dd class="nm">Havas, az AI mindenes.</dd><dt>És hogy mit csinál az AI mindenes?</dt><dd><b>Idő- és teljesítményoptimalizálást végzek.</b> Olyan rendszereket építek, amelyekben az AI elvégzi a gépies munkát, Önnek pedig marad ideje arra, amihez ember kell. Két éve dolgozom hivatásszerűen AI-jal: három képzést végeztem el, és rengeteg gyakorlatot szereztem. 2027 februárjától oktatom is.</dd></dl>
+<dl class="who"><dt>De ki vagyok én?</dt><dd class="nm">Havas, az AI mindenes.</dd><dt>És hogy mit csinál az AI mindenes?</dt><dd><b>Idő- és teljesítményoptimalizálást végzek.</b> Olyan rendszereket építek, amelyekben az AI elvégzi a gépies munkát, Önnek pedig marad ideje arra, amihez ember kell. Az elmúlt két évben három AI-képzésen is részt vettem, és fél éve foglalkozom vele hivatásszerűen. 2027 februárjától oktatom is.</dd></dl>
 </section>
-<section><h2 class="l-h">Hogyan dolgozom?</h2>${steps(false,false,false,true)}</section>
-<section><h2 class="l-h">Mivel foglalkozom?</h2><p class="l-lead"><b>Induló akció:</b> az első 5 ügyfelemnek két területen egy-egy kisebb feladatot ingyen elkészítek, a marketing kivételével.</p>${areasHTML()}</section>
-<section><h2 class="l-h">Feltételek</h2>${ts.length===3?`<div class="l-terms">${ts.map((s,k)=>`<div><b>${tt[k]}</b><p>${s}</p></div>`).join("")}</div>`:`<p>${TERMS_SHORT}</p>`}
-<p class="why">${WHY}</p></section>
+<section><h2 class="l-h">Hogyan dolgozom?</h2>${steps(false,false,false,true)}
+<p class="why">Ön kb. 5 perc alatt végez a kérdésekkel, én mégis 2–3 munkanapot kérek, mielőtt válaszolok.</p><details class="more"><summary>${WHY.match(/^<b>(.*?)<\/b>/)[1]}</summary><p class="why">${WHY.replace(/^<b>.*?<\/b>\s*/,"")}</p></details></section>
+<section><h2 class="l-h">Mivel foglalkozom?</h2><p class="l-lead"><b>Induló akció:</b> az első 3 ügyfelemnek két munka ingyen, például egy e-mail-automatizálás és egy 2 órás oktatás. Minden területhez több munka tartozik: Ön két területről választ <span class="nw">egyet-egyet,</span> a marketing és hirdetés kivételével.</p>${areasHTML()}</section>
+<section><h2 class="l-h">Feltételek</h2>${ts.length===3?`<div class="l-terms"><div class="akc"><b>Induló akció: két munka ingyen</b><p>Az első 3 ügyfelemnek, két különböző területről. További kedvezmények is várják, ezeket a beszélgetés végén találja.</p></div>${ts.map((s,k)=>`<div><b>${tt[k]}</b><p>${s}</p></div>`).join("")}</div>`:`<p>${TERMS_SHORT}</p>`}<p class="l-fine">Az akciók és a feltételek visszavonásig érvényesek.</p></section>
 <section class="l-end"><h2 class="l-h">Kezdjük egy beszélgetéssel</h2>${cta}</section>`);
  status("figyel");
  const gos=[...land.querySelectorAll("[data-go]")];
  const begin=async()=>{gos.forEach(b=>b.disabled=true);land.classList.add("out");await wait(260);land.remove();window.scrollTo(0,0);
-  comp.hidden=false;t0=Date.now();el("again").hidden=false;el("cbo").hidden=true;
+  comp.hidden=false;el("h1c").textContent=`Beszélgetés ${AINAME}-ral`;el("h1c").hidden=false;t0=Date.now();el("again").hidden=false;el("cbo").hidden=true;
   const a=add("say mk",`<p>${hello()}. ${AINAME} vagyok, egy Havas MI.</p><p>Néhány kérdéssel megnézem, mit vehet át a gép a vállalkozásában. A végén helyzetképet kap, a válaszait pedig Havas, az AI mindenes személyesen nézi át.</p><p>Koppintson egy válaszra, vagy írjon a saját szavaival. Közben Ön is kérdezhet.</p>`,add("turn",""));
   await say(a);await wait(500);next(true)};
  gos.forEach(b=>b.onclick=begin);
@@ -1321,8 +1405,10 @@ const film=i=>{
   const synth=()=>{const v=huVoice();if(!v)return mute();
    const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=spd;u.onend=()=>later(r,320);u.onerror=mute;later(r,2600+txt.length*115);speechSynthesis.speak(u)};
   const L=rec(k);if(!L)return synth();
-  let safe=later(r,L*1000+4000),out=false;const alt=()=>{if(out||rest!==r)return;out=true;sounding=false;drop(safe);synth()};
-  AU.onended=()=>{sounding=false;later(r,350)};AU.onerror=alt;AU.defaultPlaybackRate=spd;AU.src=`hang/${i+1}-${k+1}.m4a?v=${HANG.v}`;AU.playbackRate=spd;sounding=true;sing=()=>AU.play().catch(e=>{if(e.name!=="AbortError")alt()});sing()});
+  const id=`${i+1}-${k+1}`,b=HANG.b&&HANG.b[id],SRC=[...(b?[()=>"data:audio/mp4;base64,"+b,()=>URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:"audio/mp4"}))]:[]),()=>`hang/${id}.m4a?v=${HANG.v}`];
+  let safe=later(r,L*1000+4000),out=false,at=0;const load=()=>{const a=at;AU.onerror=()=>alt(a);AU.defaultPlaybackRate=spd;AU.src=SRC[a]();AU.playbackRate=spd;sounding=true;sing=()=>AU.play().catch(e=>{if(e.name!=="AbortError")alt(a)});sing()};
+  const alt=a=>{if(out||rest!==r||a!==at)return;if(++at<SRC.length)return load();out=true;sounding=false;drop(safe);synth()};
+  AU.onended=()=>{sounding=false;later(r,350)};load()});
  const hushAll=()=>{sounding=false;if(window.speechSynthesis)speechSynthesis.cancel();if(AU){AU.onended=AU.onerror=null;AU.pause()}};
  const vb=q("[data-v]"),lab=()=>vb.textContent=voice?"Némítás":"Hang be";lab();
  const pb=q("[data-p]"),plab=()=>{pb.classList.toggle("held",held);pb.innerHTML=`<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor"><path d="${held?"M3 1.5l11 6.5-11 6.5z":"M3 2h3.5v12H3zM9.5 2H13v12H9.5z"}"/></svg>${held?"Folytatás":"Megállítás"}`};plab();
@@ -1392,7 +1478,10 @@ const film=i=>{
  if(rec(0)){AU.src="data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==";AU.play().catch(()=>{})}
  play()};
 el("cbo").onclick=callback;
-el("again").onclick=()=>{if(!Object.keys(A).length||confirm("Minden eddigi válasza törlődik. Elölről kezdi?"))location.reload()};
+let calm=false,sentOnce=false;
+el("again").onclick=()=>{if(!Object.keys(A).length||confirm("Minden eddigi válasza törlődik. Elölről kezdi?")){calm=true;location.reload()}};
+addEventListener("click",e=>{if(e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]')){calm=true;setTimeout(()=>calm=false,1500)}},true);
+addEventListener("beforeunload",e=>{if(!LIVE||calm||sentOnce||Object.keys(A).length<3)return;e.preventDefault();e.returnValue=""});
 start();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-film]");if(b)film(+b.dataset.film)});
 if(window.speechSynthesis)speechSynthesis.getVoices();
