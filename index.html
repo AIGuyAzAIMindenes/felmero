@@ -392,6 +392,10 @@ input[type=text],input[type=tel],input[type=email],textarea{border:1px solid var
 .booting{overflow:hidden}
 .boot-h{display:none}.booting .boot-h{display:block;position:fixed;z-index:31;left:16px;right:16px;bottom:32px;margin:0;text-align:center;visibility:hidden;animation:bh 0s 8s forwards}@keyframes bh{to{visibility:visible}}
 .booting #orb{opacity:0}
+.sw{overflow:hidden}.sw::before{transition:opacity .5s}.sw.fly p{opacity:0}
+.sw .orb::after{content:"";position:absolute;inset:6%;border:2px solid var(--gold);border-radius:50%;opacity:0}.sw.on .orb::after{animation:swr .9s ease-out}@keyframes swr{from{transform:scale(.6);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.sw.at{pointer-events:none}.sw.at::before,.sw.at p{opacity:0}.sw.at .orb{transform:scale(3.4);opacity:0;transition:transform .75s cubic-bezier(.5,0,.8,.4),opacity .6s .1s}
+.kapcs{overflow:hidden}.kapcs #orb{opacity:0}
 details.more{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0}
 details.more summary{cursor:pointer;padding:12px 0}
 details.more[open]{padding-bottom:16px}
@@ -400,9 +404,9 @@ details.more[open]{padding-bottom:16px}
 .res .acc h2{display:block;margin:0;font-size:var(--t3)}.acc summary span{display:block;margin-top:4px;font-size:var(--t2);font-weight:400;color:var(--mid)}
 .acc:first-of-type{margin-top:40px}.more .rows{padding:0}.acc .rows li:first-child{border-top:0;padding-top:0}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:32px}.resume+.menu{margin-top:32px}@media(min-width:560px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.menu a,.land .menu .go{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px;border-radius:var(--r);font-size:var(--t2);line-height:1.2;text-align:center}.menu a{border:1px solid var(--edge);color:var(--ink);text-decoration:none}.menu a:hover{border-color:var(--soft)}.menu a{text-wrap:balance}
+.menu a,.land .menu .go{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:8px;border-radius:var(--r);font-size:var(--t2);line-height:1.2;text-align:center}.menu a{border:1px solid var(--edge);color:var(--ink);text-decoration:none}.menu a:hover{border-color:var(--soft)}.menu a{text-wrap:balance}.menu a.go{border-color:var(--gold);color:#17120a;font-weight:600}
 .menu a[href="#akcio"]{color:var(--gold);border-color:var(--gold);background:rgba(240,182,71,.12);font-weight:600}.land #akcio h2{color:var(--gold)}
-.menu a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.land h2:focus{outline:none}@media(max-width:559px){.menu a:last-child{grid-column:1/-1}}
+.menu a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.land h2:focus{outline:none}@media(max-width:559px){.menu a:last-child:nth-child(odd){grid-column:1/-1}}
 .land .acc{margin:0}.land .acc h2{display:block;margin:0}.land .acc .refs{margin-top:8px}
 .refs{display:grid;gap:8px;margin-top:16px}.refs a{display:flex;flex-direction:column;gap:4px;border:1px solid var(--edge);border-radius:var(--r);padding:16px;color:var(--mid);text-decoration:none;font-size:var(--t2)}.refs a:hover{border-color:var(--soft)}.refs b{font-size:var(--t3);line-height:1.2;font-weight:600;color:var(--ink)}.refs u{margin-top:auto;padding-top:8px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--soft)}@media(min-width:700px){.refs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .quick,.resume{border:1px solid var(--gold);border-radius:var(--r);padding:20px 16px;background:rgba(240,182,71,.07)}.quick p,.resume p{margin:0;color:var(--ink)}.quick .opts{margin-top:16px}.quick .op{font-weight:600}
@@ -1306,7 +1310,7 @@ const start=()=>{const sv=stored(),sn=sv?Object.keys(sv.a).length:0;
  const ts=(TERMS_SHORT.match(/[^.]+\./g)||[]).map(s=>s.trim().replace(", és semmire nem kötelez.",".")) .reduce((r,s)=>s.startsWith("A munkámért")?[...r.slice(0,-1),r[r.length-1]+" "+s+" Ha a megrendelt munkát Ön mondja le, az addig elvégzett részt ki kell fizetnie."]:[...r,s],[]),tt=["Ingyenes felmérés","Fizetés, ha kész","2–5 év garancia"];
  const again2='<p class="foot"><button type="button" class="lnk" data-new>Elölről kezdem</button></p>';
  const cta=`${ST&&!sv?'<p class="keepn">Nem kell egyszerre végigmennie rajta. Ha félbehagyja, ugyanezen az eszközön később onnan folytathatja, ahol abbahagyta.</p>':""}${sv?`<button class="go" data-res>Folytatom, ahol abbahagytam</button>${again2}`:`<button class="go" data-go aria-label="${AINAME}, a kérdőív indítása">${AINAME}</button>`}<p class="hint">Kb. 5 perc, ingyenes, semmire nem kötelez.</p><p class="foot">Inkább telefonálna? ${TEL}</p><p class="foot"><a href="${PRIV}" target="_blank" rel="noopener" data-pv>Impresszum és adatkezelés</a></p><p class="foot"><a href="${ASZF}" target="_blank" rel="noopener" data-pv="aszf">Szerződési feltételek</a></p>`;
- const land=add("land",`${sv?`<section class="resume"><h2>Üdvözlöm újra</h2><p>Megvan ${sn===1?"az első válasza":`${/^[15]$|^5\d?$/.test(sn)?"az":"a"} ${sn} eddigi válasza`}. Onnan folytatjuk, ahol abbahagyta.</p><button class="go" data-res>Folytatom</button>${again2}</section>`:""}<nav class="menu" aria-label="Az oldal részei">${[["dolgozom","Hogyan dolgozom?"],["foglalkozom","Mivel foglalkozom?"],["referenciak","Referenciák"],["akcio","Induló akció"],["tudom","Már tudom, mi kell"]].map(([k,n])=>`<a href="#${k}">${n}</a>`).join("")}${sv?"":`<button type="button" class="go" data-go aria-label="${AINAME}, a kérdőív indítása">${AINAME}</button>`}</nav><section class="intro">
+ const land=add("land",`${sv?`<section class="resume"><h2>Üdvözlöm újra</h2><p>Megvan ${sn===1?"az első válasza":`${/^[15]$|^5\d?$/.test(sn)?"az":"a"} ${sn} eddigi válasza`}. Onnan folytatjuk, ahol abbahagyta.</p><button class="go" data-res>Folytatom</button>${again2}</section>`:""}<nav class="menu" aria-label="Az oldal részei">${[["dolgozom","Hogyan dolgozom?"],["foglalkozom","Mivel foglalkozom?"],["referenciak","Referenciák"],["akcio","Induló akció"],["tudom","Már tudom, mi kell"]].map(([k,n])=>`<a href="#${k}">${n}</a>`).join("")}${sv?"":'<a class="go" href="#kezdes">Kezdjük</a>'}</nav><section class="intro">
 <h1>Bevezetem <span class="nw">az AI-t</span> <span class="nw">a vállalkozásába</span></h1>
 <dl class="who"><dt>De ki vagyok én?</dt><dd class="nm">Havas, az AI mindenes.</dd><dt>És hogy mit csinál az AI mindenes?</dt><dd><b>Idő- és teljesítményoptimalizálást végzek.</b> Olyan rendszereket építek, amelyekben az AI elvégzi a gépies munkát, Önnek pedig marad ideje arra, amihez ember kell. Az elmúlt két évben három AI-képzésen is részt vettem, és fél éve foglalkozom vele hivatásszerűen. 2027 februárjától oktatom is.</dd></dl>
 </section>
@@ -1316,21 +1320,39 @@ const start=()=>{const sv=stored(),sn=sv?Object.keys(sv.a).length:0;
 <section id="referenciak"><details class="more acc"><summary><h2 class="l-h">Referenciák</h2><span>Ezeket én készítettem. Nyissa meg, és próbálja ki őket.</span></summary><div class="refs">${REFS.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span><u>Megnyitom új lapon</u></a>`).join("")}</div></details></section>
 <section class="quick" id="tudom"><h2 class="l-h">Már tudja, mi érdekli?</h2><p>Akkor nem kell végigmennie a kérdéseken. Válasszon területet, írja le pár mondatban, mire van szüksége, és 2–3 munkanapon belül jelentkezem.</p><div class="qbig">${QBIG.map(([k,d])=>`<button type="button" class="op" data-quick="${k}"><b>${esc(AREAS[k][0])}</b><span>${d}</span></button>`).join("")}</div><p class="qs">Vagy ezek közül valamelyik:</p><div class="opts">${AREAS.map(([n],k)=>QBIG.some(x=>x[0]===k)?"":`<button type="button" class="op" data-quick="${k}">${esc(n.split(" (")[0])}</button>`).join("")}</div></section>
 <section id="akcio"><h2 class="l-h">Induló akció</h2>${ts.length===3?`<div class="l-terms"><div class="akc"><b>Két megoldás ingyenes megvalósítása</b><p>Az első 3 ügyfelemnek, két különböző területről. Nem ingyenes a marketing, a reklámfilm és a rövidfilm. További kedvezmények is várják, ezeket a beszélgetés végén találja.</p></div>${ts.map((s,k)=>`<div><b>${tt[k]}</b><p>${s}</p></div>`).join("")}</div>`:`<p>${TERMS_SHORT}</p>`}<p class="l-fine">Az akciók és a feltételek visszavonásig érvényesek.</p></section>
-<section class="l-end"><h2 class="l-h">Kezdjük egy beszélgetéssel</h2>${cta}</section>`);
+<section class="l-end" id="kezdes"><h2 class="l-h">Kezdjük egy beszélgetéssel</h2>${cta}</section>`);
  status("figyel");
  const gos=[...land.querySelectorAll("[data-go],[data-res]")];
  land.querySelectorAll(".menu a").forEach(a=>a.onclick=e=>{e.preventDefault();const s=el(a.hash.slice(1)),h=s.querySelector("h2"),d=s.querySelector(".acc");if(d)d.open=true;
-  window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-document.querySelector(".head").offsetHeight-16,behavior:QUIET?"auto":"smooth"});const f=d?d.querySelector("summary"):h;if(!d)h.tabIndex=-1;f.focus({preventScroll:true})});
+  window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-document.querySelector(".head").offsetHeight-16,behavior:QUIET?"auto":"smooth"});const f=s.querySelector("[data-go]")||(d?d.querySelector("summary"):h);if(f===h)h.tabIndex=-1;f.focus({preventScroll:true})});
  land.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>quick(+b.dataset.quick));
  land.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>{if(!confirm("Minden eddigi válasza törlődik. Elölről kezdi?"))return;forget();land.remove();window.scrollTo(0,0);start();const g=document.querySelector("[data-go]");if(g)g.focus({preventScroll:true})});
- const begin=async()=>{gos.forEach(b=>b.disabled=true);land.classList.add("out");await wait(260);land.remove();window.scrollTo(0,0);
-  comp.hidden=false;el("h1c").textContent=`Beszélgetés ${AINAME}-ral`;el("h1c").hidden=false;t0=Date.now();el("again").hidden=false;el("cbo").hidden=true;
+ const begin=async()=>{gos.forEach(b=>b.disabled=true);const at=()=>{land.remove();window.scrollTo(0,0);comp.hidden=false};
+  if(sv){land.classList.add("out");await wait(260);at()}else await kapcsol(at);
+  el("h1c").textContent=`Beszélgetés ${AINAME}-ral`;el("h1c").hidden=false;t0=Date.now();el("again").hidden=false;el("cbo").hidden=true;
   if(sv){const r=run;t0=Date.now()-(sv.d||0);if(/^[a-z0-9-]{8,40}$/.test(sv.id||""))SID=sv.id;if(sv.k&&sv.k.length)A.kerdes=sv.k;KEEP={a:{...sv.a},s:{...sv.s},q:{...sv.q},o:{...sv.o}};
    await back(null,r,true,`<p>${hello()}, üdvözlöm újra. A válaszai megvannak, onnan folytatjuk, ahol abbahagyta.</p>`);if(r===run)next(true);return}
-  const a=add("say mk",`<p>${hello()}. ${AINAME} vagyok, egy Havas MI.</p><p>Néhány kérdéssel megnézem, mit vehet át a gép a vállalkozásában. A végén helyzetképet kap, a válaszait pedig Havas, az AI mindenes személyesen nézi át.</p><p>Koppintson egy válaszra, vagy írjon a saját szavaival. Közben Ön is kérdezhet.</p>`,add("turn",""));
+  const a=add("say mk",`<p>${hello()}. ${AINAME} vagyok, egyike a Havas által készített <span class="nw">MI-knek.</span></p><p>Néhány kérdéssel megnézem, mit vehet át a gép a vállalkozásában. A végén helyzetképet kap, a válaszait pedig Havas, az AI mindenes személyesen nézi át.</p><p>Koppintson egy válaszra, vagy írjon a saját szavaival. Közben Ön is kérdezhet.</p>`,add("turn",""));
   await say(a);await wait(500);next(true)};
  gos.forEach(b=>b.onclick=begin);
 };
+const kapcsol=async mid=>{
+ if(QUIET){mid();return}
+ let skip=false,wake=()=>{};const t1=performance.now(),bw=ms=>skip?Promise.resolve():new Promise(r=>{wake=r;setTimeout(r,ms)});
+ const go=e=>{if(e.repeat||performance.now()-t1<450)return;skip=true;wake()}; 
+ const b=document.createElement("div");b.className="boot sw fly";b.setAttribute("aria-hidden","true");b.innerHTML='<div class="orb"></div><p class="boot-n"></p><p class="boot-s"></p>';
+ document.body.append(b);document.body.classList.add("kapcs");b.onclick=go;addEventListener("keydown",go);
+ const o=b.querySelector(".orb"),nm=b.querySelector(".boot-n"),st=b.querySelector(".boot-s"),BO=makeOrb(o,true),N=AINAME.toUpperCase(),AB="ABCDEFGHIKLMNOPRSTUVXZ",f=o.getBoundingClientRect(),h=orb.getBoundingClientRect();
+ o.style.transition="none";o.style.transform=`translate(${h.left+h.width/2-f.left-f.width/2}px,${h.top+h.height/2-f.top-f.height/2}px) scale(${h.width/f.width})`;void o.offsetWidth;o.style.transition="";
+ st.textContent=`Kapcsolom ${AINAME}-t`;BO.mode(2);BO.prog(0);
+ await bw(40);b.classList.remove("fly");o.style.transform="";
+ await bw(840);mid();
+ const k0=performance.now();while(!skip){const q=Math.min(1,(performance.now()-k0)/1000),lock=Math.floor(q*N.length);BO.prog(q);nm.textContent=[...N].map((c,i)=>i<lock?c:AB[Math.floor(Math.random()*AB.length)]).join("");if(q>=1)break;await bw(54)}
+ nm.textContent=N;st.textContent=`${AINAME} átveszi`;
+ if(!skip){b.classList.add("on");BO.mode(1);BO.kick();await bw(750)}
+ removeEventListener("keydown",go);document.body.classList.remove("kapcs");b.classList.add("at");O.kick();
+ if(skip)b.classList.add("out");else await bw(560);
+ setTimeout(()=>{BO.stop();b.remove()},320)};
 const boot=async()=>{
  const b=el("boot");if(QUIET){b.remove();document.body.classList.remove("booting");return}
  let skip=false,wake=()=>{};const bw=ms=>skip?Promise.resolve():new Promise(r=>{wake=r;setTimeout(r,ms)});
