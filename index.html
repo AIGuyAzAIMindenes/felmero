@@ -961,8 +961,19 @@ const szamol=(()=>{
    return`${r.h} = ${p.ex?"":"kb. "}<b>${p.t}${r.pct?"%":u?" "+u:""}</b>${p.z?`, ${p.z}`:""}.`.replace(/\.\.$/,".")
   }catch(e){return e==="nulla"?"Nullával nem lehet osztani.":e==="nagy"?"Ez túl nagy szám ahhoz, hogy kiszámoljam.":e==="gyok"?"Negatív számból nem tudok gyököt vonni.":""}};
 })();
+const BIZT=`Sajnálom, a biztonsági mód aktív, mert ${HIM} csak korlátozott működést enged számomra ebben a kérdőívben.`;
+const capable=(v,s)=>{const q=/\?\s*$/.test(v),u=s.replace(/^((es|de|akkor|na|jo|oke?|szoval|figyelj|manticore|te|on|maga|amugy|egyebkent|kerlek|mondd|mondd el|mondd meg|hogy)[\s,]+)+/,"");
+ if(/^(tudsz|tud|tudnal|tudna)( te| on| maga)?( is)? (szamolni|osszeadni|kivonni|szorozni|osztani|matekozni)\W*$/.test(u))return "Igen. Írja be például, hogy mennyi három meg hét.";
+ if(/\w(rol|hivni)\b|\bhivni\b/.test(u))return "";
+ return /^(mit|miket|mi mindent|mennyi mindent|mire|mikre|mi mindenre|mihez|mikhez|miben|mikben) ((is|meg|mindent|te|on|maga|nekem) )*(tudsz|tudnal|vagy (te )?kepes|ertesz)\b/.test(u)
+  ||/^(mit|miket|mi mindent|miben) ((is|meg|mindent) )*tud(na)?( (on|maga|csinalni|segiteni|nekem|meg|tenni))*\W*$/.test(u)||/^(mire|mikre) (is )?kepes( on| maga)?\W*$/.test(u)
+  ||/^(milyen|mik|mi|mennyi|sorold|van|vannak)\b.*\b(kepesseg|funkcio)\w*/.test(u)
+  ||/^((meg|el|ki|be|fel|le|at|ossze|nekem) )*(tudsz|tudnal)\b/.test(u)||q&&/\b(tudsz|tudnal)\b/.test(u)
+  ||/\btud(na)? (on |maga )?(olyat|ilyet|olyasmit|ilyesmit)\b/.test(u)||/^((meg|el|ki|be|fel|le|at|ossze) )?(tudod|tudnad)( [\w-]+,?){0,8} \w+ni\b/.test(u)||q&&/^((meg|el|ki|be|fel|le|at|ossze) )?tud(na|ja)?( [\w-]+,?){0,8} \w+ni\b/.test(u)
+  ||/^kepes (vagy|on|arra|lenn\w*)\b/.test(u)?BIZT:""};
 const asked=(v,t,O)=>{const s0=nrm(v).trim(),s=s0.replace(GREET,""),him=aboutHim(v,s);
  if(him){(A.kerdes=A.kerdes||[]).push(v);return him}
+ const cap=t.id==="kapcs"&&read(v,t,O).some(x=>O.includes(x))?"":capable(v,s);if(cap){if(cap===BIZT)(A.kerdes=A.kerdes||[]).push(v);return cap}
  for(const [r,f] of SMALL)if(r.test(s0)||r.test(s))return f(t);
  const hit=()=>read(v,t,O).some(x=>O.includes(x)),req=t.id==="kapcs"?REQ.test(s)&&!(/\b(fel)?(hiv|kuld|ir|keres)/.test(s)&&hit()):REQ.test(s)||t.ty==="radio"&&WISH.test(s)&&(t.id==="iparag"||!hit());
  if(!req&&!/\?\s*$/.test(v)&&!/^(mennyi|mibe|mire |mit |mivel |miert|milyen|melyik|hogyan|meddig|mi a |mi az |mi ez|ki |kik |kicsoda|tudsz|tudna|kepes vagy|lehet-e|van-e)/.test(s))return "";
@@ -1271,7 +1282,7 @@ const send=()=>{
  if(rec)rec.end();clearTimeout(hearT);
  inp.value="";
  const sz=t.link&&links(v).length?"":szamol(v,!!t.num||t.id==="oradij");if(sz)return aside(c,v,sz);
- const q=t.link&&links(v).length?"":t.id==="probalt"&&!/\?\s*$/.test(v)&&!REQ.test(nrm(v).trim().replace(GREET,""))?"":asked(v,t,c.O);if(q)return aside(c,v,q);
+ const q=t.link&&links(v).length?"":t.id==="probalt"&&!/\?\s*$/.test(v)&&!REQ.test(nrm(v).trim().replace(GREET,""))&&!capable(v,nrm(v).trim().replace(GREET,""))?"":asked(v,t,c.O);if(q)return aside(c,v,q);
  if(t.must&&/^(\W*|\w|passz|tovabb|ugorjunk|kihagy\w*|hagyjuk|mindegy|nem tudom|nem (akarok )?valaszol\w*|ok|oke)\W*$/.test(nrm(v).trim()))return aside(c,v,"Ezt az egy választ nem hagyhatjuk ki. Ha semmi nem tartja vissza, a „Semmi különös” is válasz.");
  const m=MASH.test(nrm(v).trim())?[]:read(v,t,c.O);
  if(t.id==="iparag"&&m.length&&!c.O.includes(m[0])&&!trade(v)){const k=c.miss=(c.miss||0)+1;sure(c,v,m[0]);
