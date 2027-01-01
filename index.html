@@ -138,7 +138,7 @@ p,li{text-wrap:pretty}
 .op:focus-visible,.go:focus-visible,.me button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .go{margin-top:12px;width:100%;min-height:52px;border-radius:var(--r);border:0;background:var(--gold);color:#17120a;font-weight:600;cursor:pointer}
 .go:disabled{background:var(--line);color:var(--soft);cursor:default}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dock:focus{outline:0}
+.say sup{font-size:var(--t1);line-height:0}.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dock:focus{outline:0}
 .f{display:grid;gap:12px}
 .f label{display:grid;gap:4px;font-size:var(--t2);color:var(--soft)}
 .f .ot label{display:block;margin:8px 0 4px}.ot label b{color:var(--ink)}
@@ -837,6 +837,130 @@ const SMALL=[
 const GREET=/^(szia|sziasztok|hello|helo|hali|udv|udvozlom|jo (napot|reggelt|estet))( kivanok)?[\s,!.]+(?=\w+ \w)/;
 const REQ=/^((kerlek|kerem|legyszi|legyszives|legy szives|most|akkor|de|na|jo|ok|oke|figyelj|es|inkabb)[\s,]+)*((el|meg|be|ki|ide|fel|le) )?(add|adj|adja|adjon|adjal|mondd|mond|mondj|mondja|mondjon|mondjal|ird|irj|irja|irjon|irjal|kuldd|kuldj|kuldje|kuldjon|mutasd|mutass|mutassa|mutasson|meselj|meseld|meseljen|magyarazd|magyarazz|magyarazza|segits|segitsen|csinalj|csinald|csinaljon|keress|keresd|keressen|szamold|szamolj|szamolja|forditsd|fordits|forditsa|sorold|sorolj|sorolja|ajanlj|ajanljon|talalj|talald|talaljon|jatssz|enekelj|tudod|tudnad|tudnal|tudna|tudja|tudsz|megadod|megadnad|megadna|elmondod|elmondanad|elmondana)\b|\brecept(je|jet|et|eket)?\b|\bidojaras|\bviccet?\b|\bverset\b|horoszkop|lottoszam/;
 const WISH=/^(kerek|kernek|szeretnek|szeretnem)\b/;
+const szamol=(()=>{
+ if(typeof BigInt==="undefined")return()=>"";
+ const B=x=>BigInt(x),O=B(0),I=B(1),T=B(10),abs=a=>a<O?-a:a;
+ const gcd=(a,b)=>{while(b!==O){const r=a%b;a=b;b=r}return a};
+ const mk=(n,d)=>{if(d===O)throw"nulla";if(d<O){n=-n;d=-d}const g=gcd(abs(n),d)||I;return{n:n/g,d:d/g}};
+ const add=(a,b)=>mk(a.n*b.d+b.n*a.d,a.d*b.d),neg=a=>({n:-a.n,d:a.d}),mul=(a,b)=>mk(a.n*b.n,a.d*b.d),div=(a,b)=>mk(a.n*b.d,a.d*b.n);
+ const dec=s=>{const[a,b=""]=s.split(".");return mk(B(a+b),T**B(b.length))},one=()=>mk(I,I);
+ const num=a=>Number(a.n)/Number(a.d),len=a=>abs(a).toString().length;
+ const pow=(a,b)=>{
+  if(b.d!==I){const r=Math.pow(num(a),num(b));if(!isFinite(r))throw"nagy";return{...dec(r.toFixed(12).replace("-","")),ca:true}}
+  const e=abs(b.n);if(e>B(20000)||e*B(Math.max(len(a.n),len(a.d)))>B(40000))throw"nagy";
+  const r=mk(a.n**e,a.d**e);return b.n<O?div(one(),r):r};
+ const gyok=a=>{if(a.n<O)throw"gyok";const f=x=>{if(x<B(2))return x;let r=T**B(Math.ceil(x.toString().length/2)),y;while((y=(r+x/r)/B(2))<r)r=y;return r},n=f(a.n),d=f(a.d);
+  if(n*n===a.n&&d*d===a.d)return mk(n,d);const k=T**B(12);return{...mk(f(a.n*a.d*k*k),a.d*k),ca:true}};
+ const TEN={tizen:10,tiz:10,huszon:20,husz:20,harminc:30,negyven:40,otven:50,hatvan:60,hetven:70,nyolcvan:80,kilencven:90},ONE={nulla:0,kilenc:9,nyolc:8,harom:3,ketto:2,ket:2,negy:4,het:7,hat:6,egy:1,ot:5},BIG={milliard:1e9,millio:1e6,ezer:1e3};
+ const WR=/^(milliard|millio|ezer|szaz|tizen|tiz|huszon|husz|harminc|negyven|otven|hatvan|hetven|nyolcvan|kilencven|nulla|kilenc|nyolc|harom|ketto|ket|negy|het|hat|egy|ot)/;
+ const word=w=>{let tot=0,cur=0;if(!w)return null;while(w){const m=w.match(WR);if(!m)return null;const k=m[0];w=w.slice(k.length);
+   if(BIG[k]){tot+=(cur||1)*BIG[k];cur=0}else if(k==="szaz"){if(cur>9)return null;cur=(cur||1)*100}
+   else if(TEN[k]){if(cur%100)return null;cur+=TEN[k]}else{if(cur%10)return null;cur+=ONE[k]}}
+  return tot+cur};
+ const VAL=[[/(harom)mal$/,"$1"],[/(negy)gyel$|neggyel$/,"negy"],[/ottel$/,"ot"],[/hattal$/,"hat"],[/hettel$/,"het"],[/nyolccal$/,"nyolc"],[/kilenccel$/,"kilenc"],[/tizzel$/,"tiz"],[/husszal$/,"husz"],[/harminccal$/,"harminc"],[/v[ae]nn[ae]l$/,m=>"v"+m[1]+"n"],[/hatvannal$/,"hatvan"],[/szazzal$/,"szaz"],[/ezerrel$/,"ezer"],[/eggyel$/,"egy"],[/(ketto|millio|nulla)v[ae]l$/,"$1"],[/milliarddal$/,"milliard"],[/harmat$/,"harom"]];
+ const ORD={elso:1,masod:2,ketted:2,harmad:3,negyed:4,otod:5,hatod:6,heted:7,nyolcad:8,kilenced:9,tized:10,huszad:20,harmincad:30,szazad:100,ezred:1000};
+ const infl=w=>{let v=word(w);if(v!=null)return[v,""];
+  for(const[r,b]of VAL)if(r.test(w)){v=word(w.replace(r,b));if(v!=null)return[v,"val"]}
+  let m=w.match(/^(.*?)(masod|ketted|harmad|negyed|otod|hatod|heted|nyolcad|kilenced|tized|huszad|harmincad|szazad|ezred)ik(\w{0,3})$/);if(m){const p=m[1]?word(m[1]):0;if(p!=null)return[p+ORD[m[2]],"pow"]}
+  m=w.match(/^(.+?)(szoros[ao]|szeres[ae]|szoros[e]|szor|szer|nak|nek|bol|hoz|hez|on|en|ra|re|[aoe]?t)$/);if(m){v=word(m[1]);if(v!=null)return[v,m[2]]}
+  return null};
+ const PART={fele:[1,2],felet:[1,2],harmada:[1,3],negyede:[1,4],otode:[1,5],tizede:[1,10],duplaja:[2,1],triplaja:[3,1]};
+ const UNIT=[[/^(ft|forint|huf)(ot|tal|os|nak|ert|bol|hoz)?$/,"Ft"],[/^ora(s|t|val|bol|hoz)?$/,"óra"],[/^perc(es|et|cel|bol|hez)?$/,"perc"],[/^nap(os|ot|pal|bol)?$/,"nap"],[/^(db|darab)(ot|os)?$/,"db"],[/^fo(s|t|vel|nek)?$/,"fő"],[/^(eur|euro)(t|s|val)?$/,"euró"]];
+ const ASK=/^(mennyi|mennyit|hany|szamold|szamolj|szamolja|szamoljon|szamoljuk|szamolni|(ki)?szamol(nad|na|od|ni|om|ja|hatod|hatnad)?|eredmeny\w*|egyenlo)$/;
+ const FILL=/^(a|az|ez|hogy|nekem|kerlek|kerem|legyszi|legyszives|legy|szives|akkor|de|na|no|jo|oke|ok|figyelj|manticore|osszesen|pontosan|kb|kb\.|korulbelul|lesz|ki|ad|jon|van|mi|tudod|tudna|tudnad|tudja|tudsz|megmondana|megmondanad|mondd|mondja|meg|emelve|emeljuk|emeld|oradij\w*|szia|hello|jo|napot|reggelt|estet|kivanok|hozzaad\w*|hozzaadva|elvesz\w*|elveve|kivonunk|kivonva|levonva|levonunk|szorzunk|osztunk)$/;
+ const OPW=[[/^(plusz|meg|pluszban)$/,"+"],[/^(minusz|kivonva|levonva)$/,"-"],[/^(szorozva|szorozd|szorozzuk|szorozzad|x)$/,"*"],[/^(osztva|oszd|osztjuk|per)$/,"/"]];
+ const SZAZ=/^szazalek(a|at|anak|ot|os|kal|ra)?$/;
+ const sp=s=>s.length<5?s:s.replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0"),sup=s=>`<span class="sr"> a hatványkitevő: </span><sup>${s}</sup>`;
+ const show=(a,ft)=>{const g=a.n<O?"−":"",n=abs(a.n),d=a.d,s=n.toString();
+  if(d===I&&s.length<=24&&!a.ca)return{t:g+sp(s),ex:true};
+  if(d===I&&s.length>24){const z=s.match(/^(\d)(0+)$/);if(z)return{t:`${g}${z[1]==="1"?"":z[1]+" · "}10${sup(z[2].length)}`,ex:true,z:`vagyis egy ${z[1]}-es, utána ${sp(String(z[2].length))} nulla`}}
+  let k=ft?0:2;if(n*B(100)<d*B(10))k=6;const m=T**B(k),q=(n*m*B(2)+d)/(d*B(2));
+  if(q===O||s.length-d.toString().length>20){let e=s.length-d.toString().length,x;for(let i=0;i<3;i++){const p=3-e;x=p>=0?(n*T**B(p)*B(2)+d)/(d*B(2)):(n*B(2)+d*T**B(-p))/(d*T**B(-p)*B(2));if(x<B(1000))e--;else if(x>=B(10000))e++;else break}
+   const y=x.toString();return{t:`${g}${y[0]},${y.slice(1).replace(/0+$/,"")||"0"} · 10${sup(e<0?"−"+-e:e)}`,ex:false,z:e>23?`ez egy ${sp(String(e+1))} jegyű szám`:""}}
+  let f=q.toString().padStart(k+1,"0"),c=k?f.slice(-k).replace(/0+$/,""):"";f=sp(k?f.slice(0,-k):f);
+  return{t:g+f+(c?","+c:""),ex:!a.ca&&q*d===n*m}};
+ const lex=v=>{
+  let s=v.toLowerCase().replace(/²/g,"^2").replace(/³/g,"^3").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[„”"'!]/g," ").replace(/\u00a0|\u202f/g," ").replace(/[×·∙]/g,"*").replace(/÷/g,"/").replace(/[−–—]/g,"-").replace(/\*\*/g,"^").replace(/√/g," gyok ").trim();
+  s=s.replace(/^((mondd|mondja|mond|add|aruld|arulja) (meg|el)|meg tud(od|na|nad|ja) mondani)\b/," ").replace(/hany ?(%|szazalek\w*)(-?[a-z]{1,2}\b)?/g," @hp ").replace(/[.?]+$/,m=>m.includes("?")?" ":"");
+  for(let i=0;i<4;i++)s=s.replace(/(\d)[ .](?=\d{3}(?!\d))/g,"$1");
+  s=s.replace(/(\d),(?=\d)/g,"$1.");
+  const L=[];let strong=false,m,gap=false;const last=()=>L[L.length-1],N=(val,o)=>L.push({k:"n",v:val,...o}),op=(c,w)=>{const l=last();if(w&&l&&l.k==="o"&&l.c===c&&l.w)return;L.push({k:"o",c,w})};
+  while(gap=/^\s/.test(s),s=s.replace(/^[\s,;]+/,"")){
+   if(m=s.match(/^@hp/)){L.push({k:"hp"});strong=true}
+   else if(m=s.match(/^(\d+(\.\d+)?)(\.(?!\d))?/))N(dec(m[1]),{dg:true});
+   else if(m=s.match(/^%(-?(a|at|ot|os|ra|kal|anak)\b)?/)){const l=last();if(!l||l.k!=="n"||l.pct)return null;l.v=mul(l.v,mk(I,B(100)));l.pct=true;if(/a/.test(m[1]||"")&&!/kal|ra/.test(m[1]))l.mul=true}
+   else if(m=s.match(/^=/))strong=true;
+   else if(m=s.match(/^[()]/))L.push({k:m[0]});
+   else if((m=s.match(/^-([a-z]+)/))&&last()&&last().k==="n"){if(!suf(m[1],L,op))return null}
+   else if(m=s.match(/^[-+*/:^]/)){op(m[0]===":"?"/":m[0]);if(/[-/:]/.test(m[0]))last().amb=gap&&/^\s/.test(s.slice(1))?m[0]==="-"?1:0:2}
+   else if(m=s.match(/^[a-z]+\.?/)){const w=m[0].replace(/\.$/,""),l=last(),n=l&&l.k==="n";let u,q;
+    if(ASK.test(w))strong=true;
+    else if(w==="hatvany"||/^hatvany(on|ra|a|at|t)$/.test(w)){if(!n)return null;l.pow=true}
+    else if(SZAZ.test(w)){if(!n||l.pct)return null;l.v=mul(l.v,mk(I,B(100)));l.pct=true;if(/^szazaleka/.test(w))l.mul=true}
+    else if(/^afa(val|t)?$/.test(w)){if(n&&l.pct)l.afa=true;else{if(n){op("+",true)}else if(!l||l.c!=="+")return null;N(mk(B(27),B(100)),{pct:true,afa:true})}}
+    else if(/^negyzet(en|e|re)?$/.test(w)||/^kob(on|e|re)$/.test(w)){if(!n)return null;op("^",true);N(mk(B(w[0]==="n"?2:3),I),{})}
+    else if(/^(negyzet)?gyok(e|ot|je)?$/.test(w))L.push({k:"gy"});
+    else if(PART[w]){const[a,b]=PART[w];if(!n)return null;op(b===1?"*":"/",true);N(mk(B(b===1?a:b),I),{})}
+    else if(w==="masfel")N(mk(B(3),B(2)),{});
+    else if(w==="fel"){if(l&&l.k==="es"&&L.length>1&&L[L.length-2].k==="n"){L.pop();last().v=add(last().v,mk(I,B(2)))}else N(mk(I,B(2)),{})}
+    else if(w==="es")L.push({k:"es"});
+    else if(/^(osszege|szorzata|kulonbsege|hanyadosa)$/.test(w)){const e=L.filter(x=>x.k==="es");if(!e.length)return null;e.forEach(x=>{x.k="o";x.c={o:"+",s:"*",k:"-",h:"/"}[w[0]];x.w=true});strong=true}
+    else if(n&&(u=UNIT.find(([r])=>r.test(w)))){l.u=u[1];l.end=true}
+    else if(n&&/^(on|en)$/.test(w))l.pow=true;
+    else if(n&&/^(szor|szer|nak|nek|bol|szorosa|szerese)$/.test(w)){if(!suf(w,L,op))return null}
+    else if(q=OPW.find(([r])=>r.test(w))){if(w==="meg"&&!n&&!(l&&l.k===")"))return null;if(/va$/.test(w)&&l&&l.k==="o")return null;op(q[1],true)}
+    else if(q=infl(w)){const[x,r]=q;
+     if(n&&!l.end&&l.dg&&/^(szaz|ezer|millio|milliard)/.test(w)){l.v=mul(l.v,mk(B(x),I));l.m=x}
+     else if(n&&!l.end&&l.src&&word(l.src+w.slice(0,w.length))!=null&&!r){l.src+=w;l.v=mk(B(word(l.src)),I)}
+     else if(n&&!l.end&&l.src&&r&&/^(szaz|ezer|millio|milliard)/.test(w))l.v=mul(l.v,mk(B(x),I));
+     else N(mk(B(x),I),{src:r?"":w});
+     if(r&&r!=="val"){if(!suf(r,L,op))return null}else if(r)last().end=true}
+    else if(!FILL.test(w))return null}
+   else return null;
+   s=s.slice(m[0].length)}
+  return{L,strong}};
+ const suf=(r,L,op)=>{const l=L[L.length-1];l.end=true;
+  if(/^(szor|szer)$/.test(r))op("*",true);else if(/^(szoros|szeres)/.test(r))l.mul=true;else if(/^b[oe]l$/.test(r))op("-",true);else if(/^(hoz|hez)$/.test(r))op("+",true);
+  else if(/^(on|en|an|pow|[oea]?dik\w*)$/.test(r))l.pow=true;else if(/^(nak|nek)$/.test(r))l.nak=true;
+  else if(!/^(a|e|t|[aeo]t|[aeo]s|ra|re|es|[a-z]{1,2}[ae]l)$/.test(r))return false;return true};
+ const join=L=>{const R=[];for(const x of L){const p=R[R.length-1];
+   if(x.k==="es")return null;
+   if(p&&p.k==="n"&&(x.k==="n"||x.k==="(")){
+    if(x.pow)R.push({k:"o",c:"^"});else if(p.mul||x.mul)R.push({k:"o",c:"*"});
+    else if(p.m&&(x.m?p.m>x.m:num(x.v)<p.m)&&!p.u){p.v=add(p.v,x.v);p.u=x.u;p.m=x.m;continue}
+    else if(p.u&&x.u&&(p.u==="óra"&&x.u==="Ft"||p.u==="Ft"&&x.u==="óra"))R.push({k:"o",c:"*"});else return null}
+   R.push(x)}
+  return R};
+ const calc=L=>{let i=0;const pk=c=>L[i]&&L[i].k==="o"&&c.includes(L[i].c);
+  const S=x=>x.afa?"27% áfa":x.pct?show(mul(x.v,mk(B(100),I))).t+"%":show(x.v).t+(x.u?" "+x.u:"");
+  const prim=()=>{const x=L[i];if(!x)throw"";if(x.k==="gy"){i++;const r=prim();return{v:gyok(r.v),h:"√"+r.h}}
+   if(x.k==="("){i++;const r=sum();if(!L[i]||L[i].k!==")")throw"";i++;return{v:r.v,h:`(${r.h})`}}
+   if(x.k==="n"){i++;let r={v:x.v,h:S(x),pct:x.pct};if(L[i]&&L[i].k==="gy"){i++;r={v:gyok(x.v),h:"√"+r.h}}return r}throw""};
+  const un=()=>{if(pk("-")){i++;const r=un();return{v:neg(r.v),h:"−"+r.h}}return pw()};
+  const pw=()=>{const a=prim();if(pk("^")){i++;const b=un();return{v:pow(a.v,b.v),h:a.h+sup(b.h)}}return a};
+  const ca=(r,...x)=>{if(x.some(y=>y.v.ca))r.ca=true;return r};
+  const term=()=>{let a=un();while(pk("*/")){const c=L[i++].c,b=un();a={v:ca(c==="*"?mul(a.v,b.v):div(a.v,b.v),a,b),h:`${a.h} ${c==="*"?"×":"÷"} ${b.h}`}}return a};
+  const sum=()=>{let a=term();while(pk("+-")){const c=L[i++].c,b=term(),y=b.pct&&!a.pct?mul(a.v,b.v):b.v;a={v:ca(add(a.v,c==="+"?y:neg(y)),a,b),h:`${a.h} ${c==="+"?"+":"−"} ${b.h}`,pct:a.pct&&b.pct}}return a};
+  const r=sum();if(i<L.length)throw"";return r};
+ const unit=L=>{const U=L.filter(x=>x.u).map(x=>x.u),has=c=>L.some(x=>x.k==="o"&&c.includes(x.c)),ft=U.filter(u=>u==="Ft").length,S=new Set(U.filter(u=>u!=="Ft"));
+  if(has("^"))return"";if(has("*")&&!has("+-"))for(const u of["nap","fő","db"])if(S.size+(ft?1:0)>1)S.delete(u);
+  if(S.size>1)return null;if(ft)return S.size&&!has("*/")?null:has("/")&&ft>1||has("*")&&ft>1&&!has("+-")?"":"Ft";
+  return S.size?has("/")&&U.length>1?"":[...S][0]:""};
+ return(v,numq)=>{
+  if(v.length>160||!/\d|[a-z]/i.test(v))return"";
+  let x;try{x=lex(v)}catch(e){return""}if(!x)return"";let{L,strong}=x;
+  if(strong)L.forEach(t=>{if(t.k==="es"){t.k="o";t.c="+"}});
+  const os=L.filter(t=>t.k==="o"),weak=os.length&&os.every(t=>{if(!t.amb)return false;const i=L.indexOf(t),a=L[i-1],b=L[i+1];return!(t.amb===1&&a&&b&&a.k==="n"&&b.k==="n"&&num(a.v)>num(b.v))});
+  if((numq||weak)&&!strong)return"";
+  const hp=L.filter(t=>t.k==="hp").length,ns=L.filter(t=>t.k==="n");
+  try{
+   if(hp){if(hp>1||ns.length!==2||L.length!==3)return"";let[a,b]=ns;if(a.nak&&!b.nak)[a,b]=[b,a];const r=show(mul(div(a.v,b.v),mk(B(100),I)));return`${show(a.v).t} ÷ ${show(b.v).t} = ${r.ex?"":"kb. "}<b>${r.t}%</b>`}
+   L=join(L);if(!L||!L.some(t=>t.k==="o"||t.k==="gy"))return"";
+   const u=unit(L);if(u===null)return"";
+   const r=calc(L),p=r.pct?show(mul(r.v,mk(B(100),I))):show(r.v,u==="Ft");
+   return`${r.h} = ${p.ex?"":"kb. "}<b>${p.t}${r.pct?"%":u?" "+u:""}</b>${p.z?`, ${p.z}`:""}.`.replace(/\.\.$/,".")
+  }catch(e){return e==="nulla"?"Nullával nem lehet osztani.":e==="nagy"?"Ez túl nagy szám ahhoz, hogy kiszámoljam.":e==="gyok"?"Negatív számból nem tudok gyököt vonni.":""}};
+})();
 const asked=(v,t,O)=>{const s0=nrm(v).trim(),s=s0.replace(GREET,""),him=aboutHim(v,s);
  if(him){(A.kerdes=A.kerdes||[]).push(v);return him}
  for(const [r,f] of SMALL)if(r.test(s0)||r.test(s))return f(t);
@@ -1146,6 +1270,7 @@ const send=()=>{
  if(!v){if(!c.multi||!(c.sel.length||t.opt))return;A[t.id]=c.sel;return answer(t,c.box)}
  if(rec)rec.end();clearTimeout(hearT);
  inp.value="";
+ const sz=t.link&&links(v).length?"":szamol(v,!!t.num||t.id==="oradij");if(sz)return aside(c,v,sz);
  const q=t.link&&links(v).length?"":t.id==="probalt"&&!/\?\s*$/.test(v)&&!REQ.test(nrm(v).trim().replace(GREET,""))?"":asked(v,t,c.O);if(q)return aside(c,v,q);
  if(t.must&&/^(\W*|\w|passz|tovabb|ugorjunk|kihagy\w*|hagyjuk|mindegy|nem tudom|nem (akarok )?valaszol\w*|ok|oke)\W*$/.test(nrm(v).trim()))return aside(c,v,"Ezt az egy választ nem hagyhatjuk ki. Ha semmi nem tartja vissza, a „Semmi különös” is válasz.");
  const m=MASH.test(nrm(v).trim())?[]:read(v,t,c.O);
