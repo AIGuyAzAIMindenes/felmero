@@ -1513,9 +1513,10 @@ const finish=async()=>{if(rec)rec.end();KEEP=null;
   :TESZT?`<h2>Irányár a válaszai alapján</h2><div class="est">${[...later,...x.map(n=>({a:"",t:n}))].map(PG).join("")||pl({a:"",t:"A tervben javasolt megoldások"})}</div>`:`<h2>Árak területenként</h2><p class="fine"><b>${PLABEL}.</b> ${PVAT}</p>${all_}`;
  of.querySelector(".arhely").append(onView(pr));
  rest=add("",`<h2>Hogyan tovább?</h2><div class="hv">${sentOnce?steps(true,written(),exp,true):`<p>A válaszai még nem érkeztek meg hozzám. Kérem, koppintson fent az „Újra elküldöm” gombra, vagy hívjon.</p>`}</div><span class="sign">Havas, az AI mindenes</span><p class="fine">Addig is kérdése van? Hívjon vagy írjon: ${TEL}, ${MAIL}.</p>`,box);
- const TITOK=["Tud egy robot titkot tartani?","Álmodnak a robotok?","Elkerülhető a hétfői felkelés?","Melyik volt a legjobb kérdés?","Ki lopta el a délutánt?","Jár a robotnak szabadság?",
-  "Mióta diktál egy robot?","Van szabad akarata a nyomtatónak?","Egy cégnek is elég lenne három törvény?","Most már az ember is kérdezhet?"];
- for(let i=TITOK.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[TITOK[i],TITOK[j]]=[TITOK[j],TITOK[i]]}
+ const kever=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+  GY=kever(["Tud egy robot titkot tartani?","Álmodnak a robotok?","Melyik volt a legjobb kérdés?","Jár a robotnak szabadság?","Van szabad akarata a nyomtatónak?","Most már az ember is kérdezhet?"]),
+  RI=kever(["Elkerülhető a hétfői felkelés?","Ki lopta el a délutánt?","Mióta diktál egy robot?","Egy cégnek is elég lenne három törvény?"]),TITOK=[];
+ while(GY.length||RI.length)TITOK.push((!RI.length||GY.length&&Math.random()<.85?GY:RI).pop());
  const ut=document.createElement("aside");ut.className="utso";ut.hidden=true;ut.setAttribute("aria-label","Egy titok a végére");comp.after(ut);
  add("",`<p>És mivel kitöltötte a kérdőívet, megosztok egy titkot, de az AI mindenesnek ezt ne mondja el!</p><button type="button" class="go"><span class="ut-ab" aria-hidden="true"><canvas></canvas></span><span class="ut-k">${TITOK[0]}</span></button>`,ut);
  ut.querySelector(".go").onclick=()=>{doki();const d=document.querySelector(".holo");if(d)d.addEventListener("close",()=>{ut.classList.add("volt");TITOK.push(TITOK.shift());ut.querySelector(".ut-k").textContent=TITOK[0]})}; 
